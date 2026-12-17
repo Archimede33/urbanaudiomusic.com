@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UrbanSynth X — sintetizzatore per iPad e iPhone | Urban Audio Music</title>
-  <meta name="description" content="UrbanSynth X è un sintetizzatore Dual-Layer a 32 voci per iPad e iPhone, come app autonoma e strumento AUv3: sequencer a 64 step, Urban Drum Lab 8, URBAN MIXER e una libreria di preset in 29 sezioni.">
+  <title>UrbanSynth X — Premi PLAY. La tua traccia è già qui. | Urban Audio Music</title>
+  <meta name="description" content="UrbanSynth X, il sintetizzatore per iPad e iPhone: un suono caldo e morbido, preset che arrivano con il loro basso e la loro sequenza, PAULI AETHER, MOD MATRIX, equalizzatore in movimento, MIDI MAP, sequencer a 64 step, Urban Drum Lab 8 e URBAN MIXER. Tutto in un'unica app.">
   <link rel="icon" href="img/icona.jpg">
   <link rel="apple-touch-icon" href="img/icona.jpg">
-  <link rel="stylesheet" href="css/stile.css">
+  <link rel="stylesheet" href="css/stile.css?v=3">
 </head>
 <body>
 
@@ -24,102 +24,176 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap">
+  <!-- APERTURA: lo studio, lo slogan -->
+  <section class="apertura">
+    <div class="apertura-sfondo" aria-hidden="true"></div>
+    <div class="wrap apertura-testo">
+      <div class="kicker">UrbanSynth X · per iPad e iPhone</div>
+      <h1 class="slogan"><span>Premi PLAY.</span><span class="luce">La tua traccia è già qui.</span></h1>
+      <p class="sottotitolo">Un suono caldo e morbido, che non hai mai sentito. Ogni preset arriva con il suo basso e la sua sequenza: parti da una traccia che suona già, e la porti dove vuoi tu.</p>
+      <div class="bottoni">
+        <a class="btn" href="#scoperte">Scopri cosa c'è dentro</a>
+        <a class="btn secondario" href="https://archimede33.github.io/urbansynth-x-manual/">Leggi il manuale</a>
+      </div>
+      <div class="stato">Prossimamente sull'App Store</div>
+    </div>
+    <p class="didascalia-studio">Lo studio dove nasce UrbanSynth X</p>
+  </section>
+
+  <!-- I NUMERI -->
+  <section class="numeri" aria-label="UrbanSynth X in numeri">
+    <div class="wrap numeri-griglia">
+      <div><b>32</b><span>voci</span></div>
+      <div><b>512</b><span>step in 8 banchi</span></div>
+      <div><b>400</b><span>suoni di batteria</span></div>
+      <div><b>29</b><span>sezioni di preset</span></div>
+    </div>
+  </section>
+
+  <!-- PREMI PLAY -->
+  <section class="play">
+    <div class="wrap play-griglia">
       <div>
-        <div class="kicker">Urban Audio Music presenta</div>
-        <div class="titolo-app">
-          <img src="img/icona.jpg" alt="Icona di UrbanSynth X">
-          <h1>UrbanSynth X</h1>
-        </div>
-        <p class="sottotitolo">Il sintetizzatore Dual-Layer a 32 voci per iPad e iPhone.</p>
-        <p class="testo-muto">Si usa come app autonoma oppure come strumento AUv3 dentro le tue app musicali. Suoni caldi e organici, un sequencer a 64 step e una batteria a 8 canali.</p>
-        <div class="stato">Prossimamente sull'App Store</div>
+        <div class="kicker">Premi PLAY</div>
+        <h2>Non parti da zero.</h2>
+        <p>Ogni preset ha due anime: il suono principale su INST 1 e un basso su INST 2 con il suo giro, scritto apposta. In più porta la sua sequenza di 8 battute, al suo tempo.</p>
+        <p>Premi PLAY e senti già una traccia. Tu la cambi, la rifinisci, la fai tua.</p>
+        <p class="ricerca">Dietro ogni preset ci sono <b>cinque anni di ricerca e di lavoro</b>: tracce nuove, un sound nuovo.</p>
+        <p class="testo-muto">Nella sezione CLUB / STARTER c'è anche la batteria. Con tutti gli altri preset accendi il DRUM LAB e tienila ferma con LOCK.</p>
+      </div>
+      <div class="cornice bagliore"><img src="img/principale.jpg" width="1600" height="927" alt="La schermata principale di UrbanSynth X"></div>
+    </div>
+  </section>
+
+  <!-- MOVIMENTO: MOD MATRIX ed equalizzatore che si muove -->
+  <section id="movimento" class="movimento">
+    <div class="wrap">
+      <div class="kicker">MOD MATRIX · Equalizzatore in movimento</div>
+      <h2>Colore, vita, movimento.<br><span class="luce">In pochi istanti.</span></h2>
+      <p class="intro">Una traccia può essere giusta e restare ferma. Qui le dai respiro: un filtro che si apre e si chiude, un volume che sale piano piano, un'equalizzazione che si muove con la musica. Tutto dentro l'app, con un dito.</p>
+      <figure class="eq-vivo">
+        <canvas id="eqVivo" role="img" aria-label="Illustrazione: due bande dell'equalizzatore che girano in direzioni opposte e cambiano la curva"></canvas>
+        <figcaption>Illustrazione di ORBIT MOTION sull'equalizzatore, con il percorso SPIRAL: la banda 3 gira da sola, con la frequenza in orizzontale e il guadagno in verticale. Con DUAL la banda 5 fa lo stesso giro al contrario: una sale mentre l'altra scende.</figcaption>
+      </figure>
+      <div class="movimento-griglia">
+        <article class="mov-card">
+          <div class="mov-img"><img src="img/modmatrix.jpg" width="1164" height="870" alt="La finestra MOD della MOD MATRIX sopra il rack, con CUTOFF scelto e l'elenco delle sorgenti" loading="lazy"></div>
+          <h3>MOD MATRIX: tutto si può muovere</h3>
+          <p>Apri MOD, tocca il comando che vuoi far muovere e scegli chi lo muove. Dieci sorgenti: LFO 1, Random, gli inviluppi del filtro e del volume, la forza con cui suoni, l'altezza della nota, le rotelle e i cursori. Come destinazione, quasi tutto quello che vedi: filtro, effetti, batteria, PAULI, mixer, perfino i tagli del 64-SEQ.</p>
+          <ol class="passi" aria-label="Tre tocchi">
+            <li>Apri MOD</li>
+            <li>Tocca un comando</li>
+            <li>Scegli la sorgente</li>
+          </ol>
+        </article>
+        <article class="mov-card">
+          <div class="mov-img"><img src="img/orbit_eq.jpg" width="1164" height="868" alt="ORBIT MOTION sulla pagina dell'equalizzatore, con il percorso SPIRAL" loading="lazy"></div>
+          <h3>L'equalizzatore che si muove da solo</h3>
+          <p>Con ORBIT MOTION una banda dell'equalizzatore gira da sola lungo un percorso: un cerchio, una spirale che respira, un otto, salti a tempo, oppure un disegno tuo, fatto con il dito. Con ENV FOL segue il volume del suono: più suona forte, più si muove.</p>
+          <p>E nella MOD MATRIX frequenza e guadagno di ogni banda possono seguire gli inviluppi: l'equalizzazione cambia a ogni nota che suoni.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MIDI MAP -->
+  <section id="midimap" class="midimap">
+    <div class="wrap">
+      <div class="kicker">MIDI MAP</div>
+      <h2>Tutta l'app, sotto le tue dita.</h2>
+      <div class="midimap-testo">
+        <p class="intro">Con MIDI MAP colleghi al tuo controller i comandi del rack, della console, del MIXER, del 64-SEQ e del DRUM LAB, in tre tocchi: tocchi MIDI MAP, tocchi il comando sullo schermo, muovi la manopola del controller. Fatto, e resta salvato.</p>
+        <p>Il MIXER, il PAULI, le tracce del sequencer e quegli oscillatori che ti stupiranno: li muovi nello stesso momento, una mano sul controller e l'altra sugli XY PADS. Comandare un'intera traccia dal vivo non è mai stato così semplice.</p>
+      </div>
+      <div class="mappe-griglia">
+        <figure><div class="cornice"><img src="img/map_rack.jpg" width="1100" height="550" alt="MIDI MAP acceso sul rack: i comandi collegabili hanno la cornice azzurra" loading="lazy"></div><figcaption><b>Il rack</b>: inviluppi, effetti, arpeggiatore, SHAPER, equalizzatore.</figcaption></figure>
+        <figure><div class="cornice"><img src="img/map_console.jpg" width="1100" height="550" alt="MIDI MAP acceso su AMP 12 e sulla console della batteria e del PAULI" loading="lazy"></div><figcaption><b>AMP 12 e la console</b>: canali della batteria, effetti, fader e il PAULI.</figcaption></figure>
+        <figure><div class="cornice"><img src="img/map_seq64.jpg" width="1100" height="550" alt="MIDI MAP acceso sul 64-SEQ" loading="lazy"></div><figcaption><b>Il 64-SEQ</b>: corsie, tasti e ogni singolo passo.</figcaption></figure>
+        <figure><div class="cornice"><img src="img/map_mixer.jpg" width="1100" height="550" alt="MIDI MAP acceso sul MIXER" loading="lazy"></div><figcaption><b>Il MIXER</b>: fader, M e S di ogni canale.</figcaption></figure>
+      </div>
+      <p class="nota-midi">Con il cavo o in Bluetooth · CC a 7 bit e NRPN a 14 bit · tasti a pressione o a interruttore · la mappa si salva e si condivide.</p>
+    </div>
+  </section>
+
+  <!-- LE SCOPERTE -->
+  <section id="scoperte" class="scoperte">
+    <div class="wrap">
+      <div class="kicker">Le scoperte</div>
+      <h2>Ogni volta che lo apri, scopri qualcosa.</h2>
+      <div class="scoperte-griglia">
+        <article class="scoperta">
+          <div class="scoperta-img"><img src="img/pauli_orbit.jpg" width="1000" height="746" alt="PAULI AETHER con ORBIT in movimento a spirale"></div>
+          <h3>PAULI AETHER</h3>
+          <p>Un theremin da suonare col dito: muovi il dito e la voce scivola da una nota all'altra. Con DRONE resta sospesa, con AETHER+ si accende di luce, e con ORBIT si muove da sola, in spirale o lungo il percorso che disegni tu.</p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img striscia"><img src="img/ribbon.jpg" width="1400" height="165" alt="Il RIBBON: una striscia continua con le note della scala"></div>
+          <h3>RIBBON</h3>
+          <p>Una striscia continua al posto dei tasti: fai scorrere il dito e suonano solo le note della scala scelta. Niente note sbagliate, anche quando improvvisi.</p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img"><img src="img/seq64.jpg" width="1400" height="948" alt="Il sequencer a 64 step"></div>
+          <h3>MIDI FEDELE e 64 step</h3>
+          <p>Carichi un file MIDI e UrbanSynth X lo suona esattamente com'è, mostrandolo negli step del sequencer. Tre tracce, fino a 8 banchi concatenati, e GENERATE per nuove idee.</p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img"><img src="img/drumlab.jpg" width="1400" height="948" alt="Urban Drum Lab 8"></div>
+          <h3>Urban Drum Lab 8</h3>
+          <p>Una batteria a 8 canali con 400 suoni e 73 controlli in tempo reale, con la sua console a 8 fader. Su iPhone la suoni comoda anche in verticale.</p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img contenuta"><img src="img/dualfx.jpg" width="1208" height="460" alt="DUAL FX con Warm BBD Delay"></div>
+          <h3>DUAL FX e Urban Equalizer</h3>
+          <p>Due slot con 12 effetti, dal Warm BBD Delay al Rotary Speaker fino a quattro riverberi, e un equalizzatore a 6 bande con stadio valvolare.</p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img"><img src="img/mixer.jpg" width="1400" height="789" alt="URBAN MIXER"></div>
+          <h3>URBAN MIXER</h3>
+          <p>Un fader, MUTE e SOLO per ogni strumento e per chi suona: tastiera, SEQ 1 e SEQ 2. Così il sequencer può stare più basso di quello che suoni tu.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUTTO INSIEME -->
+  <section class="insieme">
+    <div class="wrap">
+      <h2>Tutto questo, insieme,<br>in un'unica app.</h2>
+      <ul class="chip">
+        <li>Motore Dual-Layer</li>
+        <li>PAULI AETHER</li>
+        <li>RIBBON</li>
+        <li>Sequencer a 64 step</li>
+        <li>MIDI FEDELE</li>
+        <li>Urban Drum Lab 8</li>
+        <li>DUAL FX</li>
+        <li>Urban Equalizer</li>
+        <li>URBAN MIXER</li>
+        <li>MOD MATRIX</li>
+        <li>MIDI MAP</li>
+        <li>App e AUv3</li>
+      </ul>
+      <p class="sfida">Mettilo alla prova.</p>
+    </div>
+  </section>
+
+  <!-- OVUNQUE -->
+  <section class="ovunque" aria-label="La creatività, nel palmo della mano">
+    <div class="wrap ovunque-griglia">
+      <div>
+        <div class="kicker">Ovunque tu sia</div>
+        <h2>La creatività, nel palmo della mano.</h2>
+        <p>Per dare a un suono energia e movimento, una volta dovevi chiuderti in studio. Ora lo fai dove sei: in treno, in aereo, con le tue cuffie; in viaggio con gli amici, a una festa. E poi in studio, per rifinire la traccia della tua vita.</p>
+        <p>Su iPad e su iPhone, anche in verticale. Come app da sola o come strumento AUv3 dentro le tue app musicali, con tastiere e controller MIDI USB e Bluetooth.</p>
+        <p class="testo-muto didascalia-live">Sullo sfondo: il set prima di un live.</p>
         <div class="bottoni">
-          <a class="btn" href="https://archimede33.github.io/urbansynth-x-manual/">Leggi il manuale</a>
+          <a class="btn secondario" href="https://archimede33.github.io/urbansynth-x-manual/">Il manuale completo</a>
           <a class="btn secondario" href="supporto.html">Supporto</a>
         </div>
       </div>
-      <div class="cornice">
-        <img src="img/principale.jpg" width="1600" height="927" alt="La schermata principale di UrbanSynth X">
-      </div>
-    </div>
-  </section>
-
-  <section id="funzioni">
-    <div class="wrap">
-      <h2>Cosa trovi dentro</h2>
-      <p class="testo-muto">Le funzioni principali. Il manuale le spiega una per una, con le foto.</p>
-      <div class="griglia">
-        <div class="scheda">
-          <h3>Motore Dual-Layer</h3>
-          <p>Due strumenti indipendenti, INST 1 e INST 2, più la modalità combinata HYB, a 32 voci. Ognuno ha campioni, due oscillatori PolyBLEP con Hard Sync, filtro a 4 poli, inviluppi ADSR e Modulation Matrix.</p>
-        </div>
-        <div class="scheda">
-          <h3>Sequencer a 64 step</h3>
-          <p>Tre tracce (INST 1, INST 2 e batteria), fino a 8 banchi concatenati per 512 step, GENERATE per nuove idee e il lettore MIDI FEDELE, che suona un file MIDI esattamente com'è.</p>
-        </div>
-        <div class="scheda">
-          <h3>Urban Drum Lab 8</h3>
-          <p>Batteria a 8 canali con 400 suoni e 73 controlli in tempo reale, la Drum 8 Console a 8 fader e l'Urban Equalizer a 6 bande con stadio valvolare.</p>
-        </div>
-        <div class="scheda">
-          <h3>URBAN MIXER ed effetti</h3>
-          <p>Un fader, MUTE e SOLO per ogni strumento e per chi suona (tastiera, SEQ 1, SEQ 2), più il MASTER. DUAL FX: due slot con 12 effetti, tra cui Warm BBD Delay, chorus, phaser, Rotary Speaker e quattro riverberi.</p>
-        </div>
-        <div class="scheda">
-          <h3>Libreria in 29 sezioni</h3>
-          <p>Dai bassi ai pad, dalle chitarre ai cori. Ogni preset ha il suo suono, un basso con il suo giro e una sequenza di 8 battute: premi PLAY e la senti subito.</p>
-        </div>
-        <div class="scheda">
-          <h3>Fatto per suonare</h3>
-          <p>MIDI USB e Bluetooth, MIDI MAP con CC a 7 bit e NRPN a 14 bit, tastiere diverse sullo schermo e, su iPhone, la batteria comoda anche in verticale.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="foto">
-    <div class="wrap">
-      <h2>Com'è fatto</h2>
-      <p class="testo-muto">Immagini prese dall'app.</p>
-      <div class="galleria">
-        <figure>
-          <div class="cornice"><img src="img/seq64.jpg" width="1400" height="948" alt="Il sequencer a 64 step"></div>
-          <figcaption>Il sequencer a 64 step</figcaption>
-        </figure>
-        <figure>
-          <div class="cornice"><img src="img/drumlab.jpg" width="1400" height="948" alt="Urban Drum Lab 8"></div>
-          <figcaption>Urban Drum Lab 8</figcaption>
-        </figure>
-        <figure>
-          <div class="cornice riga-larga"><img src="img/mixer.jpg" width="1400" height="789" alt="URBAN MIXER"></div>
-          <figcaption>URBAN MIXER</figcaption>
-        </figure>
-        <figure>
-          <div class="cornice riga-larga"><img src="img/libreria.jpg" width="1400" height="811" alt="La libreria dei preset"></div>
-          <figcaption>La libreria dei preset</figcaption>
-        </figure>
-      </div>
       <div class="iphone-riga">
-        <figure>
-          <div class="cornice"><img src="img/iphone_seq64.jpg" width="640" height="1385" alt="Il sequencer a 64 step su iPhone in verticale"></div>
-        </figure>
-        <figure>
-          <div class="cornice"><img src="img/iphone_drumlab.jpg" width="640" height="1385" alt="Urban Drum Lab 8 su iPhone in verticale"></div>
-        </figure>
-      </div>
-      <p class="testo-muto" style="text-align:center;margin-top:10px">Su iPhone, anche in verticale</p>
-    </div>
-  </section>
-
-  <section id="manuale">
-    <div class="wrap">
-      <h2>Il manuale</h2>
-      <p class="testo-muto">48 pagine in italiano, con le foto di ogni sezione. Lo trovi anche dentro l'app: tocca l'ingranaggio e poi MANUAL.</p>
-      <div class="bottoni">
-        <a class="btn" href="https://archimede33.github.io/urbansynth-x-manual/">Leggilo online</a>
-        <a class="btn secondario" href="https://archimede33.github.io/urbansynth-x-manual/urbansynth-x-manuale-it-2026-12.pdf">Scarica il PDF</a>
+        <figure><div class="cornice"><img src="img/iphone_seq64.jpg" width="640" height="1385" alt="Il sequencer a 64 step su iPhone in verticale"></div></figure>
+        <figure><div class="cornice"><img src="img/iphone_drumlab.jpg" width="640" height="1385" alt="Urban Drum Lab 8 su iPhone in verticale"></div></figure>
       </div>
     </div>
   </section>
@@ -139,5 +213,6 @@
   </div>
 </footer>
 
+<script src="js/movimento.js?v=3" defer></script>
 </body>
 </html>
