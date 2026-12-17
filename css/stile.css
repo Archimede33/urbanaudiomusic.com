@@ -204,7 +204,7 @@ footer nav a:first-child { margin-left: 0; }
   radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.10), transparent 55%),
   radial-gradient(circle at 50% 100%, rgba(255, 42, 157, 0.10), transparent 55%); }
 .insieme h2 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.12; font-weight: 800; margin-bottom: 28px; }
-.chip { list-style: none; display: grid; grid-template-columns: repeat(4, auto); justify-content: center; gap: 10px; max-width: 900px; margin: 0 auto; }   /* 3 righe da 4: nessuna voce resta da sola */
+.chip { list-style: none; display: grid; grid-template-columns: repeat(4, auto); justify-content: center; gap: 10px; max-width: 900px; margin: 0 auto; }   /* 16 voci: 4 righe da 4 (sul telefono 8 righe da 2): nessuna voce resta da sola */
 .chip li { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); font-weight: 600; font-size: 15px; }
 .chip li:nth-child(3n+1) { border-color: rgba(0, 229, 255, 0.45); }
 .chip li:nth-child(3n+2) { border-color: rgba(255, 42, 157, 0.45); }
@@ -267,7 +267,8 @@ footer nav a:first-child { margin-left: 0; }
   .play-griglia, .ovunque-griglia, .movimento-griglia { grid-template-columns: 1fr; }
   .eq-vivo canvas { height: 240px; }
   .scoperte-griglia { grid-template-columns: repeat(2, 1fr); }
-  .chip { grid-template-columns: repeat(3, auto); }
+  .chip { grid-template-columns: repeat(4, auto); }
+  .chip li { font-size: 14px; padding: 8px 12px; }
   .numeri-griglia { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
   .apertura-sfondo { background:
     linear-gradient(180deg, rgba(5, 7, 13, 0.60) 0%, rgba(5, 7, 13, 0.80) 60%, rgba(5, 7, 13, 0.95) 100%),
@@ -289,4 +290,135 @@ footer nav a:first-child { margin-left: 0; }
   .passi li { font-size: 14px; padding: 10px 6px; }
   .numeri b { font-size: 36px; }
   .didascalia-studio { left: 22px; right: auto; }
+}
+
+/* ================================================================
+   VERSIONE 4: sulla schermata principale, sei bus, 3D ANALYZER,
+   rifinire il suono, tastiere e XY PAD
+   ================================================================ */
+.live, .bus, .analyzer, .rifinire, .suonare { padding: 70px 0; border-top: 1px solid var(--border); }
+.live { background:
+  radial-gradient(circle at 90% 6%, rgba(255, 159, 28, 0.10), transparent 45%),
+  radial-gradient(circle at 6% 96%, rgba(0, 229, 255, 0.07), transparent 45%); }
+.bus { background:
+  radial-gradient(circle at 8% 10%, rgba(56, 189, 248, 0.10), transparent 45%),
+  radial-gradient(circle at 92% 90%, rgba(255, 59, 48, 0.07), transparent 45%); }
+.analyzer { background:
+  radial-gradient(circle at 88% 8%, rgba(0, 229, 255, 0.10), transparent 45%),
+  radial-gradient(circle at 10% 92%, rgba(224, 64, 251, 0.08), transparent 45%); }
+.rifinire { background:
+  radial-gradient(circle at 10% 8%, rgba(255, 159, 28, 0.10), transparent 45%),
+  linear-gradient(180deg, rgba(42, 21, 11, 0.22), rgba(5, 7, 13, 0)); }
+.suonare { background:
+  radial-gradient(circle at 85% 10%, rgba(224, 64, 251, 0.09), transparent 45%),
+  radial-gradient(circle at 12% 90%, rgba(0, 229, 255, 0.08), transparent 45%); }
+.live h2, .bus h2, .analyzer h2, .rifinire h2, .suonare h2 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.1; font-weight: 800; margin: 10px 0 16px; }
+h2 .luce {
+  background: linear-gradient(90deg, var(--cyan), #8f7bff 55%, var(--magenta));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* le foto vere dei pannelli dell'app */
+.pannello-app { margin: 26px 0 0; }
+.pannello-app .scorre { border-radius: 14px; overflow: hidden; border: 2px solid var(--wood-edge); background: #070a12;
+  box-shadow: var(--shadow), 0 0 40px rgba(0, 229, 255, 0.08); }
+.pannello-app .scorre img { width: 100%; height: auto; }
+.pannello-app figcaption { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 920px; }
+.solo-telefono { display: none; }
+.cornice-app { margin: 0; }
+.cornice-app img { width: 100%; border-radius: 14px; border: 2px solid var(--wood-edge); box-shadow: var(--shadow); }
+.cornice-app figcaption { color: var(--muted); font-size: 15px; margin-top: 9px; }
+
+/* sulla schermata principale */
+.tre-punti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }   /* tre schede uguali in fila */
+.punto, .colonna, .tessera { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--border); border-radius: 14px; }
+.punto { padding: 16px 18px 14px; }
+.punto h3 { font-size: 17px; letter-spacing: 0.05em; color: var(--cyan); }
+.punto:nth-child(2) h3 { color: #e040fb; }
+.punto:nth-child(3) h3 { color: #ff9f1c; }
+.punto p { color: var(--muted); font-size: 16px; }
+.due-colonne { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+.colonna { padding: 18px 22px 8px; }
+.colonna h3 { font-size: 21px; margin-bottom: 8px; }
+.colonna.batteria h3 { color: #ff9f1c; }
+.colonna.pauli h3 { color: #ff5a4f; }
+.colonna p { color: var(--muted); font-size: 16.5px; margin-bottom: 12px; }
+
+/* i sei bus */
+.bus-vivo, .analyzer-vivo { margin: 28px 0 0; }
+.bus-vivo canvas, .analyzer-vivo canvas, .xy-vivo canvas, .tessera canvas { display: block; width: 100%; }
+.analyzer-vivo canvas { border-radius: 12px; box-shadow: var(--shadow), 0 0 60px rgba(0, 229, 255, 0.12); }
+.bus-vivo figcaption, .analyzer-vivo figcaption, .xy-vivo figcaption { color: var(--muted); font-size: 14.5px; margin-top: 10px; max-width: 920px; }
+.sotto-kicker { margin-top: 38px; color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.tessere { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }   /* tre tessere uguali */
+.tessera { padding: 12px 12px 14px; }
+.tessera h3 { font-size: 19px; letter-spacing: 0.08em; margin: 12px 6px 4px; color: var(--cyan); }
+.tessera:nth-child(2) h3 { color: #ff9f1c; }
+.tessera:nth-child(3) h3 { color: var(--magenta); }
+.tessera p { color: var(--muted); font-size: 15.5px; margin: 0 6px; }
+.nota-tessere { font-size: 14px; margin-top: 10px; }
+
+/* 3D ANALYZER */
+.analyzer-griglia, .rifinire-griglia { display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items: center; margin-top: 30px; }
+.titolo-zone { font-size: 22px; color: var(--cyan); margin-bottom: 10px; }
+.zone { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 14px; }   /* tre zone sempre in fila, come sullo schermo */
+.zone li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border-radius: 12px; text-align: center;
+  background: var(--panel); border: 1px solid rgba(0, 229, 255, 0.35); }
+.zone li b { font-size: 14px; color: var(--text); }
+.zone li span { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--cyan); }
+.analyzer-griglia p { color: #d3def2; font-size: 16.5px; }
+
+/* rifinire il suono */
+.voce { border-left: 3px solid var(--gold); padding: 2px 0 2px 16px; margin-bottom: 18px; }
+.voce h3 { color: var(--gold); letter-spacing: 0.08em; }
+.voce:nth-child(2) { border-left-color: var(--cyan); }
+.voce:nth-child(2) h3 { color: var(--cyan); }
+.voce p { color: #d3def2; font-size: 16.5px; }
+
+/* la radica e le tastiere */
+.targa { margin: 24px 0 18px; }
+.targa img { width: 100%; border-radius: 14px; border: 2px solid var(--wood-edge); box-shadow: var(--shadow); }
+.tastiere { margin-top: 22px; }
+.tastiere-scelta { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 760px; }   /* cinque tasti uguali */
+.tastiere-scelta button { font: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted);
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 6px; cursor: pointer; }
+.tastiere-scelta button:hover { color: var(--text); border-color: rgba(0, 229, 255, 0.45); }
+.tastiere-scelta button[aria-selected="true"] { color: #00121a; background: var(--cyan); border-color: var(--cyan); }
+.tastiere-scelta button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.tastiere-schermo { position: relative; margin-top: 14px; aspect-ratio: 2000 / 224; border-radius: 14px; overflow: hidden;
+  border: 2px solid var(--wood-edge); background: #070a12; box-shadow: var(--shadow), 0 0 40px rgba(0, 229, 255, 0.08); }
+.tastiere-schermo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease; }
+.tastiere-schermo img.acceso { opacity: 1; }
+.tastiere-testo { margin-top: 12px; min-height: 84px; }
+.tastiere-testo p { font-size: 17px; color: #dbe6fa; max-width: 880px; }
+.tastiere-testo b { color: var(--cyan); letter-spacing: 0.04em; }
+
+/* XY PAD */
+.xy-blocco { display: grid; grid-template-columns: 1.25fr 1fr; gap: 30px; align-items: center; margin-top: 44px; }
+.xy-vivo { margin: 0; }
+.xy-vivo canvas { border-radius: 12px; box-shadow: var(--shadow), 0 0 60px rgba(224, 64, 251, 0.12); }
+.xy-blocco h3 { font-size: 24px; color: var(--magenta); margin-bottom: 10px; }
+.xy-blocco p { font-size: 17px; margin-bottom: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .tastiere-schermo img { transition: none; } }
+@media (max-width: 900px) {
+  .due-colonne, .analyzer-griglia, .rifinire-griglia, .xy-blocco { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .chip { grid-template-columns: repeat(2, auto); }
+}
+@media (max-width: 600px) {
+  .live, .bus, .analyzer, .rifinire, .suonare { padding: 50px 0; }
+  .tre-punti, .tessere { grid-template-columns: 1fr; }
+  .solo-telefono { display: inline; }
+  /* sul telefono i pannelli larghi restano leggibili: si scorrono di lato */
+  .pannello-app .scorre { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .pannello-app .scorre img { width: auto; max-width: none; height: 150px; }
+  .pannello-app.alto .scorre img { height: 250px; }
+  .targa img { height: 64px; object-fit: cover; object-position: 100% center; }   /* sul telefono si vede la targa */
+  .tastiere-scelta button { font-size: 11.5px; letter-spacing: 0.03em; padding: 9px 2px; }
+  .tastiere-schermo { aspect-ratio: 3.1 / 1; }
+  .tastiere-schermo img { object-position: 50% center; }
+  .tastiere-testo { min-height: 124px; }
+  .zone li b { font-size: 13px; }
+  .zone li span { font-size: 11.5px; }
 }
