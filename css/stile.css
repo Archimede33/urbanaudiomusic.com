@@ -191,6 +191,9 @@ footer nav a:first-child { margin-left: 0; }
 .scoperta { grid-column: span 2; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
 .scoperta.larga { grid-column: span 3; }   /* KEYS e GATE KEYS: foto a striscia, due schede larghe nell'ultima riga */
 .scoperta.larga .scoperta-img { aspect-ratio: 27 / 10; }
+.scoperta.intera { grid-column: 1 / -1; flex-direction: row; }   /* SHARE: una scheda su tutta la riga, foto a sinistra e testo a destra */
+.scoperta.intera .scoperta-img { flex: 0 0 44%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--border); }
+.scoperta.intera .scoperta-testo { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 4px 0; }
 .scoperta-img { aspect-ratio: 16 / 10; background: #070a12; border-bottom: 1px solid var(--border); overflow: hidden; }
 .scoperta-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.6s ease; }
 .scoperta:hover .scoperta-img img { transform: scale(1.04); }
@@ -270,6 +273,8 @@ footer nav a:first-child { margin-left: 0; }
   .eq-vivo canvas { height: 240px; }
   .scoperte-griglia { grid-template-columns: repeat(2, 1fr); }
   .scoperta, .scoperta.larga { grid-column: auto; }
+  .scoperta.intera { grid-column: 1 / -1; flex-direction: column; }
+  .scoperta.intera .scoperta-img { flex: none; aspect-ratio: auto; border-right: 0; border-bottom: 1px solid var(--border); }
   .chip { grid-template-columns: repeat(4, auto); }
   .chip li { font-size: 14px; padding: 8px 12px; }
   .numeri-griglia { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
@@ -348,7 +353,8 @@ h2 .luce {
 
 /* i sei bus */
 .bus-vivo, .analyzer-vivo { margin: 28px 0 0; }
-.bus-vivo canvas, .analyzer-vivo canvas, .xy-vivo canvas, .tessera canvas { display: block; width: 100%; }
+.bus-vivo canvas, .analyzer-vivo canvas, .xy-vivo canvas { display: block; width: 100%; }
+.tessera video { display: block; width: 100%; height: auto; aspect-ratio: 660 / 180; border-radius: 10px; background: #000; }   /* gli schermi veri dell'app */
 .analyzer-vivo canvas { border-radius: 12px; box-shadow: var(--shadow), 0 0 60px rgba(0, 229, 255, 0.12); }
 .bus-vivo figcaption, .analyzer-vivo figcaption, .xy-vivo figcaption { color: var(--muted); font-size: 14.5px; margin-top: 10px; max-width: 920px; }
 .sotto-kicker { margin-top: 38px; color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
@@ -358,6 +364,7 @@ h2 .luce {
 .tessera:nth-child(2) h3 { color: #ff9f1c; }
 .tessera:nth-child(3) h3 { color: var(--magenta); }
 .tessera p { color: var(--muted); font-size: 15.5px; margin: 0 6px; }
+.tessera .leggi { font-size: 13.5px; margin-top: 8px; opacity: 0.85; }
 .nota-tessere { font-size: 14px; margin-top: 10px; }
 
 /* 3D ANALYZER */

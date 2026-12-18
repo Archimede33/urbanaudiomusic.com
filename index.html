@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UrbanSynth X — Premi PLAY. La tua traccia è già qui. | Urban Audio Music</title>
-  <meta name="description" content="UrbanSynth X, il sintetizzatore per iPad, iPhone e Mac: un suono caldo e morbido, preset che arrivano con il loro basso e la loro sequenza; sequencer, batteria e PAULI AETHER sulla schermata principale, un equalizzatore con ORBIT per ogni strumento, 3D ANALYZER, URBAN AMP 12, RIBBON, XY PAD, MOD MATRIX, MIDI MAP, URBAN MIXER, KEYS e GATE KEYS. Tutto in un'unica app.">
+  <meta name="description" content="UrbanSynth X, il sintetizzatore per iPad, iPhone e Mac: un suono caldo e morbido, preset che arrivano con il loro basso e la loro sequenza; sequencer, batteria e PAULI AETHER sulla schermata principale, un equalizzatore con ORBIT per ogni strumento, 3D ANALYZER, URBAN AMP 12, RIBBON, XY PAD, MOD MATRIX, MIDI MAP, URBAN MIXER, KEYS e GATE KEYS, SHARE con AirDrop. Tutto in un'unica app.">
   <link rel="icon" href="img/icona.jpg">
   <link rel="apple-touch-icon" href="img/icona.jpg">
-  <link rel="stylesheet" href="css/stile.css?v=5">
+  <link rel="stylesheet" href="css/stile.css?v=6">
 </head>
 <body>
 
@@ -43,7 +43,7 @@
   <!-- I NUMERI -->
   <section class="numeri" aria-label="UrbanSynth X in numeri">
     <div class="wrap numeri-griglia">
-      <div><b>32</b><span>voci</span></div>
+      <div><b>32</b><span>voci (48 sul Mac)</span></div>
       <div><b>512</b><span>step in 8 banchi</span></div>
       <div><b>400</b><span>suoni di batteria</span></div>
       <div><b>600</b><span>preset in 29 sezioni</span></div>
@@ -73,8 +73,8 @@
       <p class="intro">Per suonare dal vivo resti sulla schermata principale: la sequenza, la batteria e il PAULI sono già lì, pronti sotto le dita.</p>
 
       <figure class="pannello-app">
-        <div class="scorre"><img src="img/live_seq.jpg" width="2000" height="228" alt="Il pannello LIVE 32/64-SEQ della schermata principale: 32 pad in due righe, PANIC, OSC, VCF, SCOPE e 64-SEQ in alto, TRK 1, PLAY SEQ, M1, M2 e M3 a destra" loading="lazy" decoding="async"></div>
-        <figcaption><span class="solo-telefono">Scorri di lato per vedere tutto il pannello. </span>Il pannello LIVE 32/64-SEQ, come appare nell'app.</figcaption>
+        <div class="scorre"><img src="img/live_seq.jpg" width="2000" height="228" alt="Il pannello LIVE 32/64-SEQ della schermata principale: 32 pad in due righe, in alto DRIFT, D-GLUE, SC, PANIC, OSC, VCF, SCOPE e 64-SEQ, a destra TRK 1, PLAY SEQ, M1, M2 e M3" loading="lazy" decoding="async"></div>
+        <figcaption><span class="solo-telefono">Scorri di lato per vedere tutto il pannello. </span>Il pannello LIVE 32/64-SEQ, come appare nell'app. In alto, DRIFT, D-GLUE e SC accendono lo schermo dal vivo del bus (più giù, nella sezione dei bus).</figcaption>
       </figure>
       <div class="tre-punti">
         <article class="punto">
@@ -155,22 +155,25 @@
       <div class="sotto-kicker">Su ogni bus: DRIFT · D-GLUE · SC</div>
       <div class="tessere">
         <article class="tessera">
-          <canvas id="vivoDrift" role="img" aria-label="Illustrazione di DRIFT: un'onda che scivola piano rispetto all'onda di partenza"></canvas>
+          <video class="vista-vera" src="img/vista_drift.mp4" poster="img/vista_drift.jpg" width="660" height="180" muted loop playsinline preload="none" aria-label="Lo schermo DRIFT nell'app, sul bus INST 1 al 100%: l'onda prima (tratteggio) e dopo (linea) mentre suona il preset Celestial Dawn Breath PD"></video>
           <h3>DRIFT</h3>
           <p>Piccole variazioni lente di intonazione e di volume, come un nastro o un synth analogico. Il suono respira.</p>
+          <p class="leggi">Sullo schermo: tratteggio prima, linea dopo.</p>
         </article>
         <article class="tessera">
-          <canvas id="vivoGlue" role="img" aria-label="Illustrazione di D-GLUE: un giro di batteria con le punte arrotondate e il corpo più pieno"></canvas>
+          <video class="vista-vera" src="img/vista_dglue.mp4" poster="img/vista_dglue.jpg" width="660" height="180" muted loop playsinline preload="none" aria-label="Lo schermo D-GLUE nell'app, sul bus DRUM al 90%: i colpi della batteria prima (linea bianca) e dopo (arancio) mentre suona il preset Club Ibiza 30 CL"></video>
           <h3>D-GLUE</h3>
           <p>Compatta e scalda il bus: le punte si arrotondano, il corpo viene avanti. Gli strumenti suonano insieme, come incollati.</p>
+          <p class="leggi">Sullo schermo: linea bianca prima, arancio dopo; in alto, di quanti dB cambia il livello.</p>
         </article>
         <article class="tessera">
-          <canvas id="vivoSc" role="img" aria-label="Illustrazione di SC: a ogni colpo di cassa il livello del bus scende e risale"></canvas>
+          <video class="vista-vera" src="img/vista_sc.mp4" poster="img/vista_sc.jpg" width="660" height="180" muted loop playsinline preload="none" aria-label="Lo schermo SC nell'app, sul bus INST 2 all'80%: a ogni colpo di KICK la linea del volume scende e risale mentre suona il preset Club Ibiza 30 CL"></video>
           <h3>SC</h3>
           <p>A ogni colpo di KICK il bus si abbassa e risale: spazio alla cassa e quel respiro a tempo che fa ballare.</p>
+          <p class="leggi">Sullo schermo: il punto è il colpo di KICK, la linea è il volume del bus.</p>
         </article>
       </div>
-      <p class="testo-muto nota-tessere">Le tre tessere sono illustrazioni: mostrano come lavorano DRIFT, D-GLUE e SC, ingrandendo il movimento perché si veda.</p>
+      <p class="testo-muto nota-tessere">Le tre tessere sono gli schermi veri dell'app, mentre suona: nel pannello LIVE 32/64-SEQ i tasti DRIFT, D-GLUE e SC, accanto a PANIC, mostrano dal vivo il bus scelto. Qui suonano Celestial Dawn Breath PD (DRIFT su INST 1) e Club Ibiza 30 CL (D-GLUE su DRUM, SC su INST 2).</p>
 
       <figure class="pannello-app">
         <div class="scorre"><img src="img/eq_bus.jpg" width="2000" height="354" alt="L'equalizzatore nell'app: in alto DRUM, DRIFT, D-GLUE e SC, poi INST 1, EQ, TUBE, BELL, + BAND, - DEL e RESET; sotto il grafico con sei bande" loading="lazy" decoding="async"></div>
@@ -350,6 +353,14 @@
           <h3>GATE KEYS: il ritmo sotto le dita</h3>
           <p>Accendi GATE KEYS nella pagina 64-SEQ: mentre il sequencer suona, il suo GATE taglia a tempo anche le note che suoni tu, e l'arpeggiatore va a tempo con lui. Tieni un accordo e diventa ritmo.</p>
         </article>
+        <article class="scoperta intera">
+          <div class="scoperta-img contenuta"><img src="img/share.jpg" width="800" height="614" alt="La pagina SHARE delle impostazioni, PRESET SHARING: SHARE CURRENT PRESET, SHARE CURRENT BANK, SHARE CURRENT CC MAP e IMPORT PRESETS" loading="lazy"></div>
+          <div class="scoperta-testo">
+          <h3>SHARE: i preset viaggiano con AirDrop</h3>
+          <p>Nelle impostazioni, alla pagina SHARE, mandi il preset che stai suonando così com'è, anche ritoccato, o la tua mappa MIDI; su iPhone e iPad anche tutta la sua sezione. Con AirDrop passa in pochi secondi dal Mac all'iPhone o all'iPad, e dall'iPhone o dall'iPad al Mac. Sul Mac, SHARE ti mostra il file nel Finder: clic destro, Condividi, AirDrop.</p>
+          <p>Sull'iPhone e sull'iPad lo apri con UrbanSynth X, oppure lo scegli in File con IMPORT PRESETS; sul Mac UrbanSynth X lo prende da solo dalla cartella Download. Entra nella sua sezione, e sull'iPhone e sull'iPad un avviso ti dice dove l'ha messo. Se c'è già uguale, non lo copia una seconda volta.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -374,6 +385,7 @@
         <li>URBAN MIXER</li>
         <li>MOD MATRIX</li>
         <li>MIDI MAP</li>
+        <li>SHARE con AirDrop</li>
         <li>App e AUv3</li>
       </ul>
       <p class="sfida">Mettilo alla prova.</p>
@@ -387,7 +399,7 @@
         <div class="kicker">Ovunque tu sia</div>
         <h2>La creatività, nel palmo della mano.</h2>
         <p>Per dare a un suono energia e movimento, una volta dovevi chiuderti in studio. Ora lo fai dove sei: in treno, in aereo, con le tue cuffie; in viaggio con gli amici, a una festa. E poi in studio, per rifinire la traccia della tua vita.</p>
-        <p>Su iPad e su iPhone, anche in verticale, e sul Mac. Come app da sola o come strumento AUv3 dentro le tue app musicali, con tastiere e controller MIDI USB e Bluetooth.</p>
+        <p>Su iPad e su iPhone, anche in verticale, e sul Mac. Come app da sola o come strumento AUv3 dentro le tue app musicali, con tastiere e controller MIDI USB e Bluetooth. E i tuoi preset passano dall'uno all'altro con AirDrop.</p>
         <p class="testo-muto didascalia-live">Sullo sfondo: il set prima di un live.</p>
         <div class="bottoni">
           <a class="btn secondario" href="https://archimede33.github.io/urbansynth-x-manual/">Il manuale completo</a>
@@ -417,6 +429,6 @@
 </footer>
 
 <script src="js/movimento.js?v=4" defer></script>
-<script src="js/vivi.js?v=4" defer></script>
+<script src="js/vivi.js?v=5" defer></script>
 </body>
 </html>

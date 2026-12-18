@@ -2,11 +2,12 @@
    Ogni disegno rifa' quello che fa l'app, con le sue formule e i suoi colori:
    - busVivo: i sei bus dell'equalizzatore (INST 1, INST 2, OSC, DRUM, ALL, PAULI), ognuno con la sua ORBIT;
      i percorsi sono quelli di ORBIT MOTION nell'app (ORBIT, SPIRAL, VOCAL, INF, LFO SIN, PULSE);
-   - vivoDrift, vivoGlue, vivoSc: come lavorano DRIFT, D-GLUE e SC (tempi dello SC come nell'app: 0,5 ms e 145 ms);
    - analyzerVivo: il 3D ANALYZER (oscilloscopio, filtro a 4 poli, inviluppi del filtro e del volume)
      con le formule di disegno dell'app e un dito che trascina;
    - xyVivo: la pagina XY PAD (CUTOFF e RESONANCE del layer 1, scala del CUTOFF come nell'app).
-   Si muovono solo quando sono sullo schermo; con "riduci movimento" restano fermi. Nessun suono: sono disegni. */
+   Si muovono solo quando sono sullo schermo; con "riduci movimento" restano fermi. Nessun suono: sono disegni.
+   Le tessere DRIFT, D-GLUE e SC non sono disegni: sono video degli schermi veri dell'app (video.vista-vera), che partono
+   quando si vedono e si fermano quando escono; con "riduci movimento" resta la loro immagine ferma. */
 (function () {
   "use strict";
   var fermo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -196,80 +197,6 @@
       ctx.strokeStyle = b.col; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(nx, ny, 2.2, 0, TAU); ctx.fill();
       ctx.restore();
-    }
-  }
-
-  // ------------------------------------------------------------------ 2. DRIFT, D-GLUE, SC
-  function tesseraAltezza() { return 96; }
-  function fondoTessera(ctx, W, H) {
-    ctx.clearRect(0, 0, W, H);
-    rr(ctx, 0.5, 0.5, W - 1, H - 1, 10); ctx.fillStyle = "#060a14"; ctx.fill();
-    ctx.strokeStyle = "rgba(56, 120, 200, 0.18)"; ctx.lineWidth = 1; ctx.stroke();
-    ctx.strokeStyle = "rgba(120, 170, 230, 0.18)";
-    ctx.beginPath(); ctx.moveTo(10, Math.round(H / 2) + 0.5); ctx.lineTo(W - 10, Math.round(H / 2) + 0.5); ctx.stroke();
-  }
-  // DRIFT: la stessa onda, con altezza e volume che si spostano piano (qui ingranditi per vederli)
-  function disegnaDrift(d, t) {
-    var ctx = d.ctx, W = d.W, H = d.H, c = "#00e5ff";
-    fondoTessera(ctx, W, H);
-    var giri = 3.2, scorre = t * 0.35;
-    var spost = 0.05 * Math.sin(t * 0.61) + 0.03 * Math.sin(t * 1.37 + 1.1);     // intonazione che scivola
-    var vol = 1 + 0.10 * Math.sin(t * 0.43 + 2.0) + 0.05 * Math.sin(t * 1.9);   // volume che respira
-    var A = (H / 2 - 12);
-    ctx.setLineDash([3, 4]); ctx.strokeStyle = "rgba(154, 171, 202, 0.35)"; ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (var x = 10; x <= W - 10; x += 2) { var u = (x - 10) / (W - 20); var y = H / 2 - Math.sin(TAU * (u * giri - scorre)) * A * 0.92; if (x === 10) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-    ctx.stroke(); ctx.setLineDash([]);
-    ctx.shadowColor = alfa(c, 0.6); ctx.shadowBlur = 8; ctx.strokeStyle = c; ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (var x2 = 10; x2 <= W - 10; x2 += 2) { var u2 = (x2 - 10) / (W - 20); var y2 = H / 2 - Math.sin(TAU * (u2 * giri * (1 + spost) - scorre)) * A * 0.92 * vol; if (x2 === 10) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2); }
-    ctx.stroke(); ctx.shadowBlur = 0;
-  }
-  // un giro di batteria a 120 BPM: cassa sui quarti, rullante sul 2 e sul 4, charleston sugli ottavi
-  function batteria(tempo) {
-    var b = tempo * 2, q = b - Math.floor(b), ott = b * 2 - Math.floor(b * 2), n = Math.floor(b);
-    var cassa = Math.exp(-q / 0.09);
-    var rull = (n % 2 === 1) ? 0.75 * Math.exp(-q / 0.06) : 0;
-    var hat = 0.35 * Math.exp(-ott / 0.03);
-    return Math.min(1.25, cassa + rull + hat);
-  }
-  // D-GLUE: le punte si arrotondano e il corpo viene avanti (compressione morbida piu' un po' di calore)
-  function disegnaGlue(d, t) {
-    var ctx = d.ctx, W = d.W, H = d.H, c = "#ff9f1c";
-    fondoTessera(ctx, W, H);
-    var finestra = 2.0, A = H / 2 - 10, passo = 3;
-    for (var x = 10; x <= W - 10; x += passo) {
-      var tau = t - finestra + (x - 10) / (W - 20) * finestra;
-      var e = batteria(tau);
-      var crudo = e / 1.25;
-      var unito = Math.tanh(1.9 * crudo) / Math.tanh(1.9);   // stesso picco, piu' corpo
-      var hC = crudo * A, hU = unito * A * 0.9;
-      ctx.fillStyle = "rgba(154, 171, 202, 0.22)";
-      ctx.fillRect(x, H / 2 - hC, passo - 1, hC * 2);
-      ctx.fillStyle = alfa(c, 0.85);
-      ctx.fillRect(x, H / 2 - hU, passo - 1, hU * 2);
-    }
-  }
-  // SC: a ogni colpo di KICK il bus scende subito (0,5 ms) e risale in 145 ms, come nell'app
-  function disegnaSc(d, t) {
-    var ctx = d.ctx, W = d.W, H = d.H, c = "#00e5ff", k = "#ff9f1c";
-    fondoTessera(ctx, W, H);
-    var finestra = 2.0, A = H / 2 - 14, passo = 2;
-    ctx.fillStyle = alfa(c, 0.75);
-    for (var x = 10; x <= W - 10; x += passo) {
-      var tau = t - finestra + (x - 10) / (W - 20) * finestra;
-      var dal = (tau * 2 - Math.floor(tau * 2)) / 2;   // secondi dall'ultima cassa (120 BPM)
-      var giu = 1 - 0.78 * Math.exp(-dal / 0.145);
-      var onda = 0.55 + 0.45 * Math.abs(Math.sin(tau * 37.0) * Math.cos(tau * 11.0));
-      var h = A * giu * onda;
-      ctx.fillRect(x, H / 2 - h, passo - 0.6, h * 2);
-    }
-    // i colpi di cassa, in basso
-    for (var bt = Math.ceil((t - finestra) * 2) / 2; bt <= t; bt += 0.5) {
-      var xx = 10 + (bt - (t - finestra)) / finestra * (W - 20);
-      ctx.fillStyle = k; rr(ctx, xx - 3, H - 11, 6, 6, 2); ctx.fill();
-      ctx.strokeStyle = alfa(k, 0.35); ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(Math.round(xx) + 0.5, 8); ctx.lineTo(Math.round(xx) + 0.5, H - 13); ctx.stroke();
     }
   }
 
@@ -480,11 +407,23 @@
 
   // ------------------------------------------------------------------ avvio
   registra("busVivo", busAltezza, disegnaBus, 3.0);
-  registra("vivoDrift", tesseraAltezza, disegnaDrift, 1.0);
-  registra("vivoGlue", tesseraAltezza, disegnaGlue, 1.37);
-  registra("vivoSc", tesseraAltezza, disegnaSc, 1.37);
   registra("analyzerVivo", anAltezza, disegnaAnalyzer, 14.2);   // da fermo: l'inviluppo del filtro mentre il dito lo tira
   registra("xyVivo", xyAltezza, disegnaXY, 4.0);
+
+  // ------------------------------------------------------------------ gli schermi veri dell'app (DRIFT, D-GLUE, SC)
+  var viste = document.querySelectorAll("video.vista-vera");
+  for (var iv = 0; iv < viste.length; iv++) {
+    (function (v) {
+      v.muted = true;
+      if (fermo) return;   // "riduci movimento": resta l'immagine ferma
+      function suona() { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (e) {
+          if (e[0].isIntersecting) { if (v.preload !== "auto") v.preload = "auto"; suona(); } else v.pause();
+        }, { rootMargin: "120px" }).observe(v);
+      } else { v.preload = "auto"; suona(); }
+    })(viste[iv]);
+  }
 
   // ------------------------------------------------------------------ le cinque tastiere
   var box = document.querySelector("[data-tastiere]");
