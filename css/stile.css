@@ -187,8 +187,10 @@ footer nav a:first-child { margin-left: 0; }
 .play p { margin-bottom: 14px; font-size: 18px; }
 .bagliore { box-shadow: var(--shadow), 0 0 60px rgba(0, 229, 255, 0.18), 0 0 120px rgba(255, 42, 157, 0.10); }
 
-.scoperte-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
-.scoperta { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.scoperte-griglia { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin-top: 26px; }   /* 6 colonne: le schede normali ne prendono 2 (tre in fila), le larghe 3 (due in fila) */
+.scoperta { grid-column: span 2; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.scoperta.larga { grid-column: span 3; }   /* KEYS e GATE KEYS: foto a striscia, due schede larghe nell'ultima riga */
+.scoperta.larga .scoperta-img { aspect-ratio: 27 / 10; }
 .scoperta-img { aspect-ratio: 16 / 10; background: #070a12; border-bottom: 1px solid var(--border); overflow: hidden; }
 .scoperta-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.6s ease; }
 .scoperta:hover .scoperta-img img { transform: scale(1.04); }
@@ -267,6 +269,7 @@ footer nav a:first-child { margin-left: 0; }
   .play-griglia, .ovunque-griglia, .movimento-griglia { grid-template-columns: 1fr; }
   .eq-vivo canvas { height: 240px; }
   .scoperte-griglia { grid-template-columns: repeat(2, 1fr); }
+  .scoperta, .scoperta.larga { grid-column: auto; }
   .chip { grid-template-columns: repeat(4, auto); }
   .chip li { font-size: 14px; padding: 8px 12px; }
   .numeri-griglia { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
