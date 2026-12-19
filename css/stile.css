@@ -481,3 +481,13 @@ footer .wrap.piede { align-items: center; gap: 24px 32px; }
 @media (max-width: 900px) { .pauli-griglia { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .consigli-mod ol { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .pauli-griglia { grid-template-columns: 1fr; } .pauli-pagina { padding: 50px 0; } .consigli-mod { padding: 18px 18px 8px; } }
+
+/* [19/12/2026] Il cursore laterale: scorrimento e zoom a croce */
+.cursore { padding: 70px 0; }
+.cursore-video { margin: 22px 0 26px; }
+.cursore-video video { display: block; width: 100%; height: auto; border-radius: 14px; border: 2px solid var(--wood-edge); box-shadow: var(--shadow), 0 0 60px rgba(0, 229, 255, 0.12); background: #050811; }
+.cursore-video figcaption { color: var(--muted); font-size: 15px; margin-top: 9px; }
+.cursore-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cursore-griglia .colonna h3 { color: var(--cyan); }
+@media (max-width: 900px) { .cursore-griglia { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cursore-griglia { grid-template-columns: 1fr; } .cursore { padding: 50px 0; } }
