@@ -461,4 +461,39 @@
       } else { vista = true; }
     }
   }
+  // ------------------------------------------------------------------ [19/12/2026] le tre facce del 64-SEQ
+  var facce = document.querySelector("[data-facce]");
+  if (facce) {
+    var fT = facce.querySelectorAll("[data-k]"), fF = facce.querySelectorAll("[data-foto]"), fX = facce.querySelectorAll("[data-testo]");
+    var fOrd = [], fAtt = 0, fToc = false, fTimer = 0, fVista = false;
+    for (var fa = 0; fa < fT.length; fa++) fOrd.push(fT[fa].getAttribute("data-k"));
+    var fMostra = function (i) {
+      fAtt = i; var k = fOrd[i];
+      for (var b = 0; b < fT.length; b++) {
+        var sel = fT[b].getAttribute("data-k") === k;
+        fT[b].setAttribute("aria-selected", sel ? "true" : "false");
+        fT[b].tabIndex = sel ? 0 : -1;
+      }
+      for (var c = 0; c < fF.length; c++) fF[c].classList.toggle("acceso", fF[c].getAttribute("data-foto") === k);
+      for (var e = 0; e < fX.length; e++) fX[e].hidden = fX[e].getAttribute("data-testo") !== k;
+    };
+    for (var ff = 0; ff < fT.length; ff++) {
+      (function (i) {
+        fT[i].addEventListener("click", function () { fToc = true; clearInterval(fTimer); fMostra(i); });
+        fT[i].addEventListener("keydown", function (ev) {
+          if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+          ev.preventDefault(); fToc = true; clearInterval(fTimer);
+          var n = (i + (ev.key === "ArrowRight" ? 1 : fOrd.length - 1)) % fOrd.length;
+          fMostra(n); fT[n].focus();
+        });
+      })(ff);
+    }
+    fMostra(0);
+    if (!fermo) {
+      fTimer = setInterval(function () { if (!fToc && fVista) fMostra((fAtt + 1) % fOrd.length); }, 4200);
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { fVista = en[0].isIntersecting; }, { threshold: 0.4 }).observe(facce);
+      } else { fVista = true; }
+    }
+  }
 })();

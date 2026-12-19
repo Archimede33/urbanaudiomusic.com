@@ -7,7 +7,7 @@
   <meta name="description" content="UrbanSynth X, il sintetizzatore per iPad, iPhone e Mac: un suono caldo e morbido, preset che arrivano con il loro basso e la loro sequenza; sequencer, batteria e PAULI AETHER sulla schermata principale, un equalizzatore con ORBIT per ogni strumento, 3D ANALYZER, URBAN AMP 12, RIBBON, XY PAD, MOD MATRIX, MIDI MAP, URBAN MIXER, KEYS e GATE KEYS, SHARE con AirDrop. Tutto in un'unica app.">
   <link rel="icon" href="img/icona.jpg">
   <link rel="apple-touch-icon" href="img/icona.jpg">
-  <link rel="stylesheet" href="css/stile.css?v=6">
+  <link rel="stylesheet" href="css/stile.css?v=7">
 </head>
 <body>
 
@@ -111,6 +111,66 @@
   </section>
 
   <!-- IL CURSORE LATERALE: scorrimento e zoom a croce, con l'app vera (19/12/2026) -->
+  <section id="seq64" class="seq64">
+    <div class="wrap">
+      <div class="kicker">64-SEQ · il cuore del live</div>
+      <h2>Tre facce. <span class="luce">Un solo groove.</span></h2>
+      <p class="intro">Premi 64-SEQ e si apre la pagina completa della sequenza. Ha una faccia per ogni traccia: INSTRUMENT 1, INSTRUMENT 2 e DRUM. Girano insieme sullo stesso tempo, ognuna con la sua lunghezza e la sua velocità, e passi dall'una all'altra con un tocco, senza fermare niente.</p>
+
+      <div class="facce" data-facce>
+        <div class="facce-scelta" role="tablist" aria-label="Le tre facce del 64-SEQ">
+          <button type="button" role="tab" id="faccia-1" class="f-ciano" aria-controls="facce-schermo" aria-selected="true" data-k="inst1">INSTRUMENT 1</button>
+          <button type="button" role="tab" id="faccia-2" class="f-magenta" aria-controls="facce-schermo" aria-selected="false" data-k="inst2" tabindex="-1">INSTRUMENT 2</button>
+          <button type="button" role="tab" id="faccia-3" class="f-arancio" aria-controls="facce-schermo" aria-selected="false" data-k="drum" tabindex="-1">DRUM</button>
+        </div>
+        <div class="facce-schermo" id="facce-schermo" role="tabpanel">
+          <img class="acceso" data-foto="inst1" src="img/seq_faccia_inst1.jpg" width="1600" height="927" alt="La faccia INSTRUMENT 1 del 64-SEQ: in alto i tasti INSTRUMENT 1, INSTRUMENT 2 e DRUM, le manopole e LEN, ROOT e SCALE; al centro i 64 step in ciano; in basso i banchi da A a H, le righe T1, T2 e T3, DRUM LAB e le quattro macchine" loading="lazy" decoding="async">
+          <div class="foto-in-arrivo" data-foto="inst2" role="img" aria-label="Foto della faccia INSTRUMENT 2 in arrivo"><span>INSTRUMENT 2</span><small>foto dall'app in arrivo</small></div>
+          <div class="foto-in-arrivo arancio" data-foto="drum" role="img" aria-label="Foto della faccia DRUM in arrivo"><span>DRUM</span><small>foto dall'app in arrivo</small></div>
+        </div>
+        <div class="facce-testo" aria-live="polite">
+          <p data-testo="inst1"><b class="t-ciano">INSTRUMENT 1</b>, in ciano: la sequenza della prima voce del preset. 64 step, ognuno con le sue corsie: GATE, VEL, PITCH, OCT, CUTOFF e RES. ROOT e SCALE scelgono tonalità e scala, LOAD MIDI carica un file e il MIDI FEDELE lo suona esattamente com'è.</p>
+          <p data-testo="inst2" hidden><b class="t-magenta">INSTRUMENT 2</b>, in magenta: la seconda voce, con una sequenza tutta sua. Un basso sotto un arpeggio, una risposta, un contrappunto: le due voci si intrecciano a tempo.</p>
+          <p data-testo="drum" hidden><b class="t-arancio">DRUM</b>, in arancio: la batteria. In alto gli 8 strumenti, KICK, DRUM 1, DRUM 2, MULTI, SNARE, HI-HAT 1, HI-HAT 2 e CLAP, ognuno con i suoi 64 step: 512 step in ogni banco. In basso DRUM LAB e le quattro macchine.</p>
+        </div>
+      </div>
+
+      <div class="seq-punti">
+        <article class="punto">
+          <h3>8 banchi, da A a H</h3>
+          <p>Sono gli otto tasti in fondo. Ogni traccia ha i suoi 8 banchi da 64 step e la sua catena, che vedi nelle righe T1, T2 e T3. In AUTO i banchi si susseguono da soli a fine giro, e con un doppio tocco ne salti uno; con MAN LOCK il banco resta finché non lo cambi tu.</p>
+        </article>
+        <article class="punto">
+          <h3>Scrivi mentre suona</h3>
+          <p>Mentre un banco suona ne prepari un altro: tocchi la sua lettera e lo modifichi senza fermare la musica. COPY e PASTE copiano un banco intero, |&lt; A torna all'inizio, e annulla e ripeti sono sempre lì.</p>
+        </article>
+        <article class="punto">
+          <h3>DRUM: 512 step per banco</h3>
+          <p>Ogni strumento della batteria ha i suoi 64 step, quindi ogni banco ne ha 512. E con gli 8 banchi ogni strumento arriva a 512 step tutti suoi: spazio per groove lunghi, variazioni e fill.</p>
+        </article>
+        <article class="punto">
+          <h3>∞ GENERATE</h3>
+          <p>Tocchi il logo e nasce una sequenza nuova, con il generatore che scegli in basso. <b>EUCLID</b>: poliritmi euclidei con gli accenti. <b>P-LOCK</b>: 16 groove e 6 linee melodiche, con valori diversi su singoli step. <b>MODULR</b>: un giro di 8 o 12 step che cambia piano piano. <b>DRUM-8</b>: otto groove completi su tutti gli strumenti della batteria, con il fill alla quarta battuta. Non ti convince? Annulla e riprova.</p>
+        </article>
+        <article class="punto">
+          <h3>DRUM LAB, a un tocco</h3>
+          <p>In basso, DRUM LAB apre l'Urban Drum Lab 8: 8 canali, 73 controlli e quattro macchine, ANALOG 8, HYBRID PULSE, MODULAR PERC e FM DRUMS, ognuna con i suoi pattern. Da lì, TRK 1, TRK 2 e TRK 3 SEQ ti riportano alle tre facce. Con il lucchetto chiuso la batteria resta accesa anche mentre cambi preset.</p>
+        </article>
+        <article class="punto">
+          <h3>Gli effetti della batteria, ovunque</h3>
+          <p>Per ogni canale calore, botta, Insert Drive, riverbero e delay; nel DRUM LAB anche Beat Roll da 1/8 a 1/64 e HH CHOKE; sul bus <a href="#bus">DRIFT, D-GLUE e SC</a>. Li ritrovi in ogni pagina in cui suoni la batteria: nel DRUM LAB, sulla console DRUM 8 e sulla schermata principale.</p>
+        </article>
+      </div>
+
+      <figure class="pannello-app seq-drumlab">
+        <img src="img/drumlab.jpg" width="1400" height="948" alt="L'Urban Drum Lab 8: in alto TRK 1, TRK 2, TRK 3 SEQ, KIT, HH CHOKE, MAP, DRAG MIDI, DRAG WAV e BEAT ROLL; sotto gli 8 canali, ognuno con M, S, ARP, G+ACC, W, l'Insert Drive e le sue manopole" loading="lazy" decoding="async">
+        <figcaption>L'Urban Drum Lab 8, come appare nell'app: dalla faccia DRUM ci arrivi con un tocco, e da qui torni alle tre facce del 64-SEQ.</figcaption>
+      </figure>
+
+      <p class="seq-live"><b>Per chi suona dal vivo.</b> Sulla schermata principale M1, M2 e M3 spengono e riaccendono una traccia a tempo, e con MIDI MAP i tasti del 64-SEQ si comandano da un controller. Sul Mac, DRAG MIDI e DRAG WAV portano la sequenza dritta nel tuo programma musicale.</p>
+    </div>
+  </section>
+
   <section id="cursore" class="cursore">
     <div class="wrap">
       <div class="kicker">CURSORE LATERALE · ZOOM A CROCE · DUE DITA</div>
@@ -416,7 +476,7 @@
         <article class="scoperta">
           <div class="scoperta-img"><img src="img/seq64.jpg" width="1400" height="948" alt="Il sequencer a 64 step"></div>
           <h3>MIDI FEDELE e 64 step</h3>
-          <p>Carichi un file MIDI e UrbanSynth X lo suona esattamente com'è, mostrandolo negli step del sequencer. Tre tracce, fino a 8 banchi concatenati, e GENERATE per nuove idee. Sul Mac, con DRAG MIDI e DRAG WAV trascini la traccia, come note o come audio, dritta nel tuo programma musicale.</p>
+          <p>Carichi un file MIDI e UrbanSynth X lo suona esattamente com'è, mostrandolo negli step del sequencer. Tre tracce, fino a 8 banchi concatenati, e GENERATE per nuove idee. Sul Mac, con DRAG MIDI e DRAG WAV trascini la traccia, come note o come audio, dritta nel tuo programma musicale. <a href="#seq64">Guarda le tre facce</a></p>
         </article>
         <article class="scoperta">
           <div class="scoperta-img"><img src="img/drumlab.jpg" width="1400" height="948" alt="Urban Drum Lab 8"></div>
@@ -532,6 +592,6 @@
 </footer>
 
 <script src="js/movimento.js?v=4" defer></script>
-<script src="js/vivi.js?v=5" defer></script>
+<script src="js/vivi.js?v=6" defer></script>
 </body>
 </html>

@@ -493,3 +493,58 @@ footer .wrap.piede { align-items: center; gap: 24px 32px; }
 @media (max-width: 600px) { .cursore-griglia { grid-template-columns: 1fr; } .cursore { padding: 50px 0; } }
 .pauli-storia { margin-top: 16px; padding: 14px 18px; border-left: 3px solid #ff3b30; border-radius: 10px; background: rgba(255, 59, 48, 0.07); color: #e9eefb; font-size: 16.5px; max-width: 920px; }
 .pauli-storia b { color: #ff7a70; }
+
+/* [19/12/2026] 64-SEQ: le tre facce (INSTRUMENT 1, INSTRUMENT 2, DRUM), i banchi, GENERATE e la batteria */
+.seq64 { padding: 70px 0; border-top: 1px solid var(--border); background:
+  radial-gradient(circle at 8% 8%, rgba(0, 229, 255, 0.09), transparent 45%),
+  radial-gradient(circle at 50% 55%, rgba(224, 64, 251, 0.05), transparent 50%),
+  radial-gradient(circle at 92% 92%, rgba(255, 159, 28, 0.10), transparent 45%); }
+.seq64 h2 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.1; font-weight: 800; margin: 10px 0 16px; }
+.facce { margin-top: 22px; }
+.facce-scelta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 640px; }
+.facce-scelta button { font: inherit; font-size: 15px; font-weight: 800; letter-spacing: 0.06em; padding: 11px 6px; border-radius: 10px; cursor: pointer;
+  background: linear-gradient(180deg, #141c2c, #0a0f19); border: 1px solid var(--border); }
+.facce-scelta .f-ciano { color: var(--cyan); }
+.facce-scelta .f-magenta { color: #e040fb; }
+.facce-scelta .f-arancio { color: #ff9f1c; }
+.facce-scelta .f-ciano[aria-selected="true"] { color: #00121a; background: var(--cyan); border-color: var(--cyan); }
+.facce-scelta .f-magenta[aria-selected="true"] { color: #1a0020; background: #e040fb; border-color: #e040fb; }
+.facce-scelta .f-arancio[aria-selected="true"] { color: #1f1100; background: #ff9f1c; border-color: #ff9f1c; }
+.facce-scelta button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.facce-schermo { position: relative; margin-top: 14px; aspect-ratio: 1600 / 927; border-radius: 14px; overflow: hidden;
+  border: 2px solid var(--wood-edge); background: #070a12; box-shadow: var(--shadow); }
+.facce-schermo > img, .facce-schermo > .foto-in-arrivo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease; }
+.facce-schermo > .acceso { opacity: 1; }
+.foto-in-arrivo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  background: radial-gradient(circle at 50% 40%, rgba(224, 64, 251, 0.16), #070a12 70%); }
+.foto-in-arrivo span { font-size: clamp(22px, 4vw, 40px); font-weight: 800; letter-spacing: 0.08em; color: #e040fb; }
+.foto-in-arrivo.arancio { background: radial-gradient(circle at 50% 40%, rgba(255, 159, 28, 0.16), #070a12 70%); }
+.foto-in-arrivo.arancio span { color: #ff9f1c; }
+.foto-in-arrivo small { color: var(--muted); font-size: 15px; }
+.facce-testo { margin-top: 12px; min-height: 84px; }
+.facce-testo p { font-size: 17px; color: #dbe6fa; max-width: 920px; }
+.facce-testo b { letter-spacing: 0.04em; }
+.t-ciano { color: var(--cyan); }
+.t-magenta { color: #e040fb; }
+.t-arancio { color: #ff9f1c; }
+.seq-punti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.seq-punti .punto:nth-child(1) h3 { color: var(--cyan); }
+.seq-punti .punto:nth-child(2) h3 { color: #e040fb; }
+.seq-punti .punto:nth-child(3) h3 { color: #ff9f1c; }
+.seq-punti .punto:nth-child(4) h3 { color: var(--gold); }
+.seq-punti .punto:nth-child(5) h3 { color: #38bdf8; }
+.seq-punti .punto:nth-child(6) h3 { color: #22c55e; }
+.seq-punti .punto b { color: #e9eefb; }
+.seq-drumlab img { display: block; width: 100%; height: auto; border-radius: 14px; border: 2px solid var(--wood-edge); background: #070a12; }
+.seq-live { margin-top: 18px; padding: 14px 18px; border-left: 3px solid var(--gold); border-radius: 10px; background: rgba(255, 184, 0, 0.07);
+  color: #e9eefb; font-size: 16.5px; max-width: 920px; }
+.seq-live b { color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .facce-schermo > img, .facce-schermo > .foto-in-arrivo { transition: none; } }
+@media (max-width: 900px) { .seq-punti { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .seq64 { padding: 50px 0; }
+  .seq-punti { grid-template-columns: 1fr; }
+  .facce-scelta button { font-size: 12px; letter-spacing: 0.02em; padding: 10px 2px; }
+  .facce-testo { min-height: 150px; }
+  .foto-in-arrivo small { font-size: 12.5px; }
+}
