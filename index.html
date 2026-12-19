@@ -7,7 +7,7 @@
   <meta name="description" content="UrbanSynth X, il sintetizzatore per iPad, iPhone e Mac: un suono caldo e morbido, preset che arrivano con il loro basso e la loro sequenza; sequencer, batteria e PAULI AETHER sulla schermata principale, un equalizzatore con ORBIT per ogni strumento, 3D ANALYZER, URBAN AMP 12, RIBBON, XY PAD, MOD MATRIX, MIDI MAP, URBAN MIXER, KEYS e GATE KEYS, SHARE con AirDrop. Tutto in un'unica app.">
   <link rel="icon" href="img/icona.jpg">
   <link rel="apple-touch-icon" href="img/icona.jpg">
-  <link rel="stylesheet" href="css/stile.css?v=7">
+  <link rel="stylesheet" href="css/stile.css?v=9">
 </head>
 <body>
 
@@ -40,6 +40,16 @@
     <p class="didascalia-studio">Lo studio dove nasce UrbanSynth X</p>
   </section>
 
+  <!-- VETRINA: UrbanSynth X, da solo, subito dopo l'apertura -->
+  <section class="vetrina" aria-label="UrbanSynth X">
+    <div class="wrap">
+      <figure class="vetrina-synth">
+        <img src="img/synth_vero.jpg" width="1016" height="565" alt="UrbanSynth X: pannello nero con manopole illuminate, schermi, fianchi in legno e tastiera">
+        <figcaption>UrbanSynth <b>X</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- I NUMERI -->
   <section class="numeri" aria-label="UrbanSynth X in numeri">
     <div class="wrap numeri-griglia">
@@ -47,6 +57,45 @@
       <div><b>512</b><span>step in 8 banchi</span></div>
       <div><b>400</b><span>suoni di batteria</span></div>
       <div><b>600</b><span>preset in 29 sezioni</span></div>
+    </div>
+  </section>
+
+  <!-- ASCOLTA: i 29 preset scelti da Urbano, suonati sulla tastiera a 61 tasti -->
+  <section id="ascolta" class="ascolta">
+    <div class="wrap">
+      <div class="kicker">Ascolta</div>
+      <h2>Suonalo qui, adesso.</h2>
+      <p class="ascolta-intro">29 preset scelti da Urbano, dalle sezioni della libreria. Scegline uno e suona la tastiera: con il mouse, anche trascinando, con le dita o con la tastiera del computer. Oppure premi <b>&#9654;</b> e ascolta una frase.</p>
+      <p class="testo-muto ascolta-nota">Ogni nota è registrata dall'app con gli effetti del suo preset, così com'è.</p>
+
+      <div class="strumento" role="group" aria-label="UrbanSynth X: tastiera a 61 tasti per ascoltare i preset">
+        <div class="strumento-testa">
+          <div class="display">
+            <button type="button" class="freccia" id="presetPrec" aria-label="Preset precedente">&lt;</button>
+            <div class="display-testo" aria-live="polite">
+              <span class="banco" id="dispBanco">04 PADS</span>
+              <span class="nome" id="dispNome">Cosmic Intro Pad 21</span>
+              <span class="stato-disp" id="dispStato">Suona la tastiera</span>
+            </div>
+            <button type="button" class="freccia" id="presetSucc" aria-label="Preset successivo">&gt;</button>
+          </div>
+          <button type="button" class="btn-frase" id="btnFrase" aria-label="Ascolta una frase suonata con questo preset"><span>&#9654;</span> FRASE</button>
+          <div class="targa" aria-hidden="true"><i></i>URBAN SYNTH <b>X 3D</b><i></i></div>
+        </div>
+        <input type="range" class="cursore-tastiera" id="cursoreTastiera" min="0" max="100" value="50" aria-label="Sposta la tastiera" hidden>
+        <div class="strumento-corpo">
+          <div class="fianco" aria-hidden="true"></div>
+          <div class="letto" id="letto">
+            <div class="tastiera" id="tastiera" aria-label="Tastiera da C1 a C6"></div>
+          </div>
+          <div class="fianco" aria-hidden="true"></div>
+        </div>
+        <div class="strumento-base" aria-hidden="true"></div>
+      </div>
+      <p class="testo-muto ascolta-tasti">Tastiera del computer: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> suonano da C3; <kbd>Z</kbd> e <kbd>X</kbd> cambiano ottava.</p>
+
+      <h3 class="ascolta-titolo">I 29 preset</h3>
+      <div class="preset-griglia" id="presetGriglia"></div>
     </div>
   </section>
 
@@ -593,5 +642,6 @@
 
 <script src="js/movimento.js?v=4" defer></script>
 <script src="js/vivi.js?v=6" defer></script>
+<script src="js/preascolto.js?v=1" defer></script>
 </body>
 </html>
