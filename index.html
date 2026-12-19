@@ -138,6 +138,16 @@
           <p>E nella MOD MATRIX frequenza e guadagno di ogni banda possono seguire gli inviluppi: l'equalizzazione cambia a ogni nota che suoni.</p>
         </article>
       </div>
+      <div class="consigli-mod">
+        <h3>MOD MATRIX in cinque consigli</h3>
+        <ol>
+          <li><b>La destinazione è l'ultimo comando che tocchi.</b> Il suo nome si illumina in alto per 2 secondi e resta anche se chiudi e riapri MOD.</li>
+          <li><b>Con MOD aperta</b> anche PITCH WHEEL e MOD WHEEL diventano destinazioni: le tocchi e scegli chi le muove.</li>
+          <li><b>Tocca una sorgente</b> e si apre la sua scheda: AMOUNT dice quanto muove (0 = spento), BI-POLAR la porta sopra e sotto il valore, Speed / Rate regola LFO 1 e Random, da 12 giri al secondo a uno ogni 200 secondi.</li>
+          <li><b>Controller</b>: la rotella, la forza del tocco o i cursori SL1 e SL2 dosano la modulazione mentre suoni, con il loro Controller Amount.</li>
+          <li><b>SUMMARY</b> mostra tutte le modulazioni accese, con il nome di ogni comando: tocchi una riga e ci vai. CLEAR ALL MODS le spegne tutte. La finestra si sposta trascinandola e resta sopra MIXER, 64-SEQ, DRUM LAB, XY e PAULI.</li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -287,6 +297,46 @@
     </div>
   </section>
 
+  <!-- PAULI AETHER: la pagina dedicata, con lo schermo vero dell'app (19/12/2026) -->
+  <section id="pauli" class="pauli-pagina">
+    <div class="wrap">
+      <div class="kicker">PAULI AETHER · X ALTEZZA · Y VOLUME E VIBRATO</div>
+      <h2>Suoni l'aria. <span class="luce">La voce segue il dito.</span></h2>
+      <p class="intro">Tocca PAULI e si apre la sua pagina, grande quanto l'app: un campo di tre ottave dove il dito è la nota. In orizzontale cambi l'altezza, in verticale la voce cresce e vibra. È il gesto del theremin, con la precisione di un calcolo.</p>
+      <figure class="pauli-schermo">
+        <video class="vista-vera" src="img/pauli_aether.mp4" poster="img/pauli_aether.jpg" width="1600" height="926" muted loop playsinline preload="none" aria-label="La pagina PAULI AETHER nell'app: il dito scivola da una nota all'altra, i cerchi si allargano salendo sull'asse Y, in basso la frequenza in hertz e il valore di volume e vibrato"></video>
+        <figcaption>La pagina PAULI AETHER, ripresa dall'app: il dito scivola tra le note, in basso leggi la frequenza in hertz e il valore di Y. Le linee rosse segnano le ottave. In alto LVL, FREE o SCALE, AETHER+, SUB, SPACE, TUBE e DRONE.</figcaption>
+      </figure>
+      <div class="pauli-griglia">
+        <article class="colonna">
+          <h3>Asse X: l'altezza</h3>
+          <p>Tre ottave, da Do3 a&nbsp;Do6: da 130,8 a 1046,5&nbsp;Hz. La frequenza segue il temperamento equabile, <span class="formula">f = 440 · 2<sup>(n − 69)/12</sup></span>, dove n è la nota MIDI, e la leggi in hertz sotto il campo. Le linee rosse segnano le ottave, quelle azzurre ogni tre semitoni.</p>
+        </article>
+        <article class="colonna">
+          <h3>Asse Y: volume e vibrato</h3>
+          <p>Più sali, più la voce cresce: circa 14&nbsp;dB dal basso all'alto. Con lei cresce il vibrato, 5,8 oscillazioni al secondo, da ±7 a ±33 centesimi di semitono, e la saturazione morbida apre il timbro.</p>
+        </article>
+        <article class="colonna">
+          <h3>Legato, senza scatti</h3>
+          <p>La nota insegue il dito con una costante di tempo di 29&nbsp;millesimi di secondo: scivola da una nota all'altra. Il suono si apre in circa 18&nbsp;ms e si spegne dolcemente in circa 70&nbsp;ms.</p>
+        </article>
+        <article class="colonna">
+          <h3>Il timbro</h3>
+          <p>Una fondamentale pura con la seconda armonica al 22% e la terza all'8%, passate in una saturazione morbida a tangente iperbolica. TUBE la spinge come una valvola: più armoniche, più calore.</p>
+        </article>
+        <article class="colonna">
+          <h3>FREE o SCALE</h3>
+          <p>FREE è continuo, come un theremin: ogni punto del campo è una frequenza. SCALE porta il dito sulla nota più vicina della scala di Do minore naturale: suoni solo note giuste, anche improvvisando.</p>
+        </article>
+        <article class="colonna">
+          <h3>AETHER+, SUB, SPACE, DRONE</h3>
+          <p>AETHER+ aggiunge la seconda armonica in quadratura, seno a sinistra e coseno a destra: lo stereo si apre. SUB aggiunge l'ottava sotto. SPACE fa rimbalzare la voce tra due echi incrociati, 0,34&nbsp;secondi a sinistra e 0,46 a destra. DRONE la tiene sospesa quando alzi il dito. LVL arriva al&nbsp;150%.</p>
+        </article>
+      </div>
+      <p class="pauli-nota">E nel mix ha un posto tutto suo: il bus PAULI, con il suo equalizzatore, URBAN AMP 12, DRIFT, D-GLUE e SC. ORBIT lo muove da solo, il RIBBON lo suona con le note della scala, la MOD MATRIX gli muove altezza, volume e livello, e il 3D MINI PAD lo porta sulla schermata principale.</p>
+    </div>
+  </section>
+
   <!-- MIDI MAP -->
   <section id="midimap" class="midimap">
     <div class="wrap">
@@ -316,7 +366,7 @@
         <article class="scoperta">
           <div class="scoperta-img"><img src="img/pauli_orbit.jpg" width="1000" height="746" alt="PAULI AETHER con ORBIT in movimento a spirale"></div>
           <h3>PAULI AETHER</h3>
-          <p>Un theremin da suonare col dito: muovi il dito e la voce scivola da una nota all'altra. Con DRONE resta sospesa, con AETHER+ si accende di luce, e con ORBIT si muove da sola, in spirale o lungo il percorso che disegni tu.</p>
+          <p>Un theremin da suonare col dito: muovi il dito e la voce scivola da una nota all'altra. Con DRONE resta sospesa, con AETHER+ si accende di luce, e con ORBIT si muove da sola, in spirale o lungo il percorso che disegni tu. <a href="#pauli">Guarda la sua pagina</a></p>
         </article>
         <article class="scoperta">
           <div class="scoperta-img striscia"><img src="img/ribbon.jpg" width="1400" height="165" alt="Il RIBBON: una striscia continua con le note della scala"></div>

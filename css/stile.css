@@ -459,3 +459,25 @@ footer .wrap.piede { align-items: center; gap: 24px 32px; }
   .piede-logo { width: 88px; height: 88px; }
   .piede-icona { width: 72px; height: 72px; }
 }
+
+/* [19/12/2026] MOD MATRIX in cinque consigli */
+.consigli-mod { margin-top: 24px; padding: 20px 24px 10px; border-radius: 16px; border: 1px solid var(--border); background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+.consigli-mod h3 { font-size: 21px; color: var(--cyan); margin-bottom: 10px; }
+.consigli-mod ol { margin: 0 0 10px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 34px; }
+.consigli-mod li { color: #dbe6fa; font-size: 16px; line-height: 1.55; }
+.consigli-mod li b { color: var(--text); }
+.consigli-mod li:last-child { grid-column: 1 / -1; }
+
+/* [19/12/2026] PAULI AETHER: la pagina dedicata, con lo schermo vero dell'app */
+.pauli-pagina { padding: 70px 0; }
+.pauli-schermo { margin: 22px 0 26px; }
+.pauli-schermo video { display: block; width: 100%; height: auto; border-radius: 14px; border: 2px solid var(--wood-edge); box-shadow: var(--shadow), 0 0 60px rgba(255, 59, 48, 0.12); background: #050811; }
+.pauli-schermo figcaption { color: var(--muted); font-size: 15px; margin-top: 9px; }
+.pauli-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pauli-griglia .colonna h3 { color: #ff5a4f; }
+.formula { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.formula sup { font-size: 0.72em; }
+.pauli-nota { margin-top: 20px; color: #dbe6fa; font-size: 17.5px; max-width: 920px; }
+@media (max-width: 900px) { .pauli-griglia { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .consigli-mod ol { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .pauli-griglia { grid-template-columns: 1fr; } .pauli-pagina { padding: 50px 0; } .consigli-mod { padding: 18px 18px 8px; } }
