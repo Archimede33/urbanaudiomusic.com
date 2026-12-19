@@ -491,3 +491,5 @@ footer .wrap.piede { align-items: center; gap: 24px 32px; }
 .cursore-griglia .colonna h3 { color: var(--cyan); }
 @media (max-width: 900px) { .cursore-griglia { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .cursore-griglia { grid-template-columns: 1fr; } .cursore { padding: 50px 0; } }
+.pauli-storia { margin-top: 16px; padding: 14px 18px; border-left: 3px solid #ff3b30; border-radius: 10px; background: rgba(255, 59, 48, 0.07); color: #e9eefb; font-size: 16.5px; max-width: 920px; }
+.pauli-storia b { color: #ff7a70; }
