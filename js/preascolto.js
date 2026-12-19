@@ -1,44 +1,52 @@
 /* [19/12/2026] Preascolto: i 29 preset scelti da Urbano, registrati dall'app nota per nota, su una tastiera a 61 tasti (C1-C6).
-   Ogni preset e' un file con 21 note (una ogni 3 tasti, da C1 a C6, in spazi di 4,1 s): i tasti in mezzo usano la nota vicina
-   un semitono piu' su o piu' giu'. Il tasto FRASE suona una frase registrata dall'app con lo stesso preset. */
+   Seconda versione (sera, dopo l'ascolto di Urbano: "sembra un mandolino"): ogni nota e' registrata intera dal motore vero,
+   4 s tenuta e poi la sua coda vera (rilascio ed effetti del preset), fino al silenzio.
+   Ogni preset e' un file con 21 note (una ogni 3 tasti, da C1 a C6): i tasti in mezzo usano la nota vicina un semitono piu' su
+   o piu' giu'. Dove inizia, dove si rilascia e dove finisce ogni nota lo dice audio/preascolto/indice.json.
+   Quando lasci il tasto si passa alla coda vera registrata dall'app, allo stesso volume a cui era arrivata la nota.
+   Un tocco breve lascia arrivare la nota al suo volume pieno, poi parte la coda (cosi' anche un clic fa sentire il suono vero).
+   Il tasto FRASE suona una frase registrata dall'app con lo stesso preset. */
 (function () {
   'use strict';
   var radice = document.getElementById('ascolta');
   if (!radice) return;
 
+  // [banco, nome, rilascio dell'app in secondi (il piu' lungo tra INST 1 e INST 2, dal file del preset)]
   var PRESET = [
-    ['01 CLUB / STARTER', 'Urban Modulation Start', 0.6],
-    ['02 BASS', 'Orange Style Blt', 0.3],
-    ['02 BASS', 'Soft Londra', 0.3],
-    ['03 SEQUENCE / ARP', 'War World', 0.4],
-    ['04 PADS', 'Cosmic Intro Pad 21', 1.0],
-    ['05 ORCHESTRA', 'Cello Noir Lament', 0.6],
-    ['06 KEYS', 'Tonewheel Velvet Hour', 0.3],
-    ['07 LEAD', 'Hyperion Glide Arc', 0.3],
-    ['08 SYNTH / POLY', 'Urban Big Poly', 0.5],
-    ['09 PLUCK', 'Bongo Wood Signal', 0.5],
-    ['11 PERC ARP / GLITCH', 'Bongo Talk Arp', 0.5],
-    ['12 GUITARS', 'Amber Melodic Techno', 0.5],
-    ['13 BELLS & MALLETS', 'Crystal Kalimba Stars', 0.8],
-    ['14 BOWED STRINGS', 'Concerto Violin Jasmine', 0.6],
-    ['15 ORGANS', 'Hollow Pulse Organ', 0.25],
-    ['16 VOICES & CHOIRS', 'Choir Opal Aura', 0.9],
-    ['17 WORLD / ETHNIC', 'Harp Qanun Steps', 0.8],
-    ['18 ORGANIC PERC', 'Vibes Rumba Smoke', 0.8],
-    ['19 HITS & STABS', 'Arp Pluck Sax Cascade', 0.4],
-    ['20 DISTORTED', 'Phasewarp Talking Loop', 0.4],
-    ['21 ELECTRO CHAOS', 'Vocoder Talking Choir', 0.6],
-    ['22 RETRO / VINTAGE', 'Model Lead Sunset', 0.3],
-    ['23 STRING MACHINES', 'Viola Pizz Wanderer', 0.6],
-    ['24 SYNTH LONG', 'Supersaw Long Wanderer', 0.9],
-    ['25 TEXTURES', 'Phasewarp Whisper Grains', 1.0],
-    ['26 SOUNDSCAPES', 'Ebony Clarinet Mirage', 1.0],
-    ['27 NOISE TEXTURES', 'Wind Voices Drift', 1.0],
-    ['28 RISERS / TRANSITIONS', 'Brass Swell Horizon', 1.0],
-    ['29 TAPE & OPTICAL', 'Hyperion Tape Lead', 0.4]
+    ['01 CLUB / STARTER', 'Urban Modulation Start', 2.12],
+    ['02 BASS', 'Orange Style Blt', 2.283],
+    ['02 BASS', 'Soft Londra', 0.023],
+    ['03 SEQUENCE / ARP', 'War World', 4],
+    ['04 PADS', 'Cosmic Intro Pad 21', 4],
+    ['05 ORCHESTRA', 'Cello Noir Lament', 1.1],
+    ['06 KEYS', 'Tonewheel Velvet Hour', 0.26],
+    ['07 LEAD', 'Hyperion Glide Arc', 0.45],
+    ['08 SYNTH / POLY', 'Urban Big Poly', 0.021],
+    ['09 PLUCK', 'Bongo Wood Signal', 0.52],
+    ['11 PERC ARP / GLITCH', 'Bongo Talk Arp', 0.3],
+    ['12 GUITARS', 'Amber Melodic Techno', 2],
+    ['13 BELLS & MALLETS', 'Crystal Kalimba Stars', 0.4],
+    ['14 BOWED STRINGS', 'Concerto Violin Jasmine', 2.2],
+    ['15 ORGANS', 'Hollow Pulse Organ', 0.2],
+    ['16 VOICES & CHOIRS', 'Choir Opal Aura', 1.4],
+    ['17 WORLD / ETHNIC', 'Harp Qanun Steps', 0.32],
+    ['18 ORGANIC PERC', 'Vibes Rumba Smoke', 0.6],
+    ['19 HITS & STABS', 'Arp Pluck Sax Cascade', 0.5],
+    ['20 DISTORTED', 'Phasewarp Talking Loop', 0.22],
+    ['21 ELECTRO CHAOS', 'Vocoder Talking Choir', 1.4],
+    ['22 RETRO / VINTAGE', 'Model Lead Sunset', 0.5],
+    ['23 STRING MACHINES', 'Viola Pizz Wanderer', 1.4],
+    ['24 SYNTH LONG', 'Supersaw Long Wanderer', 0.6],
+    ['25 TEXTURES', 'Phasewarp Whisper Grains', 0.45],
+    ['26 SOUNDSCAPES', 'Ebony Clarinet Mirage', 0.6],
+    ['27 NOISE TEXTURES', 'Wind Voices Drift', 1.6],
+    ['28 RISERS / TRANSITIONS', 'Brass Swell Horizon', 0.26],
+    ['29 TAPE & OPTICAL', 'Hyperion Tape Lead', 0.7]
   ];
-  var PRIMA = 36, ULTIMA = 96, PASSO = 3, SPAZIO = 4.1, NOMI = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  var VERSIONE = 3;   // cambia quando cambiano i file del suono (cosi' il browser non tiene quelli vecchi)
+  var PRIMA = 36, ULTIMA = 96, PASSO = 3, NOMI = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   var NERI = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 };
+  var MAX_VOCI = 24, PRESET_IN_MEMORIA = 2, FRASI_IN_MEMORIA = 3;
 
   var tastiera = document.getElementById('tastiera');
   var letto = document.getElementById('letto');
@@ -47,8 +55,8 @@
   var btnFrase = document.getElementById('btnFrase'), btnPrec = document.getElementById('presetPrec'), btnSucc = document.getElementById('presetSucc');
   var griglia = document.getElementById('presetGriglia');
 
-  var ctx = null, uscita = null, attuale = 4, buffer = {}, inizi = {}, caricando = {}, voci = [], frase = null, fraseBuf = {}, ottava = 0;
-  var tasti = {};
+  var ctx = null, uscita = null, attuale = 4, dati = {}, ordine = [], caricando = {}, voci = [], frase = null, fraseBuf = {}, fraseOrdine = [], ottava = 0;
+  var indice = null, tasti = {};
 
   /* ---------- la tastiera: 36 tasti bianchi, 25 neri ---------- */
   var bianchi = [];
@@ -79,7 +87,7 @@
       if (!AC) { dStato.textContent = 'Il browser non suona audio'; return null; }
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // iPhone: suona anche col tasto silenzioso
       ctx = new AC({ latencyHint: 'interactive' });
-      var comp = ctx.createDynamicsCompressor();
+      var comp = ctx.createDynamicsCompressor();   // solo una protezione per gli accordi forti: sotto -4 dB non tocca niente
       comp.threshold.value = -4; comp.knee.value = 4; comp.ratio.value = 8; comp.attack.value = 0.003; comp.release.value = 0.15;
       uscita = ctx.createGain(); uscita.gain.value = 0.85;
       uscita.connect(comp); comp.connect(ctx.destination);
@@ -92,47 +100,119 @@
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(function (ab) { return new Promise(function (ok, ko) { contesto().decodeAudioData(ab, ok, ko); }); });
   }
+  function prendiIndice() {
+    if (indice) return Promise.resolve(indice);
+    return fetch('audio/preascolto/indice.json?v=' + VERSIONE).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { indice = j; return j; });
+  }
   function nn(i) { return (i < 10 ? '0' : '') + i; }
+  // volume medio (due canali) intorno a un punto del file, su 0,1 s
+  function livello(buf, t) {
+    var sr = buf.sampleRate, a = buf.getChannelData(0), b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a;
+    var s0 = Math.max(0, Math.floor((t - 0.05) * sr)), s1 = Math.min(a.length, Math.floor((t + 0.05) * sr)), s = 0;
+    for (var j = s0; j < s1; j++) s += a[j] * a[j] + b[j] * b[j];
+    return Math.sqrt(s / Math.max(1, 2 * (s1 - s0)));
+  }
   function carica(i) {
-    if (buffer[i]) return Promise.resolve(buffer[i]);
+    if (dati[i]) return Promise.resolve(dati[i]);
     if (caricando[i]) return caricando[i];
-    caricando[i] = scarica('audio/preascolto/p' + nn(i + 1) + '.mp3').then(function (buf) {
-      // dove parte davvero ogni nota nel suo spazio (il formato MP3 aggiunge qualche millisecondo all'inizio)
-      var sr = buf.sampleRate, a = buf.getChannelData(0), b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a, st = [];
-      for (var k = 0; k < 21; k++) {
-        var s0 = Math.floor(k * SPAZIO * sr), s1 = Math.min(a.length, s0 + Math.floor(0.4 * sr)), on = s0 + Math.floor(0.1 * sr);
-        for (var j = s0; j < s1; j++) { if (Math.abs(a[j]) > 0.0006 || Math.abs(b[j]) > 0.0006) { on = j; break; } }
-        st.push(Math.max(s0, on - Math.floor(0.002 * sr)) / sr);
-      }
-      buffer[i] = buf; inizi[i] = st; return buf;
+    caricando[i] = Promise.all([prendiIndice(), scarica('audio/preascolto/p' + nn(i + 1) + '.mp3?v=' + VERSIONE)]).then(function (r) {
+      var ind = r[0].preset[String(i + 1)], buf = r[1], sr = buf.sampleRate, a = buf.getChannelData(0);
+      var b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a;
+      // il formato MP3 puo' spostare tutto di qualche millesimo: si misura dove parte davvero ogni nota e si prende lo spostamento tipico
+      var sposti = [];
+      ind.forEach(function (x) {
+        var s0 = Math.max(0, Math.floor((x[0] - 0.08) * sr)), s1 = Math.min(a.length, Math.floor((x[0] + 0.12) * sr));
+        for (var j = s0; j < s1; j++) { if (Math.abs(a[j]) > 0.0006 || Math.abs(b[j]) > 0.0006) { sposti.push(j / sr - x[0]); break; } }
+      });
+      sposti.sort(function (p, q) { return p - q; });
+      var d = sposti.length ? sposti[Math.floor(sposti.length / 2)] : 0;
+      var note = ind.map(function (x) { return { on: Math.max(0, x[0] + d - 0.002), off: x[1] + d, fine: Math.min(buf.duration, x[2] + d) }; });
+      // quanto ci mette la nota di C3 ad arrivare al suo volume pieno: e' il tempo minimo di un tocco breve
+      var c3 = note[Math.round((60 - PRIMA) / PASSO)], max = 0, liv = [];
+      for (var t = c3.on; t < Math.min(c3.off, c3.on + 2); t += 0.02) { var l = livello(buf, t + 0.05); liv.push(l); if (l > max) max = l; }
+      var minimo = 0.12;
+      for (var k = 0; k < liv.length; k++) if (liv[k] >= max * 0.708) { minimo = k * 0.02 + 0.05; break; }
+      minimo = Math.max(0.12, Math.min(0.8, minimo));
+      var p = { buf: buf, note: note, minimo: minimo, finale: {} };
+      dati[i] = p; delete caricando[i];
+      ordine = ordine.filter(function (x) { return x !== i; }); ordine.push(i);
+      while (ordine.length > PRESET_IN_MEMORIA) { var via = ordine.shift(); if (via !== attuale) delete dati[via]; else ordine.push(via); if (ordine.length <= PRESET_IN_MEMORIA) break; }
+      return p;
     });
     caricando[i].catch(function () { delete caricando[i]; });
     return caricando[i];
   }
+  function attualeDi(v) { return v.preset != null ? v.preset : attuale; }
+  function togli(v) { var p = voci.indexOf(v); if (p >= 0) voci.splice(p, 1); }
   function suona(nota) {
-    var c = contesto(); if (!c || !buffer[attuale]) return null;
+    var c = contesto(), pr = dati[attuale]; if (!c || !pr) return null;
     nota = Math.max(PRIMA, Math.min(ULTIMA, nota));
-    var k = Math.round((nota - PRIMA) / PASSO), base = PRIMA + k * PASSO;
-    var src = c.createBufferSource(); src.buffer = buffer[attuale];
-    src.playbackRate.value = Math.pow(2, (nota - base) / 12);
+    var k = Math.round((nota - PRIMA) / PASSO), base = PRIMA + k * PASSO, x = pr.note[k];
+    var src = c.createBufferSource(); src.buffer = pr.buf;
+    var rate = Math.pow(2, (nota - base) / 12); src.playbackRate.value = rate;
     var g = c.createGain(), t = c.currentTime;
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.004);
     src.connect(g); g.connect(uscita);
-    var off = inizi[attuale][k], fine = (k + 1) * SPAZIO - off - 0.02;
-    src.start(t, off, fine);
-    var v = { nota: nota, src: src, g: g, rel: PRESET[attuale][2] };
-    src.onended = function () { var p = voci.indexOf(v); if (p >= 0) voci.splice(p, 1); };
+    src.start(t, x.on, x.fine - x.on);
+    var v = { nota: nota, k: k, pr: pr, preset: attuale, src: src, g: g, t0: t, rate: rate, coda: null, rilasciata: false, fineSrc: false, fineCoda: true };
+    src.onended = function () { v.fineSrc = true; if (v.fineCoda) togli(v); };
     voci.push(v);
-    if (voci.length > 16) ferma(voci[0], 0.05);
+    while (voci.length > MAX_VOCI) taglia(voci[0]);
     return v;
   }
-  function ferma(v, rel) {
-    if (!v || !ctx) return;
-    var t = ctx.currentTime, r = rel != null ? rel : v.rel;
-    try { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.setTargetAtTime(0, t, r / 4); v.src.stop(t + r + 0.1); } catch (e) {}
-    var p = voci.indexOf(v); if (p >= 0) voci.splice(p, 1);
+  // il tasto si lascia: si passa alla coda vera della nota, registrata dall'app
+  // (subito = scivolando da un tasto all'altro: niente tempo minimo, come su una tastiera vera)
+  function rilascia(v, subito) {
+    if (!v || v.rilasciata || !ctx) return;
+    v.rilasciata = true;
+    var pr = v.pr, x = pr.note[v.k];
+    var tr = Math.max(ctx.currentTime, subito ? 0 : v.t0 + pr.minimo);   // un tocco breve: la nota arriva almeno al suo volume pieno
+    var pos = x.on + (tr - v.t0) * v.rate;                   // il punto del file a cui e' arrivata la nota
+    if (pos >= x.off - 0.03) return;                         // e' gia' nella sua coda vera: va avanti da sola
+    if (pr.finale[v.k] == null) pr.finale[v.k] = livello(pr.buf, x.off - 0.06);
+    var ora = livello(pr.buf, pos), serve = ora / Math.max(1e-9, pr.finale[v.k]);
+    if (serve > 16) {
+      // la nota registrata a 4 s si era gia' quasi spenta da sola (pizzicati, campane, bassi): la nota si chiude con il rilascio
+      // del preset, come fa l'app, e intanto entra la coda registrata (riverbero ed eco del preset), alzata fino a 36 dB
+      var T = Math.max(0.08, Math.min(4, PRESET[attualeDi(v)][2]));
+      try { v.g.gain.setValueAtTime(1, tr); v.g.gain.setTargetAtTime(0, tr, T / 6.9); v.src.stop(tr + T + 0.05); } catch (e) {}
+      var alza = Math.min(serve, 64), cd = ctx.createBufferSource(), gd = ctx.createGain(), durataD = (x.fine - x.off) / v.rate;
+      cd.buffer = pr.buf; cd.playbackRate.value = v.rate;
+      gd.gain.setValueAtTime(0, tr); gd.gain.linearRampToValueAtTime(alza, tr + Math.min(T, durataD * 0.5));
+      gd.gain.setValueAtTime(alza, tr + Math.min(T, durataD * 0.5) + (durataD - Math.min(T, durataD * 0.5)) * 0.67);
+      gd.gain.linearRampToValueAtTime(0, tr + durataD);
+      cd.connect(gd); gd.connect(uscita); cd.start(tr, x.off, x.fine - x.off);
+      v.coda = { src: cd, g: gd }; v.fineCoda = false;
+      cd.onended = function () { v.fineCoda = true; if (v.fineSrc) togli(v); };
+      return;
+    }
+    var rapporto = Math.max(0.1, serve), xf = Math.abs(20 * Math.log10(rapporto)) < 4 ? 0.08 : 0.12;
+    var coda = ctx.createBufferSource(); coda.buffer = pr.buf; coda.playbackRate.value = v.rate;
+    var gc = ctx.createGain(), su = new Float32Array(33), giu = new Float32Array(33);
+    for (var j = 0; j <= 32; j++) { su[j] = rapporto * Math.sin(j / 32 * Math.PI / 2); giu[j] = Math.cos(j / 32 * Math.PI / 2); }   // dissolvenza incrociata a potenza costante
+    gc.gain.setValueCurveAtTime(su, tr, xf);
+    coda.connect(gc); gc.connect(uscita);
+    coda.start(tr, x.off, x.fine - x.off);
+    if (rapporto > 2) {   // coda alzata di volume (nota che si spegneva da sola): si chiude dolcemente nell'ultimo terzo
+      var durata = (x.fine - x.off) / v.rate, tf = tr + xf + Math.max(0, durata - xf) * 0.67;
+      gc.gain.setValueAtTime(rapporto, tf); gc.gain.linearRampToValueAtTime(0, tr + durata);
+    }
+    v.coda = { src: coda, g: gc }; v.fineCoda = false;
+    coda.onended = function () { v.fineCoda = true; if (v.fineSrc) togli(v); };
+    try { v.g.gain.setValueCurveAtTime(giu, tr, xf); v.src.stop(tr + xf + 0.02); } catch (e) {}
   }
-  function fermaTutto() { voci.slice().forEach(function (v) { ferma(v, 0.08); }); Object.keys(tasti).forEach(function (n) { tasti[n].classList.remove('giu'); }); }
+  // spegne subito (cambio di preset, troppe note insieme)
+  function taglia(v) {
+    if (!v || !ctx) return;
+    var t = ctx.currentTime; v.rilasciata = true;
+    [[v.src, v.g], v.coda ? [v.coda.src, v.coda.g] : null].forEach(function (s) {
+      if (!s) return;
+      try { s[1].gain.cancelScheduledValues(t); s[1].gain.setValueAtTime(s[1].gain.value, t); s[1].gain.linearRampToValueAtTime(0, t + 0.05); s[0].stop(t + 0.07); } catch (e) {}
+    });
+    togli(v);
+  }
+  function fermaTutto() { voci.slice().forEach(taglia); Object.keys(tasti).forEach(function (n) { tasti[n].classList.remove('giu'); }); dita = {}; }
 
   /* ---------- preset ---------- */
   function mostra(i) {
@@ -141,7 +221,7 @@
     Array.prototype.forEach.call(griglia.querySelectorAll('button'), function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); b.classList.toggle('attivo', j === i); });
     fermaFrase(); fermaTutto();
     if (!avviato) { dStato.textContent = 'Suona la tastiera'; return; }
-    if (buffer[i]) { dStato.textContent = 'Suona la tastiera'; return; }
+    if (dati[i]) { dStato.textContent = 'Suona la tastiera'; return; }
     dStato.textContent = 'Carico il suono...'; radice.classList.add('carica');
     carica(i).then(function () { if (attuale === i) { dStato.textContent = 'Suona la tastiera'; radice.classList.remove('carica'); } })
       .catch(function () { if (attuale === i) { dStato.textContent = 'Il suono non si carica: riprova'; radice.classList.remove('carica'); } });
@@ -165,7 +245,11 @@
     sveglia();
     if (frase) { fermaFrase(); return; }
     var i = attuale; btnFrase.classList.add('suona'); btnFrase.querySelector('span').textContent = '\u25A0'; btnFrase.setAttribute('aria-label', 'Ferma la frase');
-    var p = fraseBuf[i] ? Promise.resolve(fraseBuf[i]) : scarica('audio/preascolto/f' + nn(i + 1) + '.mp3').then(function (b) { fraseBuf[i] = b; return b; });
+    var p = fraseBuf[i] ? Promise.resolve(fraseBuf[i]) : scarica('audio/preascolto/f' + nn(i + 1) + '.mp3').then(function (b) {
+      fraseBuf[i] = b; fraseOrdine.push(i);
+      while (fraseOrdine.length > FRASI_IN_MEMORIA) delete fraseBuf[fraseOrdine.shift()];
+      return b;
+    });
     p.then(function (buf) {
       if (attuale !== i || !btnFrase.classList.contains('suona')) return;
       var src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = buf; src.connect(g); g.connect(uscita); src.start();
@@ -182,15 +266,15 @@
   }
   function premi(id, nota) {
     var d = dita[id]; if (d && d.nota === nota) return;
-    if (d) { ferma(d.voce); if (tasti[d.nota] && !altroTiene(id, d.nota)) tasti[d.nota].classList.remove('giu'); }
+    if (d) { rilascia(d.voce, true); if (tasti[d.nota] && !altroTiene(id, d.nota)) tasti[d.nota].classList.remove('giu'); }
     if (nota == null) { delete dita[id]; return; }
     dita[id] = { nota: nota, voce: suona(nota) }; tasti[nota].classList.add('giu');
   }
   function altroTiene(id, nota) { for (var k in dita) if (k != id && dita[k].nota === nota) return true; for (var t in tasto) if (tasto[t] === nota) return true; return false; }
-  function lascia(id) { var d = dita[id]; if (!d) return; ferma(d.voce); delete dita[id]; if (tasti[d.nota] && !altroTiene(id, d.nota)) tasti[d.nota].classList.remove('giu'); }
+  function lascia(id) { var d = dita[id]; if (!d) return; rilascia(d.voce); delete dita[id]; if (tasti[d.nota] && !altroTiene(id, d.nota)) tasti[d.nota].classList.remove('giu'); }
   tastiera.addEventListener('pointerdown', function (e) {
     if (e.button !== undefined && e.button > 0) return;
-    if (!avviato || (!buffer[attuale] && !caricando[attuale])) { sveglia(); mostra(attuale); }
+    if (!avviato || (!dati[attuale] && !caricando[attuale])) { sveglia(); mostra(attuale); }
     sveglia(); attiva = true;
     var nota = notaSotto(e.clientX, e.clientY); if (nota == null) return;
     e.preventDefault();
@@ -235,7 +319,7 @@
 
   /* ---------- avvio: il suono si scarica quando la sezione si avvicina ---------- */
   mostra(attuale); centra();
-  function avvia() { if (avviato && buffer[attuale]) return; avviato = true; contesto(); mostra(attuale); }
+  function avvia() { if (avviato && dati[attuale]) return; avviato = true; contesto(); mostra(attuale); }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (v) { if (v.some(function (x) { return x.isIntersecting; })) { avvia(); io.disconnect(); } }, { rootMargin: '600px 0px' });
     io.observe(radice);
