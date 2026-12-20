@@ -12,38 +12,41 @@
   if (!radice) return;
 
   // [banco, nome, rilascio dell'app in secondi (il piu' lungo tra INST 1 e INST 2, dal file del preset)]
+  // [20DIC2026] si parte sempre dal primo della lista: Urban Modulation Start
+  // [20DIC2026 sera] quarto numero = RILASCIO CONTINUO (in secondi): misurato contro l'app vera (fixed58) su tutte le 21 note,
+  // e' meglio del lettore di prima in 19 preset su 29; negli altri 10 resta il lettore di prima.
   var PRESET = [
-    ['01 CLUB / STARTER', 'Urban Modulation Start', 2.12],
-    ['02 BASS', 'Orange Style Blt', 2.283],
-    ['02 BASS', 'Soft Londra', 0.023],
-    ['03 SEQUENCE / ARP', 'War World', 4],
-    ['04 PADS', 'Cosmic Intro Pad 21', 4],
-    ['05 ORCHESTRA', 'Cello Noir Lament', 1.1],
+    ['01 CLUB / STARTER', 'Urban Modulation Start', 2.12, 2.12],
+    ['02 BASS', 'Orange Style Blt', 2.283, 2.283],
+    ['02 BASS', 'Soft Londra', 0.023, 0.08],
+    ['03 SEQUENCE / ARP', 'War World', 4, 4],
+    ['04 PADS', 'Cosmic Intro Pad 21', 4, 4],
+    ['05 ORCHESTRA', 'Cello Noir Lament', 1.1, 1.1],
     ['06 KEYS', 'Tonewheel Velvet Hour', 0.26],
     ['07 LEAD', 'Hyperion Glide Arc', 0.45],
     ['08 SYNTH / POLY', 'Urban Big Poly', 0.021],
-    ['09 PLUCK', 'Bongo Wood Signal', 0.52],
-    ['11 PERC ARP / GLITCH', 'Bongo Talk Arp', 0.3],
-    ['12 GUITARS', 'Amber Melodic Techno', 2],
+    ['09 PLUCK', 'Bongo Wood Signal', 0.52, 0.52],
+    ['11 PERC ARP / GLITCH', 'Bongo Talk Arp', 0.3, 0.3],
+    ['12 GUITARS', 'Amber Melodic Techno', 2, 2],
     ['13 BELLS & MALLETS', 'Crystal Kalimba Stars', 0.4],
-    ['14 BOWED STRINGS', 'Concerto Violin Jasmine', 2.2],
+    ['14 BOWED STRINGS', 'Concerto Violin Jasmine', 2.2, 2.2],
     ['15 ORGANS', 'Hollow Pulse Organ', 0.2],
-    ['16 VOICES & CHOIRS', 'Choir Opal Aura', 1.4],
+    ['16 VOICES & CHOIRS', 'Choir Opal Aura', 1.4, 1.4],
     ['17 WORLD / ETHNIC', 'Harp Qanun Steps', 0.32],
-    ['18 ORGANIC PERC', 'Vibes Rumba Smoke', 0.6],
+    ['18 ORGANIC PERC', 'Vibes Rumba Smoke', 0.6, 0.6],
     ['19 HITS & STABS', 'Arp Pluck Sax Cascade', 0.5],
     ['20 DISTORTED', 'Phasewarp Talking Loop', 0.22],
-    ['21 ELECTRO CHAOS', 'Vocoder Talking Choir', 1.4],
-    ['22 RETRO / VINTAGE', 'Model Lead Sunset', 0.5],
-    ['23 STRING MACHINES', 'Viola Pizz Wanderer', 1.4],
-    ['24 SYNTH LONG', 'Supersaw Long Wanderer', 0.6],
-    ['25 TEXTURES', 'Phasewarp Whisper Grains', 0.45],
-    ['26 SOUNDSCAPES', 'Ebony Clarinet Mirage', 0.6],
+    ['21 ELECTRO CHAOS', 'Vocoder Talking Choir', 1.4, 1.4],
+    ['22 RETRO / VINTAGE', 'Model Lead Sunset', 0.5, 0.5],
+    ['23 STRING MACHINES', 'Viola Pizz Wanderer', 1.4, 1.4],
+    ['24 SYNTH LONG', 'Supersaw Long Wanderer', 0.6, 0.6],
+    ['25 TEXTURES', 'Phasewarp Whisper Grains', 0.45, 0.45],
+    ['26 SOUNDSCAPES', 'Ebony Clarinet Mirage', 0.6, 0.6],
     ['27 NOISE TEXTURES', 'Wind Voices Drift', 1.6],
     ['28 RISERS / TRANSITIONS', 'Brass Swell Horizon', 0.26],
-    ['29 TAPE & OPTICAL', 'Hyperion Tape Lead', 0.7]
+    ['29 TAPE & OPTICAL', 'Hyperion Tape Lead', 0.7, 0.7]
   ];
-  var VERSIONE = 3;   // cambia quando cambiano i file del suono (cosi' il browser non tiene quelli vecchi)
+  var VERSIONE = 6;   // cambia quando cambiano i file del suono (cosi' il browser non tiene quelli vecchi)  [20DIC2026: 5 preset ricostruiti; Cosmic C5 senza il secondo colpo; 18:30 Cosmic con la zona C6 (fixed58)]
   var PRIMA = 36, ULTIMA = 96, PASSO = 3, NOMI = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   var NERI = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 };
   var MAX_VOCI = 24, PRESET_IN_MEMORIA = 2, FRASI_IN_MEMORIA = 3;
@@ -55,7 +58,7 @@
   var btnFrase = document.getElementById('btnFrase'), btnPrec = document.getElementById('presetPrec'), btnSucc = document.getElementById('presetSucc');
   var griglia = document.getElementById('presetGriglia');
 
-  var ctx = null, uscita = null, attuale = 4, dati = {}, ordine = [], caricando = {}, voci = [], frase = null, fraseBuf = {}, fraseOrdine = [], ottava = 0;
+  var ctx = null, uscita = null, attuale = 0, dati = {}, ordine = [], caricando = {}, voci = [], frase = null, fraseBuf = {}, fraseOrdine = [], ottava = 0;
   var indice = null, tasti = {};
 
   /* ---------- la tastiera: 36 tasti bianchi, 25 neri ---------- */
@@ -170,6 +173,15 @@
     var tr = Math.max(ctx.currentTime, subito ? 0 : v.t0 + pr.minimo);   // un tocco breve: la nota arriva almeno al suo volume pieno
     var pos = x.on + (tr - v.t0) * v.rate;                   // il punto del file a cui e' arrivata la nota
     if (pos >= x.off - 0.03) return;                         // e' gia' nella sua coda vera: va avanti da sola
+    var tau = PRESET[attualeDi(v)][3];
+    if (tau) {
+      // [20DIC2026] RILASCIO CONTINUO (preset misurati contro l'app vera): la nota va avanti e scende con il rilascio del preset,
+      // come fa l'app; quando il file arriva alla coda registrata a 4 s, quella scende gia' da sola e il volume resta fermo
+      var dopo = Math.max(0, (x.off - pos) / v.rate);
+      try { v.g.gain.cancelScheduledValues(tr); v.g.gain.setValueAtTime(1, tr); v.g.gain.setTargetAtTime(0, tr, tau);
+            v.g.gain.setValueAtTime(Math.exp(-dopo / tau), tr + dopo); } catch (e) {}
+      return;
+    }
     if (pr.finale[v.k] == null) pr.finale[v.k] = livello(pr.buf, x.off - 0.06);
     var ora = livello(pr.buf, pos), serve = ora / Math.max(1e-9, pr.finale[v.k]);
     if (serve > 16) {
@@ -245,7 +257,7 @@
     sveglia();
     if (frase) { fermaFrase(); return; }
     var i = attuale; btnFrase.classList.add('suona'); btnFrase.querySelector('span').textContent = '\u25A0'; btnFrase.setAttribute('aria-label', 'Ferma la frase');
-    var p = fraseBuf[i] ? Promise.resolve(fraseBuf[i]) : scarica('audio/preascolto/f' + nn(i + 1) + '.mp3').then(function (b) {
+    var p = fraseBuf[i] ? Promise.resolve(fraseBuf[i]) : scarica('audio/preascolto/f' + nn(i + 1) + '.mp3?v=' + VERSIONE).then(function (b) {
       fraseBuf[i] = b; fraseOrdine.push(i);
       while (fraseOrdine.length > FRASI_IN_MEMORIA) delete fraseBuf[fraseOrdine.shift()];
       return b;
