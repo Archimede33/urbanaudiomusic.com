@@ -1,4 +1,4 @@
-/* [19/12/2026] Preascolto: i 29 preset scelti da Urbano, registrati dall'app nota per nota, su una tastiera a 61 tasti (C1-C6).
+/* [19/12/2026] Preascolto: i preset scelti da Urbano (29 il 19/12, 28 dal 21/12), registrati dall'app nota per nota, su una tastiera a 61 tasti (C1-C6).
    Seconda versione (sera, dopo l'ascolto di Urbano: "sembra un mandolino"): ogni nota e' registrata intera dal motore vero,
    4 s tenuta e poi la sua coda vera (rilascio ed effetti del preset), fino al silenzio.
    Ogni preset e' un file con 21 note (una ogni 3 tasti, da C1 a C6): i tasti in mezzo usano la nota vicina un semitono piu' su
@@ -14,39 +14,41 @@
   // [banco, nome, rilascio dell'app in secondi (il piu' lungo tra INST 1 e INST 2, dal file del preset)]
   // [20DIC2026] si parte sempre dal primo della lista: Urban Modulation Start
   // [20DIC2026 sera] quarto numero = RILASCIO CONTINUO (in secondi): misurato contro l'app vera (fixed58) su tutte le 21 note,
-  // e' meglio del lettore di prima in 19 preset su 29; negli altri 10 resta il lettore di prima.
+  // e' meglio del lettore di prima in 19 preset su 29; negli altri 10 resta il lettore di prima. (Dal 21/12: 18 su 28, senza Soft Londra.)
+  // [21DIC2026] NUOVO ORDINE: i primi 7 scelti da Urbano (Urban Modulation Start, Cosmic Intro Pad 21, Orange Style Blt, Cello Noir Lament,
+  // Urban Big Poly, Amber Melodic Techno, Concerto Violin Jasmine); poi si alternano un suono cristallino/definito e uno pieno/caldo
+  // (attacco e armonici misurati sulle registrazioni). Tolto Soft Londra: resta un solo basso. I file pNN/fNN e indice.json seguono questo ordine.
   var PRESET = [
     ['01 CLUB / STARTER', 'Urban Modulation Start', 2.12, 2.12],
-    ['02 BASS', 'Orange Style Blt', 2.283, 2.283],
-    ['02 BASS', 'Soft Londra', 0.023, 0.08],
-    ['03 SEQUENCE / ARP', 'War World', 4, 4],
     ['04 PADS', 'Cosmic Intro Pad 21', 4, 4],
+    ['02 BASS', 'Orange Style Blt', 2.283, 2.283],
     ['05 ORCHESTRA', 'Cello Noir Lament', 1.1, 1.1],
-    ['06 KEYS', 'Tonewheel Velvet Hour', 0.26],
-    ['07 LEAD', 'Hyperion Glide Arc', 0.45],
     ['08 SYNTH / POLY', 'Urban Big Poly', 0.021],
-    ['09 PLUCK', 'Bongo Wood Signal', 0.52, 0.52],
-    ['11 PERC ARP / GLITCH', 'Bongo Talk Arp', 0.3, 0.3],
     ['12 GUITARS', 'Amber Melodic Techno', 2, 2],
-    ['13 BELLS & MALLETS', 'Crystal Kalimba Stars', 0.4],
     ['14 BOWED STRINGS', 'Concerto Violin Jasmine', 2.2, 2.2],
-    ['15 ORGANS', 'Hollow Pulse Organ', 0.2],
+    ['13 BELLS & MALLETS', 'Crystal Kalimba Stars', 0.4],
+    ['28 RISERS / TRANSITIONS', 'Brass Swell Horizon', 0.26],
+    ['03 SEQUENCE / ARP', 'War World', 4, 4],
     ['16 VOICES & CHOIRS', 'Choir Opal Aura', 1.4, 1.4],
     ['17 WORLD / ETHNIC', 'Harp Qanun Steps', 0.32],
-    ['18 ORGANIC PERC', 'Vibes Rumba Smoke', 0.6, 0.6],
-    ['19 HITS & STABS', 'Arp Pluck Sax Cascade', 0.5],
-    ['20 DISTORTED', 'Phasewarp Talking Loop', 0.22],
-    ['21 ELECTRO CHAOS', 'Vocoder Talking Choir', 1.4, 1.4],
-    ['22 RETRO / VINTAGE', 'Model Lead Sunset', 0.5, 0.5],
-    ['23 STRING MACHINES', 'Viola Pizz Wanderer', 1.4, 1.4],
-    ['24 SYNTH LONG', 'Supersaw Long Wanderer', 0.6, 0.6],
+    ['29 TAPE & OPTICAL', 'Hyperion Tape Lead', 0.7, 0.7],
     ['25 TEXTURES', 'Phasewarp Whisper Grains', 0.45, 0.45],
     ['26 SOUNDSCAPES', 'Ebony Clarinet Mirage', 0.6, 0.6],
-    ['27 NOISE TEXTURES', 'Wind Voices Drift', 1.6],
-    ['28 RISERS / TRANSITIONS', 'Brass Swell Horizon', 0.26],
-    ['29 TAPE & OPTICAL', 'Hyperion Tape Lead', 0.7, 0.7]
+    ['09 PLUCK', 'Bongo Wood Signal', 0.52, 0.52],
+    ['24 SYNTH LONG', 'Supersaw Long Wanderer', 0.6, 0.6],
+    ['18 ORGANIC PERC', 'Vibes Rumba Smoke', 0.6, 0.6],
+    ['15 ORGANS', 'Hollow Pulse Organ', 0.2],
+    ['22 RETRO / VINTAGE', 'Model Lead Sunset', 0.5, 0.5],
+    ['21 ELECTRO CHAOS', 'Vocoder Talking Choir', 1.4, 1.4],
+    ['23 STRING MACHINES', 'Viola Pizz Wanderer', 1.4, 1.4],
+    ['06 KEYS', 'Tonewheel Velvet Hour', 0.26],
+    ['11 PERC ARP / GLITCH', 'Bongo Talk Arp', 0.3, 0.3],
+    ['07 LEAD', 'Hyperion Glide Arc', 0.45],
+    ['20 DISTORTED', 'Phasewarp Talking Loop', 0.22],
+    ['19 HITS & STABS', 'Arp Pluck Sax Cascade', 0.5],
+    ['27 NOISE TEXTURES', 'Wind Voices Drift', 1.6]
   ];
-  var VERSIONE = 6;   // cambia quando cambiano i file del suono (cosi' il browser non tiene quelli vecchi)  [20DIC2026: 5 preset ricostruiti; Cosmic C5 senza il secondo colpo; 18:30 Cosmic con la zona C6 (fixed58)]
+  var VERSIONE = 7;   // cambia quando cambiano i file del suono (cosi' il browser non tiene quelli vecchi)  [20DIC2026: 5 preset ricostruiti; Cosmic C5 senza il secondo colpo; 18:30 Cosmic con la zona C6 (fixed58)]  [21DIC2026: nuovo ordine, 28 preset: i numeri dei file sono cambiati]
   var PRIMA = 36, ULTIMA = 96, PASSO = 3, NOMI = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   var NERI = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 };
   var MAX_VOCI = 24, PRESET_IN_MEMORIA = 2, FRASI_IN_MEMORIA = 3;
