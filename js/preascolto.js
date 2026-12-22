@@ -1,6 +1,6 @@
-/* [19/12/2026] Preascolto: i preset scelti da Urbano (29 il 19/12, 28 dal 21/12), registrati dall'app nota per nota, su una tastiera a 61 tasti (C1-C6).
+/* [19/12/2026] Preascolto: i preset scelti da Urbano (29 il 19/12, 28 dal 21/12, 29 dal 22/12 con il pianoforte), registrati dall'app nota per nota, su una tastiera a 61 tasti (C1-C6).
    Seconda versione (sera, dopo l'ascolto di Urbano: "sembra un mandolino"): ogni nota e' registrata intera dal motore vero,
-   4 s tenuta e poi la sua coda vera (rilascio ed effetti del preset), fino al silenzio.
+   4 s tenuta (il pianoforte 8 le basse e 6 le medie) e poi la sua coda vera (rilascio ed effetti del preset), fino al silenzio.
    Ogni preset e' un file con 21 note (una ogni 3 tasti, da C1 a C6): i tasti in mezzo usano la nota vicina un semitono piu' su
    o piu' giu'. Dove inizia, dove si rilascia e dove finisce ogni nota lo dice audio/preascolto/indice.json.
    Quando lasci il tasto si passa alla coda vera registrata dall'app, allo stesso volume a cui era arrivata la nota.
@@ -10,6 +10,12 @@
   'use strict';
   var radice = document.getElementById('ascolta');
   if (!radice) return;
+  // [22DIC2026] due lingue: i testi seguono la lingua della pagina, e i suoni stanno in una cartella sola (la pagina italiana e' in /it/)
+  var EN = document.documentElement.lang === 'en', BASE = document.documentElement.getAttribute('data-base') || '';
+  var T = EN ? { suona: 'Play the keyboard', carico: 'Loading the sound...', errore: 'The sound did not load: try again', niente: 'This browser cannot play audio',
+                 frase: 'Listen to a phrase played with this preset', ferma: 'Stop the phrase', erroreFrase: 'The phrase did not load: try again', ottava: 'Octave ' }
+             : { suona: 'Suona la tastiera', carico: 'Carico il suono...', errore: 'Il suono non si carica: riprova', niente: 'Il browser non suona audio',
+                 frase: 'Ascolta una frase suonata con questo preset', ferma: 'Ferma la frase', erroreFrase: 'La frase non si carica: riprova', ottava: 'Ottava ' };
 
   // [banco, nome, rilascio dell'app in secondi (il piu' lungo tra INST 1 e INST 2, dal file del preset)]
   // [20DIC2026] si parte sempre dal primo della lista: Urban Modulation Start
@@ -18,37 +24,40 @@
   // [21DIC2026] NUOVO ORDINE: i primi 7 scelti da Urbano (Urban Modulation Start, Cosmic Intro Pad 21, Orange Style Blt, Cello Noir Lament,
   // Urban Big Poly, Amber Melodic Techno, Concerto Violin Jasmine); poi si alternano un suono cristallino/definito e uno pieno/caldo
   // (attacco e armonici misurati sulle registrazioni). Tolto Soft Londra: resta un solo basso. I file pNN/fNN e indice.json seguono questo ordine.
+  // [22DIC2026] il PIANOFORTE (Ionian Grand KY) e' il secondo: Urbano, "dobbiamo inserirlo per forza anche sul sito". Quinto numero = numero del file (pNN, fNN, indice.json):
+  // cosi' per cambiare l'ordine basta spostare la riga, senza rinominare i file. Il quarto numero (rilascio continuo) e' 0 dove non si usa; per il pianoforte 0,6 s, misurato contro l'app su 63 tocchi.
   var PRESET = [
-    ['01 CLUB / STARTER', 'Urban Modulation Start', 2.12, 2.12],
-    ['04 PADS', 'Cosmic Intro Pad 21', 4, 4],
-    ['02 BASS', 'Orange Style Blt', 2.283, 2.283],
-    ['05 ORCHESTRA', 'Cello Noir Lament', 1.1, 1.1],
-    ['08 SYNTH / POLY', 'Urban Big Poly', 0.021],
-    ['12 GUITARS', 'Amber Melodic Techno', 2, 2],
-    ['14 BOWED STRINGS', 'Concerto Violin Jasmine', 2.2, 2.2],
-    ['13 BELLS & MALLETS', 'Crystal Kalimba Stars', 0.4],
-    ['28 RISERS / TRANSITIONS', 'Brass Swell Horizon', 0.26],
-    ['03 SEQUENCE / ARP', 'War World', 4, 4],
-    ['16 VOICES & CHOIRS', 'Choir Opal Aura', 1.4, 1.4],
-    ['17 WORLD / ETHNIC', 'Harp Qanun Steps', 0.32],
-    ['29 TAPE & OPTICAL', 'Hyperion Tape Lead', 0.7, 0.7],
-    ['25 TEXTURES', 'Phasewarp Whisper Grains', 0.45, 0.45],
-    ['26 SOUNDSCAPES', 'Ebony Clarinet Mirage', 0.6, 0.6],
-    ['09 PLUCK', 'Bongo Wood Signal', 0.52, 0.52],
-    ['24 SYNTH LONG', 'Supersaw Long Wanderer', 0.6, 0.6],
-    ['18 ORGANIC PERC', 'Vibes Rumba Smoke', 0.6, 0.6],
-    ['15 ORGANS', 'Hollow Pulse Organ', 0.2],
-    ['22 RETRO / VINTAGE', 'Model Lead Sunset', 0.5, 0.5],
-    ['21 ELECTRO CHAOS', 'Vocoder Talking Choir', 1.4, 1.4],
-    ['23 STRING MACHINES', 'Viola Pizz Wanderer', 1.4, 1.4],
-    ['06 KEYS', 'Tonewheel Velvet Hour', 0.26],
-    ['11 PERC ARP / GLITCH', 'Bongo Talk Arp', 0.3, 0.3],
-    ['07 LEAD', 'Hyperion Glide Arc', 0.45],
-    ['20 DISTORTED', 'Phasewarp Talking Loop', 0.22],
-    ['19 HITS & STABS', 'Arp Pluck Sax Cascade', 0.5],
-    ['27 NOISE TEXTURES', 'Wind Voices Drift', 1.6]
+    ['01 CLUB / STARTER', 'Urban Modulation Start', 2.12, 2.12, 1],
+    ['06 KEYS', 'Ionian Grand', 0.6, 0.6, 29],
+    ['04 PADS', 'Cosmic Intro Pad 21', 4, 4, 2],
+    ['02 BASS', 'Orange Style Blt', 2.283, 2.283, 3],
+    ['05 ORCHESTRA', 'Cello Noir Lament', 1.1, 1.1, 4],
+    ['08 SYNTH / POLY', 'Urban Big Poly', 0.021, 0, 5],
+    ['12 GUITARS', 'Amber Melodic Techno', 2, 2, 6],
+    ['14 BOWED STRINGS', 'Concerto Violin Jasmine', 2.2, 2.2, 7],
+    ['13 BELLS & MALLETS', 'Crystal Kalimba Stars', 0.4, 0, 8],
+    ['28 RISERS / TRANSITIONS', 'Brass Swell Horizon', 0.26, 0, 9],
+    ['03 SEQUENCE / ARP', 'War World', 4, 4, 10],
+    ['16 VOICES & CHOIRS', 'Choir Opal Aura', 1.4, 1.4, 11],
+    ['17 WORLD / ETHNIC', 'Harp Qanun Steps', 0.32, 0, 12],
+    ['29 TAPE & OPTICAL', 'Hyperion Tape Lead', 0.7, 0.7, 13],
+    ['25 TEXTURES', 'Phasewarp Whisper Grains', 0.45, 0.45, 14],
+    ['26 SOUNDSCAPES', 'Ebony Clarinet Mirage', 0.6, 0.6, 15],
+    ['09 PLUCK', 'Bongo Wood Signal', 0.52, 0.52, 16],
+    ['24 SYNTH LONG', 'Supersaw Long Wanderer', 0.6, 0.6, 17],
+    ['18 ORGANIC PERC', 'Vibes Rumba Smoke', 0.6, 0.6, 18],
+    ['15 ORGANS', 'Hollow Pulse Organ', 0.2, 0, 19],
+    ['22 RETRO / VINTAGE', 'Model Lead Sunset', 0.5, 0.5, 20],
+    ['21 ELECTRO CHAOS', 'Vocoder Talking Choir', 1.4, 1.4, 21],
+    ['23 STRING MACHINES', 'Viola Pizz Wanderer', 1.4, 1.4, 22],
+    ['06 KEYS', 'Tonewheel Velvet Hour', 0.26, 0, 23],
+    ['11 PERC ARP / GLITCH', 'Bongo Talk Arp', 0.3, 0.3, 24],
+    ['07 LEAD', 'Hyperion Glide Arc', 0.45, 0, 25],
+    ['20 DISTORTED', 'Phasewarp Talking Loop', 0.22, 0, 26],
+    ['19 HITS & STABS', 'Arp Pluck Sax Cascade', 0.5, 0, 27],
+    ['27 NOISE TEXTURES', 'Wind Voices Drift', 1.6, 0, 28]
   ];
-  var VERSIONE = 7;   // cambia quando cambiano i file del suono (cosi' il browser non tiene quelli vecchi)  [20DIC2026: 5 preset ricostruiti; Cosmic C5 senza il secondo colpo; 18:30 Cosmic con la zona C6 (fixed58)]  [21DIC2026: nuovo ordine, 28 preset: i numeri dei file sono cambiati]
+  var VERSIONE = 8;   // [22DIC2026: il pianoforte] cambia quando cambiano i file del suono (cosi' il browser non tiene quelli vecchi)  [20DIC2026: 5 preset ricostruiti; Cosmic C5 senza il secondo colpo; 18:30 Cosmic con la zona C6 (fixed58)]  [21DIC2026: nuovo ordine, 28 preset: i numeri dei file sono cambiati]
   var PRIMA = 36, ULTIMA = 96, PASSO = 3, NOMI = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   var NERI = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 };
   var MAX_VOCI = 24, PRESET_IN_MEMORIA = 2, FRASI_IN_MEMORIA = 3;
@@ -89,7 +98,7 @@
   function contesto() {
     if (!ctx) {
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) { dStato.textContent = 'Il browser non suona audio'; return null; }
+      if (!AC) { dStato.textContent = T.niente; return null; }
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // iPhone: suona anche col tasto silenzioso
       ctx = new AC({ latencyHint: 'interactive' });
       var comp = ctx.createDynamicsCompressor();   // solo una protezione per gli accordi forti: sotto -4 dB non tocca niente
@@ -107,10 +116,11 @@
   }
   function prendiIndice() {
     if (indice) return Promise.resolve(indice);
-    return fetch('audio/preascolto/indice.json?v=' + VERSIONE).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    return fetch(BASE + 'audio/preascolto/indice.json?v=' + VERSIONE).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { indice = j; return j; });
   }
   function nn(i) { return (i < 10 ? '0' : '') + i; }
+  function file(i) { return PRESET[i][4]; }   // il numero del file del preset i
   // volume medio (due canali) intorno a un punto del file, su 0,1 s
   function livello(buf, t) {
     var sr = buf.sampleRate, a = buf.getChannelData(0), b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a;
@@ -121,8 +131,8 @@
   function carica(i) {
     if (dati[i]) return Promise.resolve(dati[i]);
     if (caricando[i]) return caricando[i];
-    caricando[i] = Promise.all([prendiIndice(), scarica('audio/preascolto/p' + nn(i + 1) + '.mp3?v=' + VERSIONE)]).then(function (r) {
-      var ind = r[0].preset[String(i + 1)], buf = r[1], sr = buf.sampleRate, a = buf.getChannelData(0);
+    caricando[i] = Promise.all([prendiIndice(), scarica(BASE + 'audio/preascolto/p' + nn(file(i)) + '.mp3?v=' + VERSIONE)]).then(function (r) {
+      var ind = r[0].preset[String(file(i))], buf = r[1], sr = buf.sampleRate, a = buf.getChannelData(0);
       var b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a;
       // il formato MP3 puo' spostare tutto di qualche millesimo: si misura dove parte davvero ogni nota e si prende lo spostamento tipico
       var sposti = [];
@@ -234,11 +244,11 @@
     dBanco.textContent = PRESET[i][0]; dNome.textContent = PRESET[i][1];
     Array.prototype.forEach.call(griglia.querySelectorAll('button'), function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); b.classList.toggle('attivo', j === i); });
     fermaFrase(); fermaTutto();
-    if (!avviato) { dStato.textContent = 'Suona la tastiera'; return; }
-    if (dati[i]) { dStato.textContent = 'Suona la tastiera'; return; }
-    dStato.textContent = 'Carico il suono...'; radice.classList.add('carica');
-    carica(i).then(function () { if (attuale === i) { dStato.textContent = 'Suona la tastiera'; radice.classList.remove('carica'); } })
-      .catch(function () { if (attuale === i) { dStato.textContent = 'Il suono non si carica: riprova'; radice.classList.remove('carica'); } });
+    if (!avviato) { dStato.textContent = T.suona; return; }
+    if (dati[i]) { dStato.textContent = T.suona; return; }
+    dStato.textContent = T.carico; radice.classList.add('carica');
+    carica(i).then(function () { if (attuale === i) { dStato.textContent = T.suona; radice.classList.remove('carica'); } })
+      .catch(function () { if (attuale === i) { dStato.textContent = T.errore; radice.classList.remove('carica'); } });
   }
   PRESET.forEach(function (p, i) {
     var b = document.createElement('button');
@@ -251,25 +261,31 @@
   btnSucc.addEventListener('click', function () { sveglia(); mostra((attuale + 1) % PRESET.length); });
 
   /* ---------- frase ---------- */
+  var giro = 0, btnPiano = document.getElementById('btnPiano'), PIANO = -1;
+  PRESET.forEach(function (p, i) { if (p[1] === 'Ionian Grand') PIANO = i; });
+  function segnaPiano(si) { if (!btnPiano) return; btnPiano.classList.toggle('suona', si); btnPiano.querySelector('span').textContent = si ? '\u25A0' : '\u25B6'; btnPiano.setAttribute('aria-pressed', si ? 'true' : 'false'); }
   function fermaFrase() {
+    giro++;
     if (frase) { try { frase.g.gain.setTargetAtTime(0, ctx.currentTime, 0.05); frase.src.stop(ctx.currentTime + 0.3); } catch (e) {} frase = null; }
-    btnFrase.classList.remove('suona'); btnFrase.querySelector('span').textContent = '\u25B6'; btnFrase.setAttribute('aria-label', 'Ascolta una frase suonata con questo preset');
+    btnFrase.classList.remove('suona'); btnFrase.querySelector('span').textContent = '\u25B6'; btnFrase.setAttribute('aria-label', T.frase); segnaPiano(false);
   }
   btnFrase.addEventListener('click', function () {
     sveglia();
-    if (frase) { fermaFrase(); return; }
-    var i = attuale; btnFrase.classList.add('suona'); btnFrase.querySelector('span').textContent = '\u25A0'; btnFrase.setAttribute('aria-label', 'Ferma la frase');
-    var p = fraseBuf[i] ? Promise.resolve(fraseBuf[i]) : scarica('audio/preascolto/f' + nn(i + 1) + '.mp3?v=' + VERSIONE).then(function (b) {
+    if (frase || btnFrase.classList.contains('suona')) { fermaFrase(); return; }
+    var i = attuale, mio = ++giro; segnaPiano(i === PIANO); btnFrase.classList.add('suona'); btnFrase.querySelector('span').textContent = '\u25A0'; btnFrase.setAttribute('aria-label', T.ferma);
+    var p = fraseBuf[i] ? Promise.resolve(fraseBuf[i]) : scarica(BASE + 'audio/preascolto/f' + nn(file(i)) + '.mp3?v=' + VERSIONE).then(function (b) {
       fraseBuf[i] = b; fraseOrdine.push(i);
       while (fraseOrdine.length > FRASI_IN_MEMORIA) delete fraseBuf[fraseOrdine.shift()];
       return b;
     });
     p.then(function (buf) {
-      if (attuale !== i || !btnFrase.classList.contains('suona')) return;
+      if (mio !== giro || attuale !== i) return;
       var src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = buf; src.connect(g); g.connect(uscita); src.start();
       frase = { src: src, g: g }; src.onended = function () { if (frase && frase.src === src) fermaFrase(); };
-    }).catch(function () { fermaFrase(); dStato.textContent = 'La frase non si carica: riprova'; });
+    }).catch(function () { if (mio !== giro) return; fermaFrase(); dStato.textContent = T.erroreFrase; });
   });
+  // il tasto "Ascolta il pianoforte": sceglie Ionian Grand e fa partire la sua frase; un altro tocco la ferma
+  if (btnPiano && PIANO >= 0) btnPiano.addEventListener('click', function () { sveglia(); if (attuale !== PIANO) mostra(PIANO); btnFrase.click(); });
 
   /* ---------- mouse, dita, penna: si suona anche trascinando ---------- */
   var dita = {};   // pointerId -> { nota, voce }
@@ -311,7 +327,7 @@
     if (!attiva || e.metaKey || e.ctrlKey || e.altKey) return;
     var tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
     var k = (e.key || '').toLowerCase();
-    if (k === 'z' || k === 'x') { ottava = Math.max(-2, Math.min(2, ottava + (k === 'z' ? -1 : 1))); dStato.textContent = 'Ottava ' + (ottava > 0 ? '+' : '') + ottava; e.preventDefault(); return; }
+    if (k === 'z' || k === 'x') { ottava = Math.max(-2, Math.min(2, ottava + (k === 'z' ? -1 : 1))); dStato.textContent = T.ottava + (ottava > 0 ? '+' : '') + ottava; e.preventDefault(); return; }
     if (!(k in MAPPA) || e.repeat) return;
     e.preventDefault(); sveglia();
     var nota = 60 + ottava * 12 + MAPPA[k]; if (nota < PRIMA || nota > ULTIMA) return;

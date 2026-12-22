@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="it" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UrbanSynth X — Premi PLAY. La tua traccia è già qui. | Urban Audio Music</title>
+  <meta name="description" content="UrbanSynth X, il sintetizzatore per iPad, iPhone e Mac: un suono caldo e morbido, preset che arrivano con il loro basso e la loro sequenza; sequencer, batteria e PAULI AETHER sulla schermata principale, il REC per i tuoi giri, un equalizzatore con ORBIT per ogni strumento, 3D ANALYZER, URBAN AMP 12, RIBBON, XY PAD, MOD MATRIX, MIDI MAP, URBAN MIXER, KEYS e GATE KEYS, SHARE con AirDrop. Tutto in un'unica app.">
+  <link rel="canonical" href="https://urbanaudiomusic.com/it/">
+  <link rel="alternate" hreflang="en" href="https://urbanaudiomusic.com/">
+  <link rel="alternate" hreflang="it" href="https://urbanaudiomusic.com/it/">
+  <link rel="alternate" hreflang="x-default" href="https://urbanaudiomusic.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Urban Audio Music">
+  <meta property="og:title" content="UrbanSynth X — Premi PLAY. La tua traccia è già qui. | Urban Audio Music">
+  <meta property="og:description" content="Synth, campionatore, batteria e sequencer per iPad, iPhone e Mac. Premi PLAY: la tua traccia è già qui.">
+  <meta property="og:url" content="https://urbanaudiomusic.com/it/">
+  <meta property="og:image" content="https://urbanaudiomusic.com/img/condividi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/icona.jpg">
+  <link rel="apple-touch-icon" href="../img/icona.jpg">
+  <link rel="stylesheet" href="../css/stile.css?v=12">
+  <script src="../js/lingua.js?v=1"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="../img/logo.jpg" alt="Logo Urban Audio Music">Urban Audio Music</a>
+    <nav class="nav" aria-label="Menu principale">
+      <a class="attivo" href="index.html">UrbanSynth X</a>
+      <a href="https://archimede33.github.io/urbansynth-x-manual/">Manuale</a>
+      <a href="supporto.html">Supporto</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <div class="lingue" role="group" aria-label="Lingua">
+      <a href="../" hreflang="en" lang="en" data-lingua="en" title="English">EN</a>
+      <a href="./" hreflang="it" lang="it" data-lingua="it" title="Italiano" class="attivo" aria-current="true">IT</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="apertura">
+    <div class="apertura-sfondo" aria-hidden="true"></div>
+    <div class="wrap apertura-testo">
+      <div class="kicker">UrbanSynth X · per iPad, iPhone e Mac</div>
+      <h1 class="slogan"><span>Premi PLAY.</span><span class="luce">La tua traccia è già qui.</span></h1>
+      <p class="sottotitolo">Un suono caldo e morbido, che ti sorprende dalla prima nota. I preset arrivano con il loro basso e la loro sequenza: parti da una traccia che suona già, e la porti dove vuoi tu.</p>
+      <div class="bottoni">
+        <a class="btn" href="#scoperte">Scopri cosa c'è dentro</a>
+        <a class="btn secondario" href="https://archimede33.github.io/urbansynth-x-manual/">Leggi il manuale</a>
+      </div>
+      <div class="stato">Prossimamente sull'App Store</div>
+    </div>
+    <p class="didascalia-studio">Lo studio dove nasce UrbanSynth X</p>
+  </section>
+
+  <section class="vetrina" aria-label="UrbanSynth X">
+    <div class="wrap">
+      <figure class="vetrina-synth">
+        <img src="../img/synth_vero.jpg" width="1016" height="565" alt="UrbanSynth X: pannello nero con manopole illuminate, schermi, fianchi in legno e tastiera">
+        <figcaption>UrbanSynth <b>X</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="numeri" aria-label="UrbanSynth X in numeri">
+    <div class="wrap numeri-griglia">
+      <div><b>32</b><span>voci (48 sul Mac)</span></div>
+      <div><b>512</b><span>step in 8 banchi</span></div>
+      <div><b>700+</b><span>suoni di batteria</span></div>
+      <div><b>600+</b><span>preset in 29 sezioni</span></div>
+    </div>
+  </section>
+
+  <section id="ascolta" class="ascolta">
+    <div class="wrap">
+      <div class="kicker">Ascolta</div>
+      <h2>Suonalo qui, adesso.</h2>
+      <p class="ascolta-intro">29 preset scelti da Urbano, dalle sezioni della libreria. Scegline uno e suona la tastiera: con il mouse, anche trascinando, con le dita o con la tastiera del computer. Oppure premi <b>&#9654;</b> e ascolta una frase.</p>
+      <p class="testo-muto ascolta-nota">Ogni nota è registrata dall'app con gli effetti del suo preset, così com'è.</p>
+
+      <div class="strumento" role="group" aria-label="UrbanSynth X: tastiera a 61 tasti per ascoltare i preset">
+        <div class="strumento-testa">
+          <div class="display">
+            <button type="button" class="freccia" id="presetPrec" aria-label="Preset precedente">&lt;</button>
+            <div class="display-testo" aria-live="polite">
+              <span class="banco" id="dispBanco">01 CLUB / STARTER</span>
+              <span class="nome" id="dispNome">Urban Modulation Start</span>
+              <span class="stato-disp" id="dispStato">Suona la tastiera</span>
+            </div>
+            <button type="button" class="freccia" id="presetSucc" aria-label="Preset successivo">&gt;</button>
+          </div>
+          <button type="button" class="btn-frase" id="btnFrase" aria-label="Ascolta una frase suonata con questo preset"><span>&#9654;</span> FRASE</button>
+          <div class="targa" aria-hidden="true"><i></i>URBAN SYNTH <b>X 3D</b><i></i></div>
+        </div>
+        <input type="range" class="cursore-tastiera" id="cursoreTastiera" min="0" max="100" value="50" aria-label="Sposta la tastiera" hidden>
+        <div class="strumento-corpo">
+          <div class="fianco" aria-hidden="true"></div>
+          <div class="letto" id="letto">
+            <div class="tastiera" id="tastiera" aria-label="Tastiera da C1 a C6"></div>
+          </div>
+          <div class="fianco" aria-hidden="true"></div>
+        </div>
+        <div class="strumento-base" aria-hidden="true"></div>
+      </div>
+      <p class="testo-muto ascolta-tasti">Tastiera del computer: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> suonano da C3; <kbd>Z</kbd> e <kbd>X</kbd> cambiano ottava.</p>
+
+      <div class="piano">
+        <div>
+          <div class="kicker">Il pianoforte</div>
+          <h3>Ionian Grand</h3>
+          <p>Un pianoforte a coda vero: 90 registrazioni in tre tocchi, dal leggero al forte, intonate e bilanciate una per una. Bastano poche note.</p>
+          <p class="testo-muto">Dai campioni Salamander Grand Piano di Alexander Holm, licenza <a href="https://creativecommons.org/licenses/by/3.0/" rel="license noopener">CC BY 3.0</a>, rifiniti da noi.</p>
+        </div>
+        <button type="button" class="btn-frase btn-piano" id="btnPiano" aria-pressed="false"><span>&#9654;</span> ASCOLTA IL PIANOFORTE</button>
+      </div>
+
+      <h3 class="ascolta-titolo">I 29 preset</h3>
+      <div class="preset-griglia" id="presetGriglia"></div>
+    </div>
+  </section>
+
+  <section class="play">
+    <div class="wrap play-griglia">
+      <div>
+        <div class="kicker">Premi PLAY</div>
+        <h2>Ogni preset ha due anime.</h2>
+        <p>Il suono principale su INST 1 e, quasi sempre, un basso su INST 2, con il suo giro scritto apposta. In più i preset portano la loro sequenza di 8 battute, al loro tempo.</p>
+        <p>Premi PLAY e senti già una traccia. Tu la cambi, la rifinisci, la fai tua.</p>
+        <p>Vuoi un altro strumento? Apri il database: URBAN 85, DIAMOND e la libreria con 107 strumenti in 11 categorie. Lo scegli mentre la musica va avanti: il tempo resta il tuo, e ogni strumento arriva con il suo volume e il suo inviluppo.</p>
+        <p class="ricerca">Dietro ogni preset ci sono <b>cinque anni di ricerca e di lavoro</b>: tracce nuove, un sound nuovo.</p>
+        <p class="testo-muto">Nella sezione CLUB / STARTER c'è anche la batteria. Con tutti gli altri preset accendi il DRUM LAB e tienila ferma con LOCK.</p>
+      </div>
+      <div class="cornice bagliore"><img src="../img/it/principale.jpg" width="1600" height="927" alt="La schermata principale di UrbanSynth X"></div>
+    </div>
+  </section>
+
+  <section id="live" class="live">
+    <div class="wrap">
+      <div class="kicker">Sulla schermata principale</div>
+      <h2>Tutto a portata di mano. <span class="luce">Subito.</span></h2>
+      <p class="intro">Per suonare dal vivo resti sulla schermata principale: la sequenza, la batteria e il PAULI sono già lì, pronti sotto le dita.</p>
+
+      <figure class="pannello-app">
+        <div class="scorre"><img src="../img/it/live_seq.jpg" width="2000" height="228" alt="Il pannello LIVE 32/64-SEQ della schermata principale: 32 pad in due righe, in alto DRIFT, D-GLUE, SC, PANIC, OSC, VCF, SCOPE e 64-SEQ, a destra TRK 1, PLAY SEQ, M1, M2 e M3" loading="lazy" decoding="async"></div>
+        <figcaption><span class="solo-telefono">Scorri di lato per vedere tutto il pannello. </span>Il pannello LIVE 32/64-SEQ, come appare nell'app. In alto, DRIFT, D-GLUE e SC accendono lo schermo dal vivo del bus (più giù, nella sezione dei bus).</figcaption>
+      </figure>
+      <div class="tre-punti">
+        <article class="punto">
+          <h3>32 passi</h3>
+          <p>Tocchi un pad e il passo si accende; trascini il dito e ne accendi o spegni tanti in un gesto. Nella pagina 64-SEQ la sequenza arriva a 64 passi.</p>
+        </article>
+        <article class="punto">
+          <h3>TRK 1 · TRK 2 · TRK 3</h3>
+          <p>Scegli quale traccia stai scrivendo: INST 1, INST 2 o la batteria, ognuna con il suo colore.</p>
+        </article>
+        <article class="punto">
+          <h3>M1 · M2 · M3</h3>
+          <p>Spegni e riaccendi al volo INST 1, INST 2 o la batteria. La sequenza continua a girare e la traccia rientra a tempo.</p>
+        </article>
+      </div>
+
+      <figure class="pannello-app alto">
+        <div class="scorre"><img src="../img/live_console.jpg" width="2000" height="613" alt="La console DRUM 8 + PAULI 3D: a sinistra ORB P, RUN P, ORB EQ e RUN EQ, poi il fader e il 3D MINI PAD del PAULI, i tasti LVL, WARM, PNCH e RST, le manopole di riverbero e delay e gli otto canali della batteria" loading="lazy" decoding="async"></div>
+        <figcaption><span class="solo-telefono">Scorri di lato per vedere tutta la console. </span>La console DRUM 8 + PAULI 3D, sotto il rack.</figcaption>
+      </figure>
+      <div class="due-colonne">
+        <article class="colonna batteria">
+          <h3>DRUM 8: otto canali sotto le dita</h3>
+          <p>KICK, DRM 1, DRM 2, MULTI, SNARE, HAT 1, HAT 2 e CLAP: per ognuno tre manopole, il fader e i tasti FX, M e S. Con LVL, WARM e PNCH scegli che cosa regolano i fader: il volume, il calore o la botta.</p>
+          <p>Con FX scegli un canale, e le quattro manopole accanto gli danno riverbero e delay: REV LVL, DLY LVL, DLY TM e DLY FB.</p>
+        </article>
+        <article class="colonna pauli">
+          <h3>PAULI AETHER: il 3D MINI PAD</h3>
+          <p>Muovi il dito sul pad: in orizzontale l'altezza della nota, in verticale il volume. Accanto c'è il suo fader con MUTE, sotto sei tasti: D drone, S tonalità, A AETHER+, B sub, P space, T tube.</p>
+          <p>A sinistra, ORB P e RUN P fanno muovere il PAULI da solo con ORBIT; ORB EQ e RUN EQ fanno lo stesso con l'equalizzatore.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="seq64" class="seq64">
+    <div class="wrap">
+      <div class="kicker">64-SEQ · il cuore del live</div>
+      <h2>Tre facce. <span class="luce">Un solo groove.</span></h2>
+      <p class="intro">Premi 64-SEQ e si apre la pagina completa della sequenza. Ha una faccia per ogni traccia: INSTRUMENT 1, INSTRUMENT 2 e DRUM. Girano insieme sullo stesso tempo, ognuna con la sua lunghezza e la sua velocità, e passi dall'una all'altra con un tocco, senza fermare niente.</p>
+
+      <div class="facce" data-facce>
+        <div class="facce-scelta" role="tablist" aria-label="Le tre facce del 64-SEQ">
+          <button type="button" role="tab" id="faccia-1" class="f-ciano" aria-controls="facce-schermo" aria-selected="true" data-k="inst1">INSTRUMENT 1</button>
+          <button type="button" role="tab" id="faccia-2" class="f-magenta" aria-controls="facce-schermo" aria-selected="false" data-k="inst2" tabindex="-1">INSTRUMENT 2</button>
+          <button type="button" role="tab" id="faccia-3" class="f-arancio" aria-controls="facce-schermo" aria-selected="false" data-k="drum" tabindex="-1">DRUM</button>
+        </div>
+        <div class="facce-schermo" id="facce-schermo" role="tabpanel">
+          <img class="acceso" data-foto="inst1" src="../img/it/seq_faccia_inst1.jpg" width="1600" height="927" alt="La faccia INSTRUMENT 1 del 64-SEQ: in alto i tasti delle tre facce, le manopole, LEN, ROOT e SCALE; al centro i 64 step, quelli accesi in ciano; in basso i banchi da A a H, le righe T1, T2 e T3, DRUM LAB e le quattro macchine" loading="lazy" decoding="async">
+          <img data-foto="inst2" src="../img/it/seq_faccia_inst2.jpg" width="1600" height="927" alt="La faccia INSTRUMENT 2 del 64-SEQ, con la sua sequenza: gli step accesi sono in magenta" loading="lazy" decoding="async">
+          <img data-foto="drum" src="../img/it/seq_faccia_drum.jpg" width="1600" height="927" alt="La faccia DRUM del 64-SEQ: sopra gli step gli 8 strumenti, da KICK a CLAP, ognuno del suo colore; qui è scelto il KICK, con i suoi 64 step e i colpi in rosso" loading="lazy" decoding="async">
+        </div>
+        <div class="facce-testo" aria-live="polite">
+          <p data-testo="inst1"><b class="t-ciano">INSTRUMENT 1</b>, in ciano: la sequenza della prima voce del preset. 64 step, ognuno con le sue corsie: GATE, VEL, PITCH, OCT, CUTOFF e RES. ROOT e SCALE scelgono tonalità e scala, LOAD MIDI carica un file e il MIDI FEDELE lo suona esattamente com'è.</p>
+          <p data-testo="inst2" hidden><b class="t-magenta">INSTRUMENT 2</b>, in magenta: la seconda voce, con una sequenza tutta sua. Un basso sotto un arpeggio, una risposta, un contrappunto: le due voci si intrecciano a tempo.</p>
+          <p data-testo="drum" hidden><b class="t-arancio">DRUM</b>, in arancio: la batteria. In alto gli 8 strumenti, KICK, DRUM 1, DRUM 2, MULTI, SNARE, HI-HAT 1, HI-HAT 2 e CLAP, ognuno con i suoi 64 step: 512 step in ogni banco. In basso DRUM LAB e le quattro macchine.</p>
+        </div>
+      </div>
+
+      <div class="seq-punti">
+        <article class="punto">
+          <h3>8 banchi, da A a H</h3>
+          <p>Sono gli otto tasti in fondo. Ogni traccia ha i suoi 8 banchi da 64 step e la sua catena, che vedi nelle righe T1, T2 e T3. In AUTO i banchi si susseguono da soli a fine giro, e con un doppio tocco ne salti uno; con MAN LOCK il banco resta finché non lo cambi tu.</p>
+        </article>
+        <article class="punto">
+          <h3>Scrivi mentre suona</h3>
+          <p>Mentre un banco suona ne prepari un altro: tocchi la sua lettera e lo modifichi senza fermare la musica. COPY e PASTE copiano un banco intero, |&lt; A torna all'inizio, e annulla e ripeti sono sempre lì.</p>
+        </article>
+        <article class="punto">
+          <h3>DRUM: 512 step per banco</h3>
+          <p>Ogni strumento della batteria ha i suoi 64 step, quindi ogni banco ne ha 512. E con gli 8 banchi ogni strumento arriva a 512 step tutti suoi: spazio per groove lunghi, variazioni e fill.</p>
+        </article>
+        <article class="punto">
+          <h3>∞ GENERATE</h3>
+          <p>Tocchi il logo e nasce una sequenza nuova, con il generatore che scegli in basso. <b>EUCLID</b>: poliritmi euclidei con gli accenti. <b>P-LOCK</b>: 16 groove e 6 linee melodiche, con valori diversi su singoli step. <b>MODULR</b>: un giro di 8 o 12 step che cambia piano piano. <b>DRUM-8</b>: otto groove completi su tutti gli strumenti della batteria, con il fill alla quarta battuta. Non ti convince? Annulla e riprova.</p>
+        </article>
+        <article class="punto">
+          <h3>DRUM LAB, a un tocco</h3>
+          <p>In basso, DRUM LAB apre l'Urban Drum Lab 8: 8 canali, 73 controlli e quattro macchine, ANALOG 8, HYBRID PULSE, MODULAR PERC e FM DRUMS, ognuna con i suoi pattern. Da lì, TRK 1, TRK 2 e TRK 3 SEQ ti riportano alle tre facce. Con il lucchetto chiuso la batteria resta accesa anche mentre cambi preset.</p>
+          <p>Su ogni canale, DB apre il database dei suoi suoni: sezioni per carattere, CERCA, e un tocco per sentirli. Quelli che non ti servono li togli dalla lista.</p>
+        </article>
+        <article class="punto">
+          <h3>Gli effetti della batteria, ovunque</h3>
+          <p>Per ogni canale calore, botta, Insert Drive, riverbero e delay; nel DRUM LAB anche Beat Roll da 1/8 a 1/64 e HH CHOKE; sul bus <a href="#bus">DRIFT, D-GLUE e SC</a>. Li ritrovi in ogni pagina in cui suoni la batteria: nel DRUM LAB, sulla console DRUM 8 e sulla schermata principale.</p>
+        </article>
+      </div>
+
+      <figure class="pannello-app seq-drumlab">
+        <img src="../img/seq_drumlab.jpg" width="1600" height="927" alt="L'Urban Drum Lab 8: in alto TRK 1, TRK 2, TRK 3 SEQ, KIT, HH CHOKE, MAP, DEL MAP, DRAG MIDI, DRAG WAV e BEAT ROLL; sotto gli 8 canali, ognuno con M, S, ARP, G+ACC, W, l'Insert Drive e le sue manopole" loading="lazy" decoding="async">
+        <figcaption>L'Urban Drum Lab 8, come appare nell'app: dalla faccia DRUM ci arrivi con un tocco, e da qui torni alle tre facce del 64-SEQ.</figcaption>
+      </figure>
+
+      <p class="seq-live"><b>Per chi suona dal vivo.</b> Sulla schermata principale M1, M2 e M3 spengono e riaccendono una traccia a tempo, e con MIDI MAP i tasti del 64-SEQ si comandano da un controller. Sul Mac, DRAG MIDI e DRAG WAV portano la sequenza dritta nel tuo programma musicale; su iPhone e iPad gli stessi tasti si chiamano SHARE.</p>
+    </div>
+  </section>
+
+  <section id="cursore" class="cursore">
+    <div class="wrap">
+      <div class="kicker">CURSORE LATERALE · ZOOM A CROCE · DUE DITA</div>
+      <h2>Scorri e ingrandisci. <span class="luce">Con un dito solo.</span></h2>
+      <p class="intro">Il rack di UrbanSynth X è una colonna lunga quasi quattro schermate. Il cursore a destra la porta sotto il tuo dito: su e giù scorri, a destra e a sinistra ingrandisci. È lo strumento che userai di più, soprattutto su iPhone e iPad.</p>
+      <figure class="cursore-video">
+        <video class="vista-vera" src="../img/it/cursore_zoom.mp4" poster="../img/it/cursore_zoom.jpg" width="1600" height="926" muted loop playsinline preload="none" aria-label="L'app mentre il cursore laterale lavora: il rack scorre in giù, si ingrandisce fino a due volte spostando il dito a destra, scorre ancora con lo zoom, torna a una volta e risale; la barra in alto, la colonna a destra e la tastiera restano ferme"></video>
+        <figcaption>L'app vera, ripresa mentre il cursore lavora. Il cerchio bianco è il dito, le scritte le abbiamo aggiunte noi. La barra in alto, la colonna a destra e la tastiera restano ferme: scorre solo il rack.</figcaption>
+      </figure>
+      <div class="cursore-griglia">
+        <article class="colonna">
+          <h3>Su e giù: scorri</h3>
+          <p>Il rack è alto 2140&nbsp;punti dell'app e lo schermo, con la tastiera aperta, ne mostra 562: circa un quarto. Trascini il cursore e il rack lo segue passo passo; tocchi il binario e ci vai subito. L'altezza del cursore ti dice quanta parte stai vedendo.</p>
+        </article>
+        <article class="colonna">
+          <h3>A destra e a sinistra: lo zoom</h3>
+          <p>Come un crossfader da DJ: a destra ingrandisci, a sinistra torni indietro, da 1 a 2,2&nbsp;volte: basta uno spostamento pari al 3% della larghezza dell'app per una volta in più. Tornando a 1 la vista si rimette a posto da sola. Il cursore si stringe e si sposta a destra: ti mostra lo zoom.</p>
+        </article>
+        <article class="colonna">
+          <h3>In diagonale: tutti e due</h3>
+          <p>Scorrimento e zoom vanno insieme nello stesso gesto: scendi verso la sezione che ti serve e la ingrandisci, senza staccare il dito. E il cursore ha la precedenza su tutto: nessuna manopola lo intercetta, anche se il dito ci passa sopra.</p>
+        </article>
+        <article class="colonna">
+          <h3>Due dita sul rack</h3>
+          <p>Allarghi due dita e il rack si ingrandisce fino a 2,15&nbsp;volte: il punto tra le dita resta sotto le dita. Un dito su uno spazio vuoto, sul legno o sul titolo di un pannello sposta la pagina in ogni direzione. Sul grafico dell'equalizzatore, due dita cambiano la larghezza della banda (Q, da 0,3 a&nbsp;18).</p>
+        </article>
+        <article class="colonna">
+          <h3>Sempre al loro posto</h3>
+          <p>La barra in alto con preset, BPM e INIT, la colonna a destra con PAULI, KEYS, CYB, XY, SEQ, DRM, MOD e MIXER, e la tastiera con PIT, MOD, SL1 e SL2 non scorrono mai: restano sotto le dita mentre il rack si muove.</p>
+        </article>
+        <article class="colonna">
+          <h3>Perché su iPhone conta</h3>
+          <p>Su uno schermo piccolo ingrandisci la manopola che ti serve fino a 2,2&nbsp;volte e la muovi con precisione, ferma sotto il dito, con la stessa mano che scorre. Il cursore risponde dal primo tocco: niente attese, niente rimbalzi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="movimento" class="movimento">
+    <div class="wrap">
+      <div class="kicker">MOD MATRIX · Equalizzatore in movimento</div>
+      <h2>Colore, vita, movimento.<br><span class="luce">In pochi istanti.</span></h2>
+      <p class="intro">Una traccia può essere giusta e restare ferma. Qui le dai respiro: un filtro che si apre e si chiude, un volume che sale piano piano, un'equalizzazione che si muove con la musica. Tutto dentro l'app, con un dito.</p>
+      <figure class="eq-vivo">
+        <canvas id="eqVivo" role="img" aria-label="Illustrazione: due bande dell'equalizzatore che girano in direzioni opposte e cambiano la curva"></canvas>
+        <figcaption>Illustrazione di ORBIT MOTION sull'equalizzatore, con il percorso SPIRAL: la banda 3 gira da sola, con la frequenza in orizzontale e il guadagno in verticale. Con DUAL la banda 5 fa lo stesso giro al contrario: una sale mentre l'altra scende.</figcaption>
+      </figure>
+      <div class="movimento-griglia">
+        <article class="mov-card">
+          <div class="mov-img"><img src="../img/it/modmatrix.jpg" width="1164" height="870" alt="La finestra MOD della MOD MATRIX sopra il rack, con CUTOFF scelto e l'elenco delle sorgenti" loading="lazy"></div>
+          <h3>MOD MATRIX: tutto si può muovere</h3>
+          <p>Apri MOD, tocca il comando che vuoi far muovere e scegli chi lo muove. Dieci sorgenti: LFO 1, Random, gli inviluppi del filtro e del volume, la forza con cui suoni, l'altezza della nota, le rotelle e i cursori. Come destinazione, quasi tutto quello che vedi: filtro, effetti, batteria, PAULI, mixer, perfino i tagli del 64-SEQ.</p>
+          <ol class="passi" aria-label="Tre tocchi">
+            <li>Apri MOD</li>
+            <li>Tocca un comando</li>
+            <li>Scegli la sorgente</li>
+          </ol>
+        </article>
+        <article class="mov-card">
+          <div class="mov-img"><img src="../img/it/orbit_eq.jpg" width="1164" height="868" alt="ORBIT MOTION sulla pagina dell'equalizzatore, con il percorso SPIRAL" loading="lazy"></div>
+          <h3>L'equalizzatore che si muove da solo</h3>
+          <p>Con ORBIT MOTION una banda dell'equalizzatore gira da sola lungo un percorso: un cerchio, una spirale che respira, un otto, salti a tempo, oppure un disegno tuo, fatto con il dito. Con ENV FOL segue il volume del suono: più suona forte, più si muove. Con SEGUE si muove con le note della musica, con ESTRO con frasi sue, sempre a tempo.</p>
+          <p>E nella MOD MATRIX frequenza e guadagno di ogni banda possono seguire gli inviluppi: l'equalizzazione cambia a ogni nota che suoni.</p>
+        </article>
+      </div>
+      <div class="consigli-mod">
+        <h3>MOD MATRIX in cinque consigli</h3>
+        <ol>
+          <li><b>La destinazione è l'ultimo comando che tocchi.</b> Il suo nome si illumina in alto per 2 secondi e resta anche se chiudi e riapri MOD.</li>
+          <li><b>Con MOD aperta</b> anche PITCH WHEEL e MOD WHEEL diventano destinazioni: le tocchi e scegli chi le muove.</li>
+          <li><b>Tocca una sorgente</b> e si apre la sua scheda: AMOUNT dice quanto muove (appena lo alzi la sorgente si accende, a 0 si spegne), BI-POLAR la porta sopra e sotto il valore, VELOCITÀ regola LFO 1 e Random, da 12 giri al secondo a uno ogni 200 secondi; con SYNC va a tempo, da 8 battute a 1/32, anche puntati e terzine.</li>
+          <li><b>AMOUNT GUIDATO DA</b>: la rotella, la forza del tasto o i cursori SL1 e SL2 dosano la modulazione mentre suoni, con la loro QUANTITÀ DELLA GUIDA.</li>
+          <li><b>SUMMARY</b> mostra tutte le modulazioni accese, con il nome di ogni comando: tocchi una riga e ci vai. CLEAR ALL MODS le spegne tutte. La finestra si sposta trascinandola e resta sopra MIXER, 64-SEQ, DRUM LAB, XY e PAULI.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="bus" class="bus">
+    <div class="wrap">
+      <div class="kicker">URBAN EQUALIZER · 6 BUS</div>
+      <h2>Ogni strumento ha il suo equalizzatore.</h2>
+      <p class="intro">INST 1, INST 2, gli oscillatori, la batteria, il PAULI e tutto il mix: sei equalizzatori, uno per bus. Ognuno con le sue bande, da 6 fino a 12, dieci forme di banda, lo stadio TUBE e lo spettro dal vivo. E ognuno con la sua ORBIT, che lo fa muovere a modo suo.</p>
+      <figure class="bus-vivo">
+        <canvas id="busVivo" role="img" aria-label="Illustrazione: sei equalizzatori, INST 1, INST 2, OSC, DRUM, ALL e PAULI, ognuno con una banda che si muove lungo un percorso diverso"></canvas>
+        <figcaption>Illustrazione: i sei bus, ognuno con una banda che segue un percorso diverso di ORBIT MOTION. Nomi, colori e percorsi sono quelli dell'app.</figcaption>
+      </figure>
+
+      <div class="sotto-kicker">Su ogni bus: DRIFT · D-GLUE · SC</div>
+      <div class="tessere">
+        <article class="tessera">
+          <video class="vista-vera" src="../img/vista_drift.mp4" poster="../img/vista_drift.jpg" width="660" height="180" muted loop playsinline preload="none" aria-label="Lo schermo DRIFT nell'app, sul bus INST 1 al 100%: l'onda prima (tratteggio) e dopo (linea) mentre suona il preset Celestial Dawn Breath PD"></video>
+          <h3>DRIFT</h3>
+          <p>Piccole variazioni lente di intonazione e di volume, come un nastro o un synth analogico. Il suono respira.</p>
+          <p class="leggi">Sullo schermo: tratteggio prima, linea dopo.</p>
+        </article>
+        <article class="tessera">
+          <video class="vista-vera" src="../img/vista_dglue.mp4" poster="../img/vista_dglue.jpg" width="660" height="180" muted loop playsinline preload="none" aria-label="Lo schermo D-GLUE nell'app, sul bus DRUM al 90%: i colpi della batteria prima (linea bianca) e dopo (arancio) mentre suona il preset Club Ibiza 12 CL"></video>
+          <h3>D-GLUE</h3>
+          <p>Compatta e scalda il bus: le punte si arrotondano, il corpo viene avanti. Gli strumenti suonano insieme, come incollati.</p>
+          <p class="leggi">Sullo schermo: linea bianca prima, arancio dopo; in alto, di quanti dB cambia il livello.</p>
+        </article>
+        <article class="tessera">
+          <video class="vista-vera" src="../img/vista_sc.mp4" poster="../img/vista_sc.jpg" width="660" height="180" muted loop playsinline preload="none" aria-label="Lo schermo SC nell'app, sul bus INST 2 all'80%: a ogni colpo di KICK la linea del volume scende e risale mentre suona il preset Club Ibiza 12 CL"></video>
+          <h3>SC</h3>
+          <p>A ogni colpo di KICK il bus si abbassa e risale: spazio alla cassa e quel respiro a tempo che fa ballare.</p>
+          <p class="leggi">Sullo schermo: il punto è il colpo di KICK, la linea è il volume del bus.</p>
+        </article>
+      </div>
+      <p class="testo-muto nota-tessere">Le tre tessere sono gli schermi veri dell'app, mentre suona: nel pannello LIVE 32/64-SEQ i tasti DRIFT, D-GLUE e SC, accanto a PANIC, mostrano dal vivo il bus scelto. Qui suonano Celestial Dawn Breath PD (DRIFT su INST 1) e Club Ibiza 12 CL (D-GLUE su DRUM, SC su INST 2).</p>
+
+      <figure class="pannello-app">
+        <div class="scorre"><img src="../img/eq_bus.jpg" width="2000" height="354" alt="L'equalizzatore nell'app: in alto DRUM, DRIFT, D-GLUE e SC, poi INST 1, EQ, TUBE, BELL, + BAND, - DEL e RESET; sotto il grafico con sei bande" loading="lazy" decoding="async"></div>
+        <figcaption><span class="solo-telefono">Scorri di lato per vedere tutto il pannello. </span>Nell'app: a sinistra il bus di DRIFT, D-GLUE e SC (qui DRUM), al centro il bus dell'equalizzatore (qui INST 1), poi EQ, TUBE, la forma della banda (BELL), + BAND, - DEL e RESET.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="analyzer" class="analyzer">
+    <div class="wrap">
+      <div class="kicker">3D ANALYZER · ENVELOPES ADSR</div>
+      <h2>Vedi il suono. <span class="luce">E lo modelli con un dito.</span></h2>
+      <p class="intro">Tocchi una manopola e il 3D ANALYZER ti mostra subito quello che stai cambiando: la curva del filtro, gli inviluppi del filtro e del volume, gli effetti, il campione. Con le mani libere è un oscilloscopio dal vivo, con le voci che suonano.</p>
+      <figure class="analyzer-vivo">
+        <canvas id="analyzerVivo" role="img" aria-label="Illustrazione del 3D ANALYZER: oscilloscopio, risposta del filtro, inviluppo del filtro e inviluppo del volume, con un dito che trascina la curva"></canvas>
+        <figcaption>Illustrazione del 3D ANALYZER, con le formule di disegno e i colori dell'app: oscilloscopio, filtro a 4 poli, inviluppo del filtro e inviluppo del volume. Il cerchio bianco è il dito.</figcaption>
+      </figure>
+      <div class="analyzer-griglia">
+        <figure class="cornice-app">
+          <img src="../img/inviluppi.jpg" width="1210" height="456" alt="Il pannello ENVELOPES ADSR: in alto F ATK, F DEC, F SUS e F REL, sotto A ATK, A DEC, A SUS e A REL, con i tasti L1, L2 e HYB" loading="lazy" decoding="async">
+          <figcaption>ENVELOPES ADSR: sopra l'inviluppo del filtro, sotto quello del volume. Con L1, L2 e HYB scegli il layer.</figcaption>
+        </figure>
+        <div>
+          <h3 class="titolo-zone">Sullo schermo, con il dito</h3>
+          <ol class="zone" aria-label="Le tre zone dello schermo">
+            <li><b>A sinistra</b><span>ATTACK</span></li>
+            <li><b>Al centro</b><span>DECAY e SUSTAIN</span></li>
+            <li><b>A destra</b><span>RELEASE</span></li>
+          </ol>
+          <p>Lo stesso vale per il filtro, in orizzontale il CUTOFF e in verticale la risonanza, e per il campione: a sinistra START e BOOST, a destra DECAY e PUNCH. Le manopole seguono il dito.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rifinire" class="rifinire">
+    <div class="wrap">
+      <div class="kicker">URBAN AMP 12 · LIMITER · POLISH</div>
+      <h2>Il suono, rifinito come in studio.</h2>
+      <p class="intro">Dodici caratteri da studio, dal corpo di una chitarra acustica alla spinta del club. Scegli il modello, dosi DRIVE, TONE e MIX, e lo metti dove vuoi: su uno strumento o su tutto il mix.</p>
+      <figure class="pannello-app">
+        <div class="scorre"><img src="../img/amp12.jpg" width="2000" height="249" alt="URBAN AMP 12 nell'app: AMP, ALL, il modello scelto, DRIVE, TONE e MIX, e i dodici modelli da 01 ACOUSTIC BODY a 12 CLUB PUNCH" loading="lazy" decoding="async"></div>
+        <figcaption><span class="solo-telefono">Scorri di lato per vedere tutti i modelli. </span>URBAN AMP 12: il tasto ALL sceglie dove lavora (INST 1, INST 2, OSC, DRUM, PAULI o tutto il mix), poi il modello, DRIVE, TONE e MIX.</figcaption>
+      </figure>
+      <div class="rifinire-griglia">
+        <figure class="cornice-app">
+          <img src="../img/dualfx.jpg" width="1208" height="460" alt="DUAL FX con BYPASS FX, FX 1, FX 2, EDIT FX 1, LIMITER e POLISH" loading="lazy" decoding="async">
+          <figcaption>DUAL FX: LIMITER e POLISH sono in alto a destra.</figcaption>
+        </figure>
+        <div class="master">
+          <div class="voce">
+            <h3>LIMITER</h3>
+            <p>Accende la catena del master: pulisce le frequenze sotto l'udito, dà aria agli acuti, incolla il mix con una compressione morbida e tiene i picchi sotto controllo con 2 millisecondi di anticipo.</p>
+          </div>
+          <div class="voce">
+            <h3>POLISH</h3>
+            <p>Il colore analogico: il calore di un trasformatore, una saturazione morbida calcolata a 4x e i bassi compatti al centro. Spento, il master resta pulito e trasparente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="suonare" class="suonare">
+    <div class="wrap">
+      <div class="kicker">RIBBON · URBAN · CLASSIC · DARK · CYBER · XY PAD</div>
+      <h2>Suona come ti viene naturale.</h2>
+      <figure class="targa">
+        <img src="../img/it/targa.jpg" width="2000" height="139" alt="La radica in fondo al rack: REC, STOP, PLAY, lo schermo, il tasto TUTTO, QUANT, GRIGLIA, TAKE, il cestino e la targa URBAN SYNTH X 3D" loading="lazy" decoding="async">
+      </figure>
+      <p class="intro">In fondo al rack, sotto la console, la radica: il registratore <a href="#rec">REC</a> e la targa URBAN SYNTH X 3D. Sotto ancora, la tastiera: di serie si apre col RIBBON, e con un tocco la cambi. Cinque modi di suonare, sempre con PIT, MOD, SL1, SL2, VOLUME e GLIDE accanto.</p>
+
+      <div class="tastiere" data-tastiere>
+        <div class="tastiere-scelta" role="tablist" aria-label="Le cinque tastiere">
+          <button type="button" role="tab" id="tab-ribbon" aria-controls="tastiere-schermo" aria-selected="true" data-k="ribbon">RIBBON</button>
+          <button type="button" role="tab" id="tab-urban" aria-controls="tastiere-schermo" aria-selected="false" data-k="urban" tabindex="-1">URBAN</button>
+          <button type="button" role="tab" id="tab-classic" aria-controls="tastiere-schermo" aria-selected="false" data-k="classic" tabindex="-1">CLASSIC</button>
+          <button type="button" role="tab" id="tab-dark" aria-controls="tastiere-schermo" aria-selected="false" data-k="dark" tabindex="-1">DARK</button>
+          <button type="button" role="tab" id="tab-cyber" aria-controls="tastiere-schermo" aria-selected="false" data-k="cyber" tabindex="-1">CYBER</button>
+        </div>
+        <div class="tastiere-schermo" id="tastiere-schermo" role="tabpanel">
+          <img class="acceso" data-foto="ribbon" src="../img/tast_ribbon.jpg" width="2000" height="235" alt="La tastiera RIBBON: BUS ALL, AUTO G, AUTO MINOR e la striscia con le note della scala" loading="lazy" decoding="async">
+          <img data-foto="urban" src="../img/tast_urban.jpg" width="2000" height="235" alt="La tastiera URBAN: colonne larghe, una per nota" loading="lazy" decoding="async">
+          <img data-foto="classic" src="../img/tast_classic.jpg" width="2000" height="235" alt="La tastiera CLASSIC, con tasti bianchi e neri" loading="lazy" decoding="async">
+          <img data-foto="dark" src="../img/tast_dark.jpg" width="2000" height="235" alt="La tastiera DARK, scura" loading="lazy" decoding="async">
+          <img data-foto="cyber" src="../img/tast_cyber.jpg" width="2000" height="235" alt="La tastiera CYBER, con i tasti neon" loading="lazy" decoding="async">
+        </div>
+        <div class="tastiere-testo" aria-live="polite">
+          <p data-testo="ribbon"><b>RIBBON</b>, di serie. Un nastro continuo: fai scorrere il dito e suonano solo le note della scala del preset, che il RIBBON riconosce da solo (AUTO). Con BUS scegli chi suona: INST 1, INST 2, OSC, DRUM, PAULI o tutti insieme. Sulla batteria, ogni zona è un suo canale.</p>
+          <p data-testo="urban" hidden><b>URBAN</b>. Colonne larghe, una per nota: fai scorrere il dito e passi da una nota all'altra in un solo gesto, comodo anche sull'iPhone.</p>
+          <p data-testo="classic" hidden><b>CLASSIC</b>. La tastiera di sempre, con i tasti bianchi e neri.</p>
+          <p data-testo="dark" hidden><b>DARK</b>. La stessa tastiera, in versione scura.</p>
+          <p data-testo="cyber" hidden><b>CYBER</b>. La tastiera con i tasti neon, nei colori del rack.</p>
+        </div>
+      </div>
+
+      <div class="xy-blocco">
+        <figure class="xy-vivo">
+          <canvas id="xyVivo" role="img" aria-label="Illustrazione della pagina XY PAD: il dito si muove sul pad e CUTOFF e RESONANCE cambiano insieme"></canvas>
+          <figcaption>Illustrazione della pagina XY PAD: il dito disegna, CUTOFF e RESONANCE cambiano insieme. La scia mostra il percorso del dito.</figcaption>
+        </figure>
+        <div>
+          <h3>XY PAD: un dito, due comandi</h3>
+          <p>Scegli cosa mettere su X e su Y tra 69 comandi: filtro, LFO, effetti, inviluppi, campioni, oscillatori e KICK LAB. Poi muovi il dito: i due comandi cambiano insieme, e il suono prende vita sotto la mano.</p>
+          <p class="testo-muto">SWAP X/Y scambia gli assi; CUT/RES riporta il filtro e la risonanza.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rec" class="rec-sezione">
+    <div class="wrap">
+      <div class="kicker">REC · nella radica</div>
+      <h2>Suoni un giro. <span class="luce">E il giro resta.</span></h2>
+      <p class="intro">In fondo al rack, nella radica, c'è un registratore fatto per il palco. Premi REC: lo schermo conta 4 3 2 1 e allo zero suoni. Premi PLAY o STOP e il giro si chiude preciso sulla battuta.</p>
+      <figure class="pannello-app">
+        <div class="scorre"><img src="../img/it/rec.jpg" width="2000" height="197" alt="La striscia REC nella radica con un giro di 2 battute: REC, STOP e PLAY acceso, lo schermo con le note registrate, il tasto TUTTO, QUANT, la GRIGLIA a 1/16 e TAKE" loading="lazy" decoding="async"></div>
+        <figcaption><span class="solo-telefono">Scorri di lato per vedere tutta la striscia. </span>Il REC, come appare nell'app: qui gira un giro di pianoforte di 2 battute.</figcaption>
+      </figure>
+      <div class="rec-due">
+        <article>
+          <img src="../img/it/rec_conto.jpg" width="930" height="252" alt="Lo schermo del REC durante il conto: nella fila 4 3 2 1 è acceso il 3, e la targhetta dice CONTO 1 BAR" loading="lazy" decoding="async">
+          <h3>4 3 2 1, e suoni</h3>
+          <p>Il conto dura una, due, tre o quattro battute: lo scegli con un tocco. Se la musica sta già andando, finisce sulla battuta giusta. Senza conto, la registrazione parte con la tua prima nota.</p>
+        </article>
+        <article>
+          <img src="../img/it/rec_fonte.jpg" width="930" height="252" alt="Il tasto REGISTRA nelle sue quattro posizioni: TUTTO, INST 1, INST 2 e OSC" loading="lazy" decoding="async">
+          <h3>Scegli che cosa registrare</h3>
+          <p>Un tasto con tre luci: INST 1, INST 2, OSC, oppure tutto insieme. Puoi cambiare anche dopo: le note restano, cambia chi le suona.</p>
+        </article>
+      </div>
+      <div class="tre-punti">
+        <article class="punto">
+          <h3>PLAY, e continui a suonare</h3>
+          <p>Dal REC passi al PLAY senza buchi: il giro riparte preciso mentre tu ci suoni sopra. QUANT mette le note a tempo sulla GRIGLIA che scegli, da 1/4 a 1/32; FREE le lascia come le hai suonate. E puoi cambiare idea anche dopo.</p>
+        </article>
+        <article class="punto">
+          <h3>Cambi preset, il giro resta</h3>
+          <p>Il giro va avanti con il suo suono e il suo tempo mentre tu scegli un altro preset. Premi PLAY SEQ, e la musica nuova entra a tempo, sulla ripresa del giro.</p>
+        </article>
+        <article class="punto">
+          <h3>Il giro diventa uno strumento</h3>
+          <p>Con TAKE ritrovi tutte le tue registrazioni. INST 1 e INST 2 le caricano come strumento; sul Mac le trascini con DRAG nel tuo programma musicale, già lunghe giuste; su iPhone e iPad le mandi con SHARE.</p>
+        </article>
+      </div>
+      <p class="testo-muto rec-nota">Fino a 32 battute per giro, in WAV a 24 bit. Con il canale REC nel MIXER e i suoi tasti nel MIDI MAP lo comandi anche dal controller. REC registra quello che suoni dentro UrbanSynth X.</p>
+    </div>
+  </section>
+
+  <section id="pauli" class="pauli-pagina">
+    <div class="wrap">
+      <div class="kicker">PAULI AETHER · X ALTEZZA · Y VOLUME E VIBRATO</div>
+      <h2>Suoni l'aria. <span class="luce">La voce segue il dito.</span></h2>
+      <p class="intro">Tocca PAULI e si apre la sua pagina, grande quanto l'app: un campo di tre ottave dove il dito è la nota. In orizzontale cambi l'altezza, in verticale la voce cresce e vibra. È il gesto del theremin, con la precisione di un calcolo.</p>
+      <figure class="pauli-schermo">
+        <video class="vista-vera" src="../img/pauli_aether.mp4" poster="../img/pauli_aether.jpg" width="1600" height="926" muted loop playsinline preload="none" aria-label="La pagina PAULI AETHER nell'app: il dito scivola da una nota all'altra, i cerchi si allargano salendo sull'asse Y, in basso la frequenza in hertz e il valore di volume e vibrato"></video>
+        <figcaption>La pagina PAULI AETHER, ripresa dall'app: il dito scivola tra le note, in basso leggi la frequenza in hertz e il valore di Y. Le linee rosse segnano le ottave. In alto LVL, KEY, C MIN, AETHER+, SUB, SPACE, TUBE e DRONE.</figcaption>
+      </figure>
+      <div class="pauli-griglia">
+        <article class="colonna">
+          <h3>Asse X: l'altezza</h3>
+          <p>Tre ottave, da Do2 a&nbsp;Do5: da 130,8 a 1046,5&nbsp;Hz. La frequenza segue il temperamento equabile, <span class="formula">f = 440 · 2<sup>(n − 69)/12</sup></span>, dove n è la nota MIDI, e la leggi in hertz sotto il campo. Le linee rosse segnano le ottave, quelle azzurre ogni tre semitoni.</p>
+        </article>
+        <article class="colonna">
+          <h3>Asse Y: volume e vibrato</h3>
+          <p>Più sali, più la voce cresce: circa 14&nbsp;dB dal basso all'alto. Con lei cresce il vibrato, 5,8 oscillazioni al secondo, da ±7 a ±33 centesimi di semitono, e la saturazione morbida apre il timbro.</p>
+        </article>
+        <article class="colonna">
+          <h3>Legato, senza scatti</h3>
+          <p>La nota insegue il dito con una costante di tempo di 29&nbsp;millesimi di secondo: scivola da una nota all'altra. Il suono si apre in circa 18&nbsp;ms e si spegne dolcemente in circa 70&nbsp;ms.</p>
+        </article>
+        <article class="colonna">
+          <h3>Il timbro</h3>
+          <p>Una fondamentale pura con la seconda armonica al 22% e la terza all'8%, passate in una saturazione morbida a tangente iperbolica. TUBE la spinge come una valvola: più armoniche, più calore.</p>
+        </article>
+        <article class="colonna">
+          <h3>KEY, C MIN o libero</h3>
+          <p>A tasti spenti il campo è continuo, come un theremin: ogni punto è una frequenza. KEY segue la tonalità della musica che suona e porta il dito sulla sua nota più vicina; C MIN resta sempre in do minore. Suoni solo note giuste, anche improvvisando.</p>
+        </article>
+        <article class="colonna">
+          <h3>AETHER+, SUB, SPACE, DRONE</h3>
+          <p>AETHER+ aggiunge la seconda armonica in quadratura, seno a sinistra e coseno a destra: lo stereo si apre. SUB aggiunge l'ottava sotto. SPACE fa rimbalzare la voce tra due echi incrociati, 0,34&nbsp;secondi a sinistra e 0,46 a destra. DRONE la tiene sospesa quando alzi il dito. LVL arriva al&nbsp;150%.</p>
+        </article>
+        <article class="colonna con-foto">
+          <img src="../img/it/pauli_estro.jpg" width="1164" height="868" alt="La finestra ORBIT MOTION sul PAULI con ESTRO acceso: a sinistra il campo con le note della frase, a destra i tasti SEGUE ed ESTRO, VELOCITÀ, i due DEPTH e il numero dell'idea" loading="lazy" decoding="async">
+          <div>
+            <h3>SEGUE ed ESTRO</h3>
+            <p>Nella finestra ORBIT, due modi di farlo suonare da solo.</p>
+            <p><b>SEGUE</b> prende le note della musica e si muove tra loro, a tempo: se la musica tace, tace anche lui.</p>
+            <p><b>ESTRO</b> improvvisa in tonalità, come un musicista: un tema, una risposta, uno sviluppo e il ritorno. Tocca ancora il tasto e nasce un'idea nuova.</p>
+          </div>
+        </article>
+      </div>
+      <p class="pauli-nota">E nel mix ha un posto tutto suo: il bus PAULI, con il suo equalizzatore, URBAN AMP 12, DRIFT, D-GLUE e SC. ORBIT lo muove da solo, il RIBBON lo suona con le note della scala, la MOD MATRIX gli muove altezza, volume e livello, e il 3D MINI PAD lo porta sulla schermata principale.</p>
+      <p class="pauli-storia"><b>Un'idea nata sul palco.</b> PAULI è un'intuizione della moglie di Urbano, Roberta, in arte Sissy Belou: nei live suona con lui lo strumento vero, quello che PAULI imita con il dito, e gli ha suggerito di portarlo anche dentro l'app. Ora suona anche qui, sotto il tuo dito. Grazie, Sissy!</p>
+    </div>
+  </section>
+
+  <section id="midimap" class="midimap">
+    <div class="wrap">
+      <div class="kicker">MIDI MAP</div>
+      <h2>Tutta l'app sotto le tue dita.</h2>
+      <div class="midimap-testo">
+        <p class="intro">Con MIDI MAP colleghi al tuo controller i comandi del rack, della console, del REC, del MIXER, del 64-SEQ e del DRUM LAB, in tre tocchi: tocchi MIDI MAP, tocchi il comando sullo schermo, muovi la manopola del controller. Fatto, e resta salvato.</p>
+        <p>Il MIXER, il PAULI, le tracce del sequencer e quegli oscillatori che ti stupiranno: li muovi nello stesso momento, una mano sul controller e l'altra sugli XY PADS. Comandare un'intera traccia dal vivo diventa facile come suonare una nota.</p>
+        <p>Le manopole dei due strumenti vanno dove vuoi tu: se le mappi in L1 muovono solo INST 1, in L2 solo INST 2, in HYB tutti e due insieme. E con l'ingranaggio, nella pagina MIDI, LAST MIDI MESSAGE ti mostra che cosa manda ogni comando del controller, e MAPPED TO dove arriva.</p>
+      </div>
+      <div class="mappe-griglia">
+        <figure><div class="cornice"><img src="../img/it/map_rack.jpg" width="1100" height="550" alt="MIDI MAP acceso sul rack: i comandi collegabili hanno la cornice azzurra" loading="lazy"></div><figcaption><b>Il rack</b>: inviluppi, effetti, arpeggiatore, SHAPER, equalizzatore.</figcaption></figure>
+        <figure><div class="cornice"><img src="../img/it/map_console.jpg" width="1100" height="550" alt="MIDI MAP acceso su AMP 12 e sulla console della batteria e del PAULI" loading="lazy"></div><figcaption><b>AMP 12 e la console</b>: canali della batteria, effetti, fader e il PAULI.</figcaption></figure>
+        <figure><div class="cornice"><img src="../img/it/map_seq64.jpg" width="1100" height="550" alt="MIDI MAP acceso sul 64-SEQ" loading="lazy"></div><figcaption><b>Il 64-SEQ</b>: corsie, tasti e ogni singolo passo.</figcaption></figure>
+        <figure><div class="cornice"><img src="../img/it/map_mixer.jpg" width="1100" height="550" alt="MIDI MAP acceso sul MIXER" loading="lazy"></div><figcaption><b>Il MIXER</b>: fader, M e S di ogni canale.</figcaption></figure>
+      </div>
+      <p class="nota-midi">Con il cavo o in Bluetooth · CC a 7 bit, NRPN a 14 bit, PITCH BEND e AFTERTOUCH · tasti a pressione o a interruttore · la mappa si salva e si condivide.</p>
+    </div>
+  </section>
+
+  <section id="scoperte" class="scoperte">
+    <div class="wrap">
+      <div class="kicker">Le scoperte</div>
+      <h2>Scopri qualcosa ogni volta che lo apri.</h2>
+      <div class="scoperte-griglia">
+        <article class="scoperta">
+          <div class="scoperta-img"><img src="../img/it/pauli_orbit.jpg" width="1164" height="868" alt="PAULI AETHER con ORBIT in movimento a spirale"></div>
+          <h3>PAULI AETHER</h3>
+          <p>Un theremin da suonare col dito: muovi il dito e la voce scivola da una nota all'altra. Con DRONE resta sospesa, con AETHER+ si accende di luce, e con ORBIT si muove da sola, in spirale o lungo il percorso che disegni tu. <a href="#pauli">Guarda la sua pagina</a></p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img striscia"><img src="../img/ribbon.jpg" width="1400" height="165" alt="Il RIBBON: una striscia continua con le note della scala"></div>
+          <h3>RIBBON</h3>
+          <p>Una striscia continua al posto dei tasti: fai scorrere il dito e suonano solo le note della scala scelta. Ogni nota è giusta, anche quando improvvisi.</p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img"><img src="../img/it/seq64.jpg" width="1400" height="948" alt="Il sequencer a 64 step"></div>
+          <h3>MIDI FEDELE e 64 step</h3>
+          <p>Carichi un file MIDI e UrbanSynth X lo suona esattamente com'è, mostrandolo negli step del sequencer. Sceglie da solo lo strumento del preset più adatto alle sue note e spegne l'altro: suona subito pulito e intonato. Tre tracce, fino a 8 banchi concatenati, e GENERATE per nuove idee. Sul Mac, con DRAG MIDI e DRAG WAV trascini la traccia, come note o come audio, dritta nel tuo programma musicale; su iPhone e iPad la mandi con SHARE. <a href="#seq64">Guarda le tre facce</a></p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img"><img src="../img/drumlab.jpg" width="1400" height="948" alt="Urban Drum Lab 8"></div>
+          <h3>Urban Drum Lab 8</h3>
+          <p>Una batteria a 8 canali con più di 700 suoni e 73 controlli in tempo reale, con la sua console a 8 fader. Su iPhone la suoni comoda anche in verticale.</p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img contenuta"><img src="../img/dualfx.jpg" width="1208" height="460" alt="DUAL FX con Warm BBD Delay"></div>
+          <h3>DUAL FX e Urban Equalizer</h3>
+          <p>Due slot con 12 effetti, dal Warm BBD Delay al Rotary Speaker fino a quattro riverberi, e un equalizzatore fino a 12 bande con stadio valvolare.</p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img"><img src="../img/it/mixer.jpg" width="1400" height="685" alt="URBAN MIXER"></div>
+          <h3>URBAN MIXER</h3>
+          <p>Un fader, MUTE e SOLO per ogni strumento e per chi suona: tastiera, SEQ 1, SEQ 2 e REC. Così il sequencer può stare più basso di quello che suoni tu.</p>
+        </article>
+        <article class="scoperta larga">
+          <div class="scoperta-img contenuta"><img src="../img/it/keys.jpg" width="1192" height="432" alt="Il pannello di INST 1 con il tasto KEYS acceso" loading="lazy"></div>
+          <h3>KEYS: scegli chi suona</h3>
+          <p>Un tasto KEYS per strumento: la tastiera suona INST 1, INST 2 o tutti e due. Il sequencer intanto suona i suoi strumenti, e tu ci suoni sopra. Lo trovi nel pannello di ogni strumento, su Mac, iPad e iPhone.</p>
+        </article>
+        <article class="scoperta larga">
+          <div class="scoperta-img contenuta"><img src="../img/gate_keys.jpg" width="1258" height="396" alt="La pagina 64-SEQ con GATE al 50% e GATE KEYS acceso" loading="lazy"></div>
+          <h3>GATE KEYS: il ritmo sotto le dita</h3>
+          <p>Accendi GATE KEYS nella pagina 64-SEQ: mentre il sequencer suona, il suo GATE taglia a tempo anche le note che suoni tu, e l'arpeggiatore va a tempo con lui. Tieni un accordo e diventa ritmo.</p>
+        </article>
+        <article class="scoperta larga">
+          <div class="scoperta-img contenuta"><img src="../img/it/init.jpg" width="1200" height="400" alt="L'app dopo INIT: il nome del preset è INIT, i livelli dei due strumenti sono a zero e i 32 pad sono spenti" loading="lazy"></div>
+          <h3>INIT: il foglio bianco</h3>
+          <p>Un tocco su INIT e riparti da zero: un'onda pura, tutto neutro, pronto per il tuo suono. Il primo strumento che scegli suona da solo. E se cambi idea, UNDO ti riporta al preset di prima.</p>
+        </article>
+        <article class="scoperta larga">
+          <div class="scoperta-img contenuta"><img src="../img/it/lingua.jpg" width="1200" height="400" alt="Le impostazioni, pagina CONFIGURATION: LANGUAGE / LINGUA con i tasti AUTO, ITALIANO ed ENGLISH" loading="lazy"></div>
+          <h3>Parla la tua lingua</h3>
+          <p>UrbanSynth X è in italiano e in inglese. Segue la lingua del tuo dispositivo, oppure la scegli tu nelle impostazioni: cambia subito, mentre la musica continua.</p>
+        </article>
+        <article class="scoperta intera">
+          <div class="scoperta-img contenuta"><img src="../img/it/share.jpg" width="800" height="614" alt="La pagina SHARE delle impostazioni, PRESET SHARING: SHARE CURRENT PRESET, SHARE CURRENT BANK, SHARE CURRENT CC MAP e IMPORT PRESETS" loading="lazy"></div>
+          <div class="scoperta-testo">
+          <h3>SHARE: i preset viaggiano con AirDrop</h3>
+          <p>Nelle impostazioni, alla pagina SHARE, mandi il preset che stai suonando così com'è, anche ritoccato, o la tua mappa MIDI; su iPhone e iPad anche tutta la sua sezione. Con AirDrop passa in pochi secondi dal Mac all'iPhone o all'iPad, e dall'iPhone o dall'iPad al Mac. Sul Mac, SHARE ti mostra il file nel Finder: clic destro, Condividi, AirDrop.</p>
+          <p>Sull'iPhone e sull'iPad lo apri con UrbanSynth X, oppure lo scegli in File con IMPORT PRESETS; sul Mac UrbanSynth X lo prende da solo dalla cartella Download. Entra nella sua sezione, e sull'iPhone e sull'iPad un avviso ti dice dove l'ha messo. Se c'è già uguale, non lo copia una seconda volta.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="insieme">
+    <div class="wrap">
+      <h2>Tutto questo. Insieme.<br>In un'unica app.</h2>
+      <ul class="chip">
+        <li>Motore Dual-Layer</li>
+        <li>PAULI AETHER</li>
+        <li>ORBIT MOTION</li>
+        <li>SEGUE ed ESTRO</li>
+        <li>RIBBON</li>
+        <li>XY PAD</li>
+        <li>Sequencer a 64 step</li>
+        <li>REC</li>
+        <li>MIDI FEDELE</li>
+        <li>Urban Drum Lab 8</li>
+        <li>DUAL FX</li>
+        <li>URBAN AMP 12</li>
+        <li>Urban Equalizer</li>
+        <li>3D ANALYZER</li>
+        <li>URBAN MIXER</li>
+        <li>MOD MATRIX</li>
+        <li>MIDI MAP</li>
+        <li>SHARE con AirDrop</li>
+        <li>App e AUv3</li>
+      </ul>
+      <p class="sfida">Mettilo alla prova.</p>
+    </div>
+  </section>
+
+  <section class="ovunque" aria-label="La creatività, nel palmo della mano">
+    <div class="wrap ovunque-griglia">
+      <div>
+        <div class="kicker">Ovunque tu sia</div>
+        <h2>La creatività, nel palmo della mano.</h2>
+        <p>Per dare a un suono energia e movimento, una volta dovevi chiuderti in studio. Ora lo fai dove sei: in treno, in aereo, con le tue cuffie; in viaggio con gli amici, a una festa. E poi in studio, per rifinire la traccia della tua vita.</p>
+        <p>Su iPad e su iPhone, anche in verticale, e sul Mac. Come app da sola o come strumento AUv3 dentro le tue app musicali, con tastiere e controller MIDI USB e Bluetooth. E i tuoi preset passano dall'uno all'altro con AirDrop.</p>
+        <p class="testo-muto didascalia-live">Sullo sfondo: il set prima di un live.</p>
+        <div class="bottoni">
+          <a class="btn secondario" href="https://archimede33.github.io/urbansynth-x-manual/">Il manuale completo</a>
+          <a class="btn secondario" href="supporto.html">Supporto</a>
+        </div>
+      </div>
+      <div class="iphone-riga">
+        <figure><div class="cornice"><img src="../img/iphone_seq64.jpg" width="640" height="1385" alt="Il sequencer a 64 step su iPhone in verticale"></div></figure>
+        <figure><div class="cornice"><img src="../img/iphone_drumlab.jpg" width="640" height="1385" alt="Urban Drum Lab 8 su iPhone in verticale"></div></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap piede">
+    <div class="piede-azienda">
+      <img class="piede-logo" src="../img/logo_uam.jpg" width="104" height="104" alt="Logo Urban Audio Music" loading="lazy">
+      <div class="righe">
+        <p>© 2026 Urban Audio Music · UrbanSynth X</p>
+        <p>Titolare: Urbano Blotta · P.IVA 03310140797</p>
+        <p><a href="mailto:support@urbanaudiomusic.com">support@urbanaudiomusic.com</a></p>
+      </div>
+    </div>
+    <div class="piede-app">
+      <img class="piede-icona" src="../img/icona_app.png" width="80" height="80" alt="Icona dell'app UrbanSynth X" loading="lazy">
+      <div class="piede-app-testo">
+        <p class="piede-nome">UrbanSynth X</p>
+        <p class="piede-dove">per iPad, iPhone e Mac</p>
+        <span class="store-presto" aria-label="UrbanSynth X su App Store: in preparazione"><b>Presto su App Store</b><small>In preparazione</small></span>
+      </div>
+    </div>
+    <nav aria-label="Link in fondo">
+      <a href="supporto.html">Supporto</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/movimento.js?v=4" defer></script>
+<script src="../js/vivi.js?v=6" defer></script>
+<script src="../js/preascolto.js?v=9" defer></script>
+</body>
+</html>
