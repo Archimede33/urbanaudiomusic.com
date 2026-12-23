@@ -723,3 +723,39 @@ figure.targa { position: static; padding: 0; background: none; border: 0; box-sh
 .piano .testo-muto { font-size: 13px; margin-top: 8px; }
 .btn-piano { padding: 17px 22px; white-space: nowrap; }
 @media (max-width: 760px) { .piano { display: block; padding: 18px 18px 20px; } .btn-piano { display: block; width: 100%; margin-top: 16px; } }
+
+/* ============================================================
+   [23/12/2026] LA VOCE: corsie, effetti, pre-ascolto
+   ============================================================ */
+.novita { display: inline-flex; align-items: center; gap: 10px; margin: 20px 14px 0 0; padding: 6px 16px 6px 6px; border-radius: 999px; background: rgba(8, 11, 20, 0.62); border: 1px solid #f472b6; color: var(--text); font-size: 15px; font-weight: 700; }
+.novita b { background: #f472b6; color: #14060e; border-radius: 999px; padding: 3px 11px; font-size: 13px; letter-spacing: 0.04em; }
+.novita:hover { text-decoration: none; filter: brightness(1.12); }
+.voce-sezione { padding-top: 30px; }
+.voce-sezione .kicker { color: #f472b6; }
+.voce-sezione .rec-due h3 { color: #f472b6; }
+.voce-sezione .rec-due article:nth-child(2) h3 { color: #ff9f1c; }
+.voce-titolo { margin: 34px 0 2px; font-size: 24px; }
+.voce-effetti { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+.voce-effetti article { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.voce-effetti img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border); }
+.voce-effetti h3 { margin: 14px 18px 4px; font-size: 18px; letter-spacing: 0.04em; color: #38bdf8; }
+.voce-effetti article:nth-child(2) h3 { color: #34d399; }
+.voce-effetti article:nth-child(3) h3 { color: #a78bfa; }
+.voce-effetti article:nth-child(4) h3 { color: #fde047; }
+.voce-effetti p { margin: 0 18px 16px; color: var(--muted); font-size: 16px; }
+.pre-ascolto { margin-top: 34px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid rgba(253, 224, 71, 0.42); border-radius: 16px; overflow: hidden; }
+.pre-ascolto img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border); }
+.pre-testo { display: grid; grid-template-columns: 1.35fr 1fr; gap: 26px; align-items: center; padding: 24px 26px 6px; }
+.voce-sezione .pre-ascolto .kicker { color: #fde047; }
+.pre-ascolto h3 { font-size: 27px; line-height: 1.2; margin: 8px 0 8px; color: var(--text); }
+.pre-ascolto p { color: var(--muted); font-size: 17px; }
+.pre-ascolto > p { margin: 10px 26px 22px; font-size: 16px; }
+.due-uscite { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.due-uscite li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: rgba(4, 6, 10, 0.55); }
+.due-uscite b { flex: 0 0 96px; color: var(--cyan); letter-spacing: 0.06em; }
+.due-uscite li:nth-child(2) b { color: #fde047; }
+.due-uscite li:nth-child(2) { border-color: rgba(253, 224, 71, 0.5); }
+.due-uscite span { color: var(--text); font-size: 16px; }
+@media (max-width: 900px) { .voce-effetti { grid-template-columns: 1fr 1fr; } .pre-testo { grid-template-columns: 1fr; gap: 16px; } }
+@media (max-width: 600px) { .voce-effetti { gap: 12px; } .voce-effetti h3 { margin: 12px 14px 2px; font-size: 16px; } .voce-effetti p { margin: 0 14px 14px; font-size: 15px; } .pre-ascolto h3 { font-size: 23px; } .pre-testo { padding: 18px 18px 4px; } .pre-ascolto > p { margin: 8px 18px 18px; } .due-uscite b { flex-basis: 88px; font-size: 15px; } .novita { margin-right: 0; } }
+@media (max-width: 760px) { .rec-sezione .pannello-app .scorre img { height: 182px; } figure.targa img { height: 150px; object-position: 100% top; } }   /* adesso sotto al REC ci sono le due corsie: tre righe, si leggono anche sul telefono */
