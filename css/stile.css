@@ -759,3 +759,27 @@ figure.targa { position: static; padding: 0; background: none; border: 0; box-sh
 @media (max-width: 900px) { .voce-effetti { grid-template-columns: 1fr 1fr; } .pre-testo { grid-template-columns: 1fr; gap: 16px; } }
 @media (max-width: 600px) { .voce-effetti { gap: 12px; } .voce-effetti h3 { margin: 12px 14px 2px; font-size: 16px; } .voce-effetti p { margin: 0 14px 14px; font-size: 15px; } .pre-ascolto h3 { font-size: 23px; } .pre-testo { padding: 18px 18px 4px; } .pre-ascolto > p { margin: 8px 18px 18px; } .due-uscite b { flex-basis: 88px; font-size: 15px; } .novita { margin-right: 0; } }
 @media (max-width: 760px) { .rec-sezione .pannello-app .scorre img { height: 182px; } figure.targa img { height: 150px; object-position: 100% top; } }   /* adesso sotto al REC ci sono le due corsie: tre righe, si leggono anche sul telefono */
+
+/* ============================================================
+   [24/12/2026] IL GIRO: cinque effetti dentro la corsia, e VIVO
+   ============================================================ */
+.giro-effetti { grid-template-columns: repeat(3, 1fr); }
+.giro-effetti h3, .giro-effetti article:nth-child(1) h3 { color: #ff9f1c; }
+.giro-effetti article:nth-child(2) h3 { color: #f472b6; }
+.giro-effetti article:nth-child(3) h3 { color: #34d399; }
+.giro-effetti article:nth-child(4) h3 { color: #38bdf8; }
+.giro-effetti article:nth-child(5) h3 { color: #a78bfa; }
+.giro-effetti article:nth-child(6) h3 { color: #22d3ee; }
+.voce-sezione .voce-effetti { grid-template-columns: repeat(5, 1fr); }
+.voce-sezione .voce-effetti article:nth-child(5) h3 { color: #22d3ee; }
+.vivo-scheda.synth-scheda { border-color: rgba(34, 211, 238, 0.42); margin-top: 22px; }
+.synth-scheda .vivo-testo .kicker { color: #22d3ee; }
+.synth-scheda img { background: #2b160a; }
+.synth-scheda img.synth-manopole { border-bottom: 0; border-top: 1px solid var(--border); background: #0b1220; }
+.vivo-scheda { border-color: rgba(163, 230, 53, 0.42); margin-bottom: 26px; }
+.vivo-scheda .kicker { color: #a3e635; }
+.vivo-testo { padding: 22px 26px 20px; }
+.vivo-testo p { margin: 0 0 8px; }
+.vivo-testo p.testo-muto { font-size: 16px; }
+@media (max-width: 1080px) { .voce-sezione .voce-effetti { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .giro-effetti, .voce-sezione .voce-effetti { grid-template-columns: 1fr 1fr; } .voce-sezione .voce-effetti article:nth-child(5) { grid-column: 1 / -1; } .voce-sezione .voce-effetti article:nth-child(5) img { max-width: 50%; border-right: 1px solid var(--border); } .vivo-testo { padding: 18px 18px 14px; } }
