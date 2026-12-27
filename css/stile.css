@@ -894,7 +894,34 @@ figure.targa { position: static; padding: 0; background: none; border: 0; box-sh
 .oscillatori .seq-punti .punto:nth-child(5) h3 { color: #e040fb; }
 .oscillatori .seq-punti .punto:nth-child(6) h3 { color: #ff9f1c; }
 .suoni-testo p + p { margin-top: 10px; }
+.ascolta-crediti { margin-top: 14px; font-size: 13px; }
+@media (min-width: 761px) { .chip li:nth-last-child(2):nth-child(4n+1) { grid-column: 2; } }   /* le ultime due voci al centro, a piramide */
+@media (max-width: 600px) { .display .nome { font-size: clamp(13.5px, 3.95vw, 18px); letter-spacing: -0.01em; } }   /* i nomi lunghi si leggono interi */
 .gatekeys .scoperte-griglia { margin-top: 24px; }
 @media (max-width: 900px) { .suoni-scheda.riga { flex-direction: column; align-items: stretch; } .suoni-scheda.riga .suoni-testo { flex: none; padding: 20px 22px 16px; } .suoni-scheda.riga .pad-griglia { padding: 0 20px 22px; } .osc-numeri { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .osc-motori { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; } }
 @media (max-width: 600px) { .osc-numeri { gap: 10px; } .osc-numeri > div { padding: 14px 10px; } .osc-numeri b { font-size: 34px; } .osc-numeri span { font-size: 13.5px; } .suoni-scheda.riga .suoni-testo { padding: 18px 18px 14px; } .suoni-scheda.riga .pad-griglia { padding: 0 16px 18px; } }
+
+/* ============================================================
+   [27/12/2026] DRAG MIDI e DRAG WAV: stessi tasti, tre posti
+   ============================================================ */
+.drag { background:
+  radial-gradient(circle at 10% 14%, rgba(0, 229, 255, 0.11), transparent 40%),
+  radial-gradient(circle at 90% 80%, rgba(224, 64, 251, 0.11), transparent 42%); }
+.drag-tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; }
+.drag .suoni-scheda:nth-child(1) .kicker { color: var(--cyan); }
+.drag .suoni-scheda:nth-child(2) .kicker { color: #e040fb; }
+.drag .suoni-scheda:nth-child(3) .kicker { color: #ff9f1c; }
+.drag-foto { position: relative; overflow: hidden; background: #0a0f1a; }
+.drag-foto img { display: block; width: 100%; height: auto; }
+.drag-foto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(180deg, rgba(13, 20, 36, 0), rgba(13, 20, 36, 0.96)); }   /* la foto sfuma nella scheda */
+.drag-foto i { position: absolute; border: 2px solid var(--gold); border-radius: 12px; box-shadow: 0 0 18px rgba(255, 184, 0, 0.45), inset 0 0 12px rgba(255, 184, 0, 0.18); }
+.drag-clip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 20px; margin-top: auto; }
+.drag-midi { --c: 0, 229, 255; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 106px; padding: 16px 6px 10px; border: 1px dashed rgba(var(--c), 0.5); border-radius: 12px; background: rgba(5, 9, 18, 0.55); color: var(--text); }
+.drag-midi.magenta { --c: 224, 64, 251; } .drag-midi.arancio { --c: 255, 159, 28; }
+.drag-midi svg { width: 88%; height: 38px; } .drag-midi svg path { fill: rgb(var(--c)); }
+.drag-midi b { font-size: 13px; letter-spacing: 0.03em; line-height: 1.2; } .drag-midi small { font-size: 10.5px; color: var(--muted); line-height: 1.2; }
+.drag-nome { margin: 10px 20px 20px; font: 600 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); text-align: center; }
+.drag .drag-nota { margin: 16px 0 0; }
+@media (max-width: 900px) { .drag-tre { grid-template-columns: 1fr; } .drag-tre .suoni-scheda { max-width: 560px; width: 100%; margin: 0 auto; } }
+@media (max-width: 600px) { .drag-clip { padding: 0 16px; } .drag-midi { min-height: 96px; } .drag-midi b { font-size: 14px; } .drag-midi small { font-size: 11.5px; } .drag-nome { margin: 10px 16px 18px; } }

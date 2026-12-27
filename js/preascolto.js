@@ -13,9 +13,9 @@
   // [22DIC2026] due lingue: i testi seguono la lingua della pagina, e i suoni stanno in una cartella sola (la pagina italiana e' in /it/)
   var EN = document.documentElement.lang === 'en', BASE = document.documentElement.getAttribute('data-base') || '';
   var T = EN ? { suona: 'Play the keyboard', carico: 'Loading the sound...', errore: 'The sound did not load: try again', niente: 'This browser cannot play audio',
-                 frase: 'Listen to a phrase played with this preset', ferma: 'Stop the phrase', erroreFrase: 'The phrase did not load: try again', ottava: 'Octave ' }
+                 frase: 'Listen to a phrase played with this preset', scrittaFrase: 'PHRASE', scrittaIntro: 'INTRO', intro: 'Listen to the Intro', introPronto: 'Press a key: the Intro starts', introSuona: 'Then press > and play', ferma: 'Stop the phrase', erroreFrase: 'The phrase did not load: try again', ottava: 'Octave ' }
              : { suona: 'Suona la tastiera', carico: 'Carico il suono...', errore: 'Il suono non si carica: riprova', niente: 'Il browser non suona audio',
-                 frase: 'Ascolta una frase suonata con questo preset', ferma: 'Ferma la frase', erroreFrase: 'La frase non si carica: riprova', ottava: 'Ottava ' };
+                 frase: 'Ascolta una frase suonata con questo preset', scrittaFrase: 'FRASE', scrittaIntro: 'INTRO', intro: 'Ascolta l\'Intro', introPronto: 'Premi un tasto: parte l\'Intro', introSuona: 'Poi premi > e suoni tu', ferma: 'Ferma la frase', erroreFrase: 'La frase non si carica: riprova', ottava: 'Ottava ' };
 
   // [banco, nome, rilascio dell'app in secondi (il piu' lungo tra INST 1 e INST 2, dal file del preset)]
   // [20DIC2026] si parte sempre dal primo della lista: Urban Modulation Start
@@ -27,6 +27,7 @@
   // [22DIC2026] il PIANOFORTE (Ionian Grand KY) e' il secondo: Urbano, "dobbiamo inserirlo per forza anche sul sito". Quinto numero = numero del file (pNN, fNN, indice.json):
   // cosi' per cambiare l'ordine basta spostare la riga, senza rinominare i file. Il quarto numero (rilascio continuo) e' 0 dove non si usa; per il pianoforte 0,6 s, misurato contro l'app su 63 tocchi.
   var PRESET = [
+    ['01 CLUB / STARTER', 'Intro Urban Audio Music', 0, 0, 0],   // [27DIC2026] l'Intro: musica di Urbano, voce di Sissy Belou. Un file solo (intro.mp3), lo fanno partire tutti i tasti e il tasto INTRO. 0 = niente note
     ['01 CLUB / STARTER', 'Urban Modulation Start', 2.12, 2.12, 1],
     ['06 KEYS', 'Ionian Grand', 0.6, 0.6, 29],
     ['04 PADS', 'Cosmic Intro Pad 21', 4, 4, 2],
@@ -122,6 +123,7 @@
   }
   function nn(i) { return (i < 10 ? '0' : '') + i; }
   function file(i) { return PRESET[i][4]; }   // il numero del file del preset i
+  function eIntro(i) { return PRESET[i][4] === 0; }
   // volume medio (due canali) intorno a un punto del file, su 0,1 s
   function livello(buf, t) {
     var sr = buf.sampleRate, a = buf.getChannelData(0), b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a;
@@ -132,6 +134,11 @@
   function carica(i) {
     if (dati[i]) return Promise.resolve(dati[i]);
     if (caricando[i]) return caricando[i];
+    if (eIntro(i)) {   // l'Intro resta in memoria: e' uno solo e pesa poco
+      caricando[i] = scarica(BASE + 'audio/preascolto/intro.mp3?v=' + VERSIONE).then(function (b) { fraseBuf[i] = b; dati[i] = { intro: true }; delete caricando[i]; return dati[i]; });
+      caricando[i].catch(function () { delete caricando[i]; });
+      return caricando[i];
+    }
     caricando[i] = Promise.all([prendiIndice(), scarica(BASE + 'audio/preascolto/p' + nn(file(i)) + '.mp3?v=' + VERSIONE)]).then(function (r) {
       var ind = r[0].preset[String(file(i))], buf = r[1], sr = buf.sampleRate, a = buf.getChannelData(0);
       var b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a;
@@ -162,6 +169,7 @@
   function attualeDi(v) { return v.preset != null ? v.preset : attuale; }
   function togli(v) { var p = voci.indexOf(v); if (p >= 0) voci.splice(p, 1); }
   function suona(nota) {
+    if (eIntro(attuale)) { if (! btnFrase.classList.contains('suona')) partiFrase(); return null; }   // un tasto qualunque fa partire l'Intro; mentre suona, gli altri tasti non lo fanno ricominciare
     var c = contesto(), pr = dati[attuale]; if (!c || !pr) return null;
     nota = Math.max(PRIMA, Math.min(ULTIMA, nota));
     var k = Math.round((nota - PRIMA) / PASSO), base = PRIMA + k * PASSO, x = pr.note[k];
@@ -244,11 +252,11 @@
     attuale = i;
     dBanco.textContent = PRESET[i][0]; dNome.textContent = PRESET[i][1];
     Array.prototype.forEach.call(griglia.querySelectorAll('button'), function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); b.classList.toggle('attivo', j === i); });
-    fermaFrase(); fermaTutto();
-    if (!avviato) { dStato.textContent = T.suona; return; }
-    if (dati[i]) { dStato.textContent = T.suona; return; }
+    fermaFrase(); fermaTutto(); btnFrase.lastChild.textContent = ' ' + (eIntro(i) ? T.scrittaIntro : T.scrittaFrase);
+    var pronto = eIntro(i) ? T.introPronto : T.suona; radice.classList.remove('carica');
+    if (!avviato || dati[i]) { dStato.textContent = pronto; return; }
     dStato.textContent = T.carico; radice.classList.add('carica');
-    carica(i).then(function () { if (attuale === i) { dStato.textContent = T.suona; radice.classList.remove('carica'); } })
+    carica(i).then(function () { if (attuale === i) { if (! frase) dStato.textContent = pronto; radice.classList.remove('carica'); } })
       .catch(function () { if (attuale === i) { dStato.textContent = T.errore; radice.classList.remove('carica'); } });
   }
   PRESET.forEach(function (p, i) {
@@ -262,19 +270,17 @@
   btnSucc.addEventListener('click', function () { sveglia(); mostra((attuale + 1) % PRESET.length); });
 
   /* ---------- frase ---------- */
-  var giro = 0, btnPiano = document.getElementById('btnPiano'), PIANO = -1;
-  PRESET.forEach(function (p, i) { if (p[1] === 'Ionian Grand') PIANO = i; });
-  function segnaPiano(si) { if (!btnPiano) return; btnPiano.classList.toggle('suona', si); btnPiano.querySelector('span').textContent = si ? '\u25A0' : '\u25B6'; btnPiano.setAttribute('aria-pressed', si ? 'true' : 'false'); }
+  var giro = 0;
   function fermaFrase() {
     giro++;
     if (frase) { try { frase.g.gain.setTargetAtTime(0, ctx.currentTime, 0.05); frase.src.stop(ctx.currentTime + 0.3); } catch (e) {} frase = null; }
-    btnFrase.classList.remove('suona'); btnFrase.querySelector('span').textContent = '\u25B6'; btnFrase.setAttribute('aria-label', T.frase); segnaPiano(false);
+    btnFrase.classList.remove('suona'); btnFrase.querySelector('span').textContent = '\u25B6'; btnFrase.setAttribute('aria-label', eIntro(attuale) ? T.intro : T.frase); if (eIntro(attuale)) dStato.textContent = T.introPronto;
   }
-  btnFrase.addEventListener('click', function () {
-    sveglia();
-    if (frase || btnFrase.classList.contains('suona')) { fermaFrase(); return; }
-    var i = attuale, mio = ++giro; segnaPiano(i === PIANO); btnFrase.classList.add('suona'); btnFrase.querySelector('span').textContent = '\u25A0'; btnFrase.setAttribute('aria-label', T.ferma);
-    var p = fraseBuf[i] ? Promise.resolve(fraseBuf[i]) : scarica(BASE + 'audio/preascolto/f' + nn(file(i)) + '.mp3?v=' + VERSIONE).then(function (b) {
+  btnFrase.addEventListener('click', function () { sveglia(); if (frase || btnFrase.classList.contains('suona')) { fermaFrase(); return; } partiFrase(); });
+  function partiFrase() {
+    var i = attuale, mio = ++giro; btnFrase.classList.add('suona'); btnFrase.querySelector('span').textContent = '\u25A0'; btnFrase.setAttribute('aria-label', T.ferma);
+    if (eIntro(i) && ! fraseBuf[i]) dStato.textContent = T.carico;
+    var p = fraseBuf[i] ? Promise.resolve(fraseBuf[i]) : eIntro(i) ? carica(i).then(function () { return fraseBuf[i]; }) : scarica(BASE + 'audio/preascolto/f' + nn(file(i)) + '.mp3?v=' + VERSIONE).then(function (b) {
       fraseBuf[i] = b; fraseOrdine.push(i);
       while (fraseOrdine.length > FRASI_IN_MEMORIA) delete fraseBuf[fraseOrdine.shift()];
       return b;
@@ -282,11 +288,9 @@
     p.then(function (buf) {
       if (mio !== giro || attuale !== i) return;
       var src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = buf; src.connect(g); g.connect(uscita); src.start();
-      frase = { src: src, g: g }; src.onended = function () { if (frase && frase.src === src) fermaFrase(); };
+      frase = { src: src, g: g }; src.onended = function () { if (frase && frase.src === src) fermaFrase(); }; if (eIntro(i)) dStato.textContent = T.introSuona;
     }).catch(function () { if (mio !== giro) return; fermaFrase(); dStato.textContent = T.erroreFrase; });
-  });
-  // il tasto "Ascolta il pianoforte": sceglie Ionian Grand e fa partire la sua frase; un altro tocco la ferma
-  if (btnPiano && PIANO >= 0) btnPiano.addEventListener('click', function () { sveglia(); if (attuale !== PIANO) mostra(PIANO); btnFrase.click(); });
+  }
 
   /* ---------- mouse, dita, penna: si suona anche trascinando ---------- */
   var dita = {};   // pointerId -> { nota, voce }
