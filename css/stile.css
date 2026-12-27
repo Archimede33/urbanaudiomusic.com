@@ -177,7 +177,7 @@ footer nav a:first-child { margin-left: 0; }
 .didascalia-studio { position: absolute; right: 22px; bottom: 14px; z-index: 1; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
 
 .numeri { padding: 26px 0; background: linear-gradient(180deg, var(--panel), var(--bg)); border-bottom: 1px solid var(--border); }
-.numeri-griglia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; text-align: center; }
+.numeri-griglia { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; text-align: center; }
 .numeri b { display: block; font-size: 44px; line-height: 1; font-weight: 800;
   background: linear-gradient(180deg, #ffffff, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .numeri span { color: var(--muted); font-size: 15px; }
@@ -277,7 +277,9 @@ footer nav a:first-child { margin-left: 0; }
   .scoperta.intera .scoperta-img { flex: none; aspect-ratio: auto; border-right: 0; border-bottom: 1px solid var(--border); }
   .chip { grid-template-columns: repeat(4, auto); }
   .chip li { font-size: 14px; padding: 8px 12px; }
-  .numeri-griglia { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
+  .numeri-griglia { grid-template-columns: repeat(6, 1fr); row-gap: 20px; }   /* cinque numeri: due sopra e tre sotto */
+  .numeri-griglia > div { grid-column: span 2; }
+  .numeri-griglia > div:nth-child(-n+2) { grid-column: span 3; }
   .apertura-sfondo { background:
     linear-gradient(180deg, rgba(5, 7, 13, 0.60) 0%, rgba(5, 7, 13, 0.80) 60%, rgba(5, 7, 13, 0.95) 100%),
     url(../img/studio.jpg) center 40% / cover no-repeat; }
@@ -763,15 +765,21 @@ figure.targa { position: static; padding: 0; background: none; border: 0; box-sh
 /* ============================================================
    [24/12/2026] IL GIRO: cinque effetti dentro la corsia, e VIVO
    ============================================================ */
-.giro-effetti { grid-template-columns: repeat(3, 1fr); }
+.giro-effetti { grid-template-columns: repeat(8, 1fr); }   /* [27/12/2026] sette effetti: quattro sopra e tre sotto, in mezzo, tutti della stessa misura */
+.giro-effetti article { grid-column: span 2; }
+.giro-effetti article:nth-child(5) { grid-column: 2 / span 2; }
 .giro-effetti h3, .giro-effetti article:nth-child(1) h3 { color: #ff9f1c; }
 .giro-effetti article:nth-child(2) h3 { color: #f472b6; }
 .giro-effetti article:nth-child(3) h3 { color: #34d399; }
 .giro-effetti article:nth-child(4) h3 { color: #38bdf8; }
 .giro-effetti article:nth-child(5) h3 { color: #a78bfa; }
-.giro-effetti article:nth-child(6) h3 { color: #22d3ee; }
-.voce-sezione .voce-effetti { grid-template-columns: repeat(5, 1fr); }
-.voce-sezione .voce-effetti article:nth-child(5) h3 { color: #22d3ee; }
+.giro-effetti article:nth-child(6) h3 { color: #a3e635; }
+.giro-effetti article:nth-child(7) h3 { color: #22d3ee; }
+.voce-sezione .voce-effetti { grid-template-columns: repeat(4, 1fr); }   /* [27/12/2026] otto effetti: due file da quattro */
+.voce-sezione .voce-effetti article:nth-child(5) h3 { color: #ff9f1c; }
+.voce-sezione .voce-effetti article:nth-child(6) h3 { color: #f472b6; }
+.voce-sezione .voce-effetti article:nth-child(7) h3 { color: #a3e635; }
+.voce-sezione .voce-effetti article:nth-child(8) h3 { color: #22d3ee; }
 .vivo-scheda.synth-scheda { border-color: rgba(34, 211, 238, 0.42); margin-top: 22px; }
 .synth-scheda .vivo-testo .kicker { color: #22d3ee; }
 .synth-scheda img { background: #2b160a; }
@@ -781,5 +789,112 @@ figure.targa { position: static; padding: 0; background: none; border: 0; box-sh
 .vivo-testo { padding: 22px 26px 20px; }
 .vivo-testo p { margin: 0 0 8px; }
 .vivo-testo p.testo-muto { font-size: 16px; }
-@media (max-width: 1080px) { .voce-sezione .voce-effetti { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 760px) { .giro-effetti, .voce-sezione .voce-effetti { grid-template-columns: 1fr 1fr; } .voce-sezione .voce-effetti article:nth-child(5) { grid-column: 1 / -1; } .voce-sezione .voce-effetti article:nth-child(5) img { max-width: 50%; border-right: 1px solid var(--border); } .vivo-testo { padding: 18px 18px 14px; } }
+@media (max-width: 900px) { .giro-effetti { grid-template-columns: repeat(4, 1fr); } .giro-effetti article:nth-child(5) { grid-column: span 2; } .giro-effetti article:nth-child(7) { grid-column: 2 / span 2; } }
+@media (max-width: 760px) { .voce-sezione .voce-effetti { grid-template-columns: 1fr 1fr; } .vivo-testo { padding: 18px 18px 14px; } }
+/* [26/12/2026] OCTAVE per NOTE e VOCE: la scheda nella sezione della voce */
+.vivo-scheda.ottava-scheda { border-color: rgba(244, 114, 182, 0.42); }
+.voce-sezione .ottava-scheda .vivo-testo .kicker { color: #f472b6; }
+.ottava-scheda img { background: #2b160a; }
+.ottava-scheda img.synth-manopole { border-bottom: 0; border-top: 1px solid var(--border); background: #0b1220; }
+
+/* ============================================================
+   [27/12/2026] I SUONI DA TOCCARE, MOVE, i due pallini
+   ============================================================ */
+.suoni { padding: 70px 0; border-top: 1px solid var(--border); background:
+  radial-gradient(circle at 8% 10%, rgba(255, 159, 28, 0.10), transparent 42%),
+  radial-gradient(circle at 92% 88%, rgba(52, 211, 153, 0.08), transparent 45%); }
+.suoni h2 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.1; font-weight: 800; margin: 10px 0 16px; }
+.suoni-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+.suoni-scheda { display: flex; flex-direction: column; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.suoni-testo { padding: 20px 22px 16px; }
+.suoni-testo h3 { font-size: 23px; line-height: 1.2; margin: 6px 0 8px; color: var(--text); }
+.suoni-testo p { color: var(--muted); font-size: 16.5px; }
+.suoni-testo .testo-muto { margin-top: 10px; font-size: 14.5px; }
+.suoni-scheda:nth-child(1) .kicker { color: #ff9f1c; }
+.suoni-scheda:nth-child(2) .kicker { color: #34d399; }
+.suoni-scheda.sissy, .suoni-scheda.passo-nome { grid-column: 1 / -1; flex-direction: row; align-items: center; }   /* foto da una parte, parole dall'altra */
+.suoni-scheda.sissy { border-color: rgba(244, 114, 182, 0.42); }
+.suoni-scheda.sissy img, .suoni-scheda.passo-nome img { display: block; flex: 0 0 62%; width: 62%; height: auto; }
+.suoni-scheda.sissy img { border-left: 1px solid var(--border); }
+.suoni-scheda.passo-nome img { border-right: 1px solid var(--border); }
+.suoni-scheda.sissy .kicker { color: #f472b6; }
+.suoni-scheda.sissy .suoni-testo, .suoni-scheda.passo-nome .suoni-testo { flex: 1; min-width: 0; padding: 20px 26px; }
+.suoni-scheda.passo-nome .kicker { color: var(--cyan); }
+.suoni-nota { grid-column: 1 / -1; margin: -10px 0 0; font-size: 14.5px; }
+/* i pad: come gli step del 64-SEQ, spenti e accesi */
+.pad-griglia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 20px 22px; margin-top: auto; }
+.pad-suono { --c: 0, 229, 255; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 106px; padding: 16px 6px 10px; cursor: pointer;
+  font: inherit; color: var(--text); border-radius: 12px; border: 1px solid rgba(var(--c), 0.40); background: linear-gradient(180deg, #232c46, #0e1424 58%, #0a0f1c); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.45);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 0.08s ease, box-shadow 0.15s ease; }
+.pad-suono::before { content: ""; position: absolute; top: 6px; left: 50%; width: 30%; height: 3px; margin-left: -15%; border-radius: 3px; background: rgba(var(--c), 0.35); }
+.pad-suono.bocca { --c: 244, 114, 182; }
+.pad-suono.natura { --c: 52, 211, 153; }
+.pad-suono.cinema { --c: 167, 139, 250; }
+.pad-suono svg { width: 84%; height: 34px; color: rgb(var(--c)); }
+.pad-suono svg path { fill: rgba(var(--c), 0.62); }
+.pad-suono svg .corre { opacity: 0; }
+.pad-suono b { font-size: 13px; letter-spacing: 0.03em; line-height: 1.2; }
+.pad-suono small { font-size: 10.5px; letter-spacing: 0.02em; color: var(--muted); line-height: 1.2; }
+.pad-suono:hover { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(var(--c), 0.55); }
+.pad-suono:active { transform: translateY(2px); }
+.pad-suono:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.pad-suono.carica { opacity: 0.72; }
+.pad-suono.suona { color: #03121a; border-color: rgb(var(--c)); background: linear-gradient(180deg, #ffffff -30%, rgb(var(--c)) 42%, rgba(var(--c), 0.72)); box-shadow: 0 0 22px rgba(var(--c), 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.25); }
+.pad-suono.suona::before { background: #ffffff; }
+.pad-suono.suona small { color: rgba(3, 18, 26, 0.78); }
+.pad-suono.suona svg path { fill: rgba(3, 18, 26, 0.34); }
+.pad-suono.suona svg .corre { opacity: 1; animation: pad-corre var(--d, 1s) linear forwards; }
+.pad-suono.suona svg .corre, .pad-suono.suona svg .corre path { fill: #03121a; }
+@keyframes pad-corre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* MOVE e i due pallini */
+.mossa-scheda { border-color: rgba(168, 85, 247, 0.50); margin: 28px 0 0; }
+.mossa-scheda .kicker { color: #c084fc; }
+.mossa-scheda video { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border); background: #0b1220; }
+.mossa-scheda video.solo-piccolo { display: none; }
+.mossa-scheda .vivo-testo { max-width: 940px; }
+.due-pallini { margin-top: 24px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--border); border-radius: 16px; }
+.due-pallini.con-foto video { flex: 0 0 56%; width: 56%; height: auto; border-radius: 10px; display: block; }
+.due-pallini .kicker { color: var(--gold); }
+.due-pallini h3 { color: var(--cyan); font-size: 23px; line-height: 1.2; margin: 6px 0 10px; }
+@media (max-width: 900px) { .suoni-griglia { grid-template-columns: 1fr; } .suoni-scheda.sissy, .suoni-scheda.passo-nome { display: block; } .suoni-scheda.sissy img, .suoni-scheda.passo-nome img { width: 100%; border-left: 0; border-right: 0; } .suoni-scheda.sissy img { border-top: 1px solid var(--border); } .suoni-scheda.passo-nome img { border-bottom: 1px solid var(--border); } }
+@media (max-width: 760px) { .mossa-scheda video.solo-grande { display: none; } .mossa-scheda video.solo-piccolo { display: block; } .due-pallini.con-foto video { width: 100%; margin-bottom: 14px; } }
+@media (max-width: 600px) { .suoni { padding: 50px 0; } .pad-griglia { grid-template-columns: 1fr 1fr; padding: 0 16px 18px; } .pad-suono { min-height: 96px; } .pad-suono b { font-size: 14px; } .pad-suono small { font-size: 11.5px; } .suoni-testo { padding: 18px 18px 14px; } .suoni-scheda.sissy .suoni-testo, .suoni-scheda.passo-nome .suoni-testo { padding: 18px; } }
+@media (prefers-reduced-motion: reduce) { .pad-suono.suona svg .corre { animation: none; } }
+
+/* ============================================================
+   [27/12/2026] GLI OSCILLATORI, il cuore; e GATE KEYS
+   ============================================================ */
+.oscillatori { background:
+  radial-gradient(circle at 14% 16%, rgba(0, 229, 255, 0.13), transparent 40%),
+  radial-gradient(circle at 86% 20%, rgba(224, 64, 251, 0.13), transparent 40%); }
+.gatekeys { background: radial-gradient(circle at 88% 12%, rgba(255, 159, 28, 0.11), transparent 42%); }
+.osc-motori { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 30px; }
+.osc-motori figure { --m: 0, 229, 255; margin: 0; border: 1px solid rgba(var(--m), 0.50); border-radius: 16px; overflow: hidden; background: #0b1220; box-shadow: 0 0 34px rgba(var(--m), 0.13); }
+.osc-motori figure.magenta { --m: 224, 64, 251; }
+.osc-motori img { display: block; width: 100%; height: auto; }
+.osc-motori figcaption { padding: 13px 20px 15px; border-top: 1px solid rgba(var(--m), 0.28); color: var(--muted); font-size: 16.5px; }
+.osc-motori figcaption b { margin-right: 10px; color: rgb(var(--m)); font-size: 18px; letter-spacing: 0.03em; }
+.osc-numeri { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; text-align: center; }
+.osc-numeri > div { padding: 18px 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+.osc-numeri b { display: block; margin-bottom: 7px; font-size: 42px; line-height: 1; font-weight: 800; background: linear-gradient(90deg, #00e5ff, #e040fb); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.osc-numeri span { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.oscillatori .suoni-scheda:nth-child(1) .kicker { color: var(--cyan); }
+.oscillatori .suoni-scheda:nth-child(2) .kicker { color: #e040fb; }
+.oscillatori .suoni-scheda.riga .kicker { color: var(--gold); }
+.gatekeys .suoni-scheda:nth-child(1) .kicker, .gatekeys .suoni-scheda:nth-child(2) .kicker { color: #ff9f1c; }
+.suoni-scheda.riga { grid-column: 1 / -1; flex-direction: row; align-items: center; }   /* parole a sinistra, pad a destra */
+.suoni-scheda.riga .suoni-testo { flex: 0 0 46%; padding: 22px 26px; }
+.suoni-scheda.riga .pad-griglia { flex: 1; margin: 0; padding: 22px 22px 22px 0; }
+.pad-griglia.due { grid-template-columns: 1fr 1fr; }
+.pad-suono.magenta { --c: 224, 64, 251; }
+.pad-suono.oro { --c: 255, 200, 60; }
+.pad-suono.arancio { --c: 255, 159, 28; }
+.oscillatori .seq-punti { margin-top: 24px; }
+.oscillatori .seq-punti .punto:nth-child(4) h3 { color: var(--cyan); }
+.oscillatori .seq-punti .punto:nth-child(5) h3 { color: #e040fb; }
+.oscillatori .seq-punti .punto:nth-child(6) h3 { color: #ff9f1c; }
+.suoni-testo p + p { margin-top: 10px; }
+.gatekeys .scoperte-griglia { margin-top: 24px; }
+@media (max-width: 900px) { .suoni-scheda.riga { flex-direction: column; align-items: stretch; } .suoni-scheda.riga .suoni-testo { flex: none; padding: 20px 22px 16px; } .suoni-scheda.riga .pad-griglia { padding: 0 20px 22px; } .osc-numeri { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .osc-motori { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; } }
+@media (max-width: 600px) { .osc-numeri { gap: 10px; } .osc-numeri > div { padding: 14px 10px; } .osc-numeri b { font-size: 34px; } .osc-numeri span { font-size: 13.5px; } .suoni-scheda.riga .suoni-testo { padding: 18px 18px 14px; } .suoni-scheda.riga .pad-griglia { padding: 0 16px 18px; } }

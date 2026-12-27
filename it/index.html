@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UrbanSynth X — Premi PLAY. La tua traccia è già qui. | Urban Audio Music</title>
-  <meta name="description" content="UrbanSynth X, il sintetizzatore per iPad, iPhone e Mac: un suono caldo e morbido, preset che arrivano con il loro basso e la loro sequenza; sequencer, batteria e PAULI AETHER sulla schermata principale, il REC per i tuoi giri, un equalizzatore con ORBIT per ogni strumento, 3D ANALYZER, URBAN AMP 12, RIBBON, XY PAD, MOD MATRIX, MIDI MAP, URBAN MIXER, KEYS e GATE KEYS, SHARE con AirDrop. Tutto in un'unica app.">
+  <meta name="description" content="UrbanSynth X, il sintetizzatore per iPad, iPhone e Mac: un suono caldo e morbido, preset che arrivano con il loro basso e la loro sequenza; sequencer, batteria e PAULI AETHER sulla schermata principale, il REC per i tuoi giri, un equalizzatore con ORBIT e MOVE per ogni strumento, 3D ANALYZER, URBAN AMP 12, RIBBON, XY PAD, MOD MATRIX, MIDI MAP, URBAN MIXER, KEYS e GATE KEYS, SHARE con AirDrop. Tutto in un'unica app.">
   <link rel="canonical" href="https://urbanaudiomusic.com/it/">
   <link rel="alternate" hreflang="en" href="https://urbanaudiomusic.com/">
   <link rel="alternate" hreflang="it" href="https://urbanaudiomusic.com/it/">
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../img/icona.jpg">
   <link rel="apple-touch-icon" href="../img/icona.jpg">
-  <link rel="stylesheet" href="../css/stile.css?v=15">
+  <link rel="stylesheet" href="../css/stile.css?v=18">
   <script src="../js/lingua.js?v=1"></script>
 </head>
 <body>
@@ -54,7 +54,7 @@
         <a class="btn" href="#scoperte">Scopri cosa c'è dentro</a>
         <a class="btn secondario" href="https://archimede33.github.io/urbansynth-x-manual/">Leggi il manuale</a>
       </div>
-      <a class="novita" href="#voce"><b>Nuovo</b><span>Canta nella tua musica, a tempo</span></a>
+      <a class="novita" href="#move"><b>Nuovo</b><span>Disegna il movimento</span></a>
       <div class="stato">Prossimamente sull'App Store</div>
     </div>
     <p class="didascalia-studio">Lo studio dove nasce UrbanSynth X</p>
@@ -73,8 +73,9 @@
     <div class="wrap numeri-griglia">
       <div><b>32</b><span>voci (48 sul Mac)</span></div>
       <div><b>512</b><span>step in 8 banchi</span></div>
+      <div><b>189</b><span>strumenti in 14 categorie</span></div>
       <div><b>700+</b><span>suoni di batteria</span></div>
-      <div><b>600+</b><span>preset in 29 sezioni</span></div>
+      <div><b>700+</b><span>preset in 29 sezioni</span></div>
     </div>
   </section>
 
@@ -133,11 +134,141 @@
         <h2>Ogni preset ha due anime.</h2>
         <p>Il suono principale su INST 1 e, quasi sempre, un basso su INST 2, con il suo giro scritto apposta. In più i preset portano la loro sequenza di 8 battute, al loro tempo.</p>
         <p>Premi PLAY e senti già una traccia. Tu la cambi, la rifinisci, la fai tua.</p>
-        <p>Vuoi un altro strumento? Apri il database: URBAN 85, DIAMOND e la libreria con 140 strumenti in 11 categorie. Lo scegli mentre la musica va avanti: il tempo resta il tuo, e ogni strumento arriva con il suo volume e il suo inviluppo.</p>
+        <p>Vuoi un altro strumento? Apri il database: URBAN 85, DIAMOND e la libreria, con 189 strumenti in 14 categorie e la voce vera di Sissy Belou. Lo scegli mentre la musica va avanti: il tempo resta il tuo, e ogni strumento arriva con il suo volume e il suo inviluppo.</p>
+        <p>E ognuno ha due oscillatori tutti suoi: li alzi piano, sotto al suono, e diventa più grande. <a href="#oscillatori">Senti come</a></p>
+        <p>Accanto a CUTOFF c'è <b>FLTR</b>, il filtro a due versi: al centro è spento, a sinistra chiude gli acuti, a destra toglie i bassi. Ogni strumento ha il suo, e anche le note e la voce che registri.</p>
         <p class="ricerca">Dietro ogni preset ci sono <b>cinque anni di ricerca e di lavoro</b>: tracce nuove, un sound nuovo.</p>
         <p class="testo-muto">Nella sezione CLUB / STARTER c'è anche la batteria. Con tutti gli altri preset accendi il DRUM LAB e tienila ferma con LOCK.</p>
       </div>
       <div class="cornice bagliore"><img src="../img/it/principale.jpg" width="1600" height="927" alt="La schermata principale di UrbanSynth X"></div>
+    </div>
+  </section>
+
+  <section id="suoni" class="suoni">
+    <div class="wrap">
+      <div class="kicker">La libreria · tocca e ascolta</div>
+      <h2>189 strumenti. <span class="luce">Alcuni arrivano dalla cucina.</span></h2>
+      <p class="intro">Bassi, archi, pianoforti, organi, pad. E poi un cucchiaino nel bicchiere, una moneta che gira, un cuscino che fa da cassa: li ha suonati Urbano, a casa, uno per uno. Tocca un suono e ascolta.</p>
+      <div class="suoni-griglia">
+        <article class="suoni-scheda" role="group" aria-label="URBANO KITS: otto suoni da ascoltare">
+          <div class="suoni-testo">
+            <div class="kicker">URBANO KITS</div>
+            <h3>La casa che suona</h3>
+            <p>24 suoni di casa e percussioni, 24 fatti con la bocca, e un bongo intonato che si suona come uno strumento.</p>
+          </div>
+          <div class="pad-griglia">
+            <button type="button" class="pad-suono casa" data-f="cuscino" aria-pressed="false" aria-label="Ascolta cuscino, dallo strumento HOUSE KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-cuscino" d="M0 13.3h1.3v1.4h-1.3zM2 1.0h1.3v26.0h-1.3zM4 1.4h1.3v25.2h-1.3zM6 5.0h1.3v17.9h-1.3zM8 7.6h1.3v12.7h-1.3zM10 6.5h1.3v15.1h-1.3zM12 7.5h1.3v13.0h-1.3zM14 7.9h1.3v12.2h-1.3zM16 11.1h1.3v5.7h-1.3zM18 9.4h1.3v9.1h-1.3zM20 10.9h1.3v6.2h-1.3zM22 11.0h1.3v6.0h-1.3zM24 10.8h1.3v6.5h-1.3zM26 11.7h1.3v4.7h-1.3zM28 11.5h1.3v4.9h-1.3zM30 12.4h1.3v3.1h-1.3zM32 12.2h1.3v3.6h-1.3zM34 12.1h1.3v3.9h-1.3zM36 12.8h1.3v2.3h-1.3zM38 12.4h1.3v3.1h-1.3zM40 12.8h1.3v2.3h-1.3zM42 13.0h1.3v2.1h-1.3zM44 12.8h1.3v2.3h-1.3zM46 12.7h1.3v2.6h-1.3zM48 12.8h1.3v2.3h-1.3zM50 13.3h1.3v1.4h-1.3zM52 13.1h1.3v1.8h-1.3zM54 13.1h1.3v1.8h-1.3zM56 13.2h1.3v1.6h-1.3zM58 13.1h1.3v1.8h-1.3zM60 13.1h1.3v1.8h-1.3zM62 13.3h1.3v1.4h-1.3zM64 13.3h1.3v1.4h-1.3zM66 13.3h1.3v1.4h-1.3zM68 13.3h1.3v1.4h-1.3zM70 13.3h1.3v1.4h-1.3zM72 13.3h1.3v1.4h-1.3zM74 13.3h1.3v1.4h-1.3zM76 13.3h1.3v1.4h-1.3zM78 13.3h1.3v1.4h-1.3zM80 13.3h1.3v1.4h-1.3zM82 13.3h1.3v1.4h-1.3zM84 13.3h1.3v1.4h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-cuscino"/></svg><b>CUSCINO</b><small>HOUSE KIT</small></button>
+            <button type="button" class="pad-suono casa" data-f="tappo" aria-pressed="false" aria-label="Ascolta tappo, dallo strumento HOUSE KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-tappo" d="M0 13.3h1.3v1.4h-1.3zM2 7.6h1.3v12.7h-1.3zM4 1.0h1.3v26.0h-1.3zM6 1.3h1.3v25.5h-1.3zM8 7.9h1.3v12.2h-1.3zM10 10.4h1.3v7.3h-1.3zM12 11.1h1.3v5.7h-1.3zM14 11.9h1.3v4.2h-1.3zM16 12.6h1.3v2.9h-1.3zM18 12.2h1.3v3.6h-1.3zM20 12.6h1.3v2.9h-1.3zM22 12.8h1.3v2.3h-1.3zM24 12.3h1.3v3.4h-1.3zM26 8.5h1.3v10.9h-1.3zM28 11.3h1.3v5.5h-1.3zM30 11.4h1.3v5.2h-1.3zM32 12.4h1.3v3.1h-1.3zM34 12.1h1.3v3.9h-1.3zM36 12.4h1.3v3.1h-1.3zM38 13.1h1.3v1.8h-1.3zM40 13.0h1.3v2.1h-1.3zM42 13.3h1.3v1.4h-1.3zM44 13.1h1.3v1.8h-1.3zM46 13.2h1.3v1.6h-1.3zM48 13.3h1.3v1.4h-1.3zM50 13.3h1.3v1.4h-1.3zM52 13.3h1.3v1.4h-1.3zM54 13.3h1.3v1.4h-1.3zM56 13.3h1.3v1.4h-1.3zM58 13.3h1.3v1.4h-1.3zM60 13.3h1.3v1.4h-1.3zM62 13.3h1.3v1.4h-1.3zM64 13.3h1.3v1.4h-1.3zM66 13.3h1.3v1.4h-1.3zM68 13.3h1.3v1.4h-1.3zM70 13.3h1.3v1.4h-1.3zM72 13.3h1.3v1.4h-1.3zM74 13.3h1.3v1.4h-1.3zM76 13.3h1.3v1.4h-1.3zM78 13.3h1.3v1.4h-1.3zM80 13.3h1.3v1.4h-1.3zM82 13.3h1.3v1.4h-1.3zM84 13.3h1.3v1.4h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-tappo"/></svg><b>TAPPO</b><small>HOUSE KIT</small></button>
+            <button type="button" class="pad-suono casa" data-f="cucchiaino" aria-pressed="false" aria-label="Ascolta cucchiaino, dallo strumento HOUSE KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-cucchiaino" d="M0 8.1h1.3v11.7h-1.3zM2 13.2h1.3v1.6h-1.3zM4 13.3h1.3v1.4h-1.3zM6 7.8h1.3v12.5h-1.3zM8 12.3h1.3v3.4h-1.3zM10 12.2h1.3v3.6h-1.3zM12 8.7h1.3v10.7h-1.3zM14 8.8h1.3v10.4h-1.3zM16 12.2h1.3v3.6h-1.3zM18 9.8h1.3v8.3h-1.3zM20 12.7h1.3v2.6h-1.3zM22 6.7h1.3v14.6h-1.3zM24 11.9h1.3v4.2h-1.3zM26 13.3h1.3v1.4h-1.3zM28 9.3h1.3v9.4h-1.3zM30 13.3h1.3v1.4h-1.3zM32 7.6h1.3v12.7h-1.3zM34 13.2h1.3v1.6h-1.3zM36 13.3h1.3v1.4h-1.3zM38 13.3h1.3v1.4h-1.3zM40 10.5h1.3v7.0h-1.3zM42 12.4h1.3v3.1h-1.3zM44 9.1h1.3v9.9h-1.3zM46 12.7h1.3v2.6h-1.3zM48 13.0h1.3v2.1h-1.3zM50 12.1h1.3v3.9h-1.3zM52 10.1h1.3v7.8h-1.3zM54 13.0h1.3v2.1h-1.3zM56 8.7h1.3v10.7h-1.3zM58 11.3h1.3v5.5h-1.3zM60 11.8h1.3v4.4h-1.3zM62 5.2h1.3v17.7h-1.3zM64 1.3h1.3v25.5h-1.3zM66 1.0h1.3v26.0h-1.3zM68 8.7h1.3v10.7h-1.3zM70 5.7h1.3v16.6h-1.3zM72 12.7h1.3v2.6h-1.3zM74 8.1h1.3v11.7h-1.3zM76 13.2h1.3v1.6h-1.3zM78 13.3h1.3v1.4h-1.3zM80 8.8h1.3v10.4h-1.3zM82 11.8h1.3v4.4h-1.3zM84 12.8h1.3v2.3h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-cucchiaino"/></svg><b>CUCCHIAINO</b><small>HOUSE KIT</small></button>
+            <button type="button" class="pad-suono casa" data-f="moneta" aria-pressed="false" aria-label="Ascolta moneta, dallo strumento HOUSE KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-moneta" d="M0 1.0h1.3v26.0h-1.3zM2 3.6h1.3v20.8h-1.3zM4 4.5h1.3v19.0h-1.3zM6 8.7h1.3v10.7h-1.3zM8 9.6h1.3v8.8h-1.3zM10 8.5h1.3v10.9h-1.3zM12 9.2h1.3v9.6h-1.3zM14 8.9h1.3v10.1h-1.3zM16 8.1h1.3v11.7h-1.3zM18 9.6h1.3v8.8h-1.3zM20 9.6h1.3v8.8h-1.3zM22 9.7h1.3v8.6h-1.3zM24 10.0h1.3v8.1h-1.3zM26 8.9h1.3v10.1h-1.3zM28 8.9h1.3v10.1h-1.3zM30 9.6h1.3v8.8h-1.3zM32 9.7h1.3v8.6h-1.3zM34 9.3h1.3v9.4h-1.3zM36 8.8h1.3v10.4h-1.3zM38 9.6h1.3v8.8h-1.3zM40 10.5h1.3v7.0h-1.3zM42 10.5h1.3v7.0h-1.3zM44 10.2h1.3v7.5h-1.3zM46 10.1h1.3v7.8h-1.3zM48 9.4h1.3v9.1h-1.3zM50 10.1h1.3v7.8h-1.3zM52 8.9h1.3v10.1h-1.3zM54 10.0h1.3v8.1h-1.3zM56 10.4h1.3v7.3h-1.3zM58 10.4h1.3v7.3h-1.3zM60 10.0h1.3v8.1h-1.3zM62 9.4h1.3v9.1h-1.3zM64 10.5h1.3v7.0h-1.3zM66 10.5h1.3v7.0h-1.3zM68 10.2h1.3v7.5h-1.3zM70 10.0h1.3v8.1h-1.3zM72 10.0h1.3v8.1h-1.3zM74 10.1h1.3v7.8h-1.3zM76 10.2h1.3v7.5h-1.3zM78 10.4h1.3v7.3h-1.3zM80 10.1h1.3v7.8h-1.3zM82 10.8h1.3v6.5h-1.3zM84 13.3h1.3v1.4h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-moneta"/></svg><b>MONETA</b><small>HOUSE KIT</small></button>
+            <button type="button" class="pad-suono casa" data-f="nacchere" aria-pressed="false" aria-label="Ascolta nacchere, dallo strumento HOUSE KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-nacchere" d="M0 5.9h1.3v16.1h-1.3zM2 10.1h1.3v7.8h-1.3zM4 13.1h1.3v1.8h-1.3zM6 13.3h1.3v1.4h-1.3zM8 2.3h1.3v23.4h-1.3zM10 1.0h1.3v26.0h-1.3zM12 12.6h1.3v2.9h-1.3zM14 12.7h1.3v2.6h-1.3zM16 2.3h1.3v23.4h-1.3zM18 10.6h1.3v6.8h-1.3zM20 12.8h1.3v2.3h-1.3zM22 1.1h1.3v25.7h-1.3zM24 9.8h1.3v8.3h-1.3zM26 6.8h1.3v14.3h-1.3zM28 10.6h1.3v6.8h-1.3zM30 13.3h1.3v1.4h-1.3zM32 5.8h1.3v16.4h-1.3zM34 8.0h1.3v12.0h-1.3zM36 13.2h1.3v1.6h-1.3zM38 13.3h1.3v1.4h-1.3zM40 2.9h1.3v22.1h-1.3zM42 10.6h1.3v6.8h-1.3zM44 13.1h1.3v1.8h-1.3zM46 1.0h1.3v26.0h-1.3zM48 2.4h1.3v23.1h-1.3zM50 12.7h1.3v2.6h-1.3zM52 2.7h1.3v22.6h-1.3zM54 9.7h1.3v8.6h-1.3zM56 13.0h1.3v2.1h-1.3zM58 1.0h1.3v26.0h-1.3zM60 1.9h1.3v24.2h-1.3zM62 12.7h1.3v2.6h-1.3zM64 13.0h1.3v2.1h-1.3zM66 3.3h1.3v21.3h-1.3zM68 12.2h1.3v3.6h-1.3zM70 4.4h1.3v19.2h-1.3zM72 10.9h1.3v6.2h-1.3zM74 12.7h1.3v2.6h-1.3zM76 13.3h1.3v1.4h-1.3zM78 13.3h1.3v1.4h-1.3zM80 13.3h1.3v1.4h-1.3zM82 13.3h1.3v1.4h-1.3zM84 13.3h1.3v1.4h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-nacchere"/></svg><b>NACCHERE</b><small>HOUSE KIT</small></button>
+            <button type="button" class="pad-suono casa" data-f="bongo" aria-pressed="false" aria-label="Ascolta bongo, dallo strumento HOUSE KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-bongo" d="M0 1.0h1.3v26.0h-1.3zM2 1.4h1.3v25.2h-1.3zM4 5.0h1.3v17.9h-1.3zM6 1.0h1.3v26.0h-1.3zM8 1.0h1.3v26.0h-1.3zM10 1.0h1.3v26.0h-1.3zM12 4.2h1.3v19.5h-1.3zM14 6.3h1.3v15.3h-1.3zM16 1.0h1.3v26.0h-1.3zM18 1.0h1.3v26.0h-1.3zM20 1.0h1.3v26.0h-1.3zM22 2.6h1.3v22.9h-1.3zM24 4.0h1.3v20.0h-1.3zM26 1.0h1.3v26.0h-1.3zM28 1.0h1.3v26.0h-1.3zM30 1.0h1.3v26.0h-1.3zM32 1.1h1.3v25.7h-1.3zM34 1.0h1.3v26.0h-1.3zM36 5.7h1.3v16.6h-1.3zM38 1.1h1.3v25.7h-1.3zM40 5.9h1.3v16.1h-1.3zM42 1.0h1.3v26.0h-1.3zM44 6.2h1.3v15.6h-1.3zM46 5.8h1.3v16.4h-1.3zM48 1.1h1.3v25.7h-1.3zM50 6.3h1.3v15.3h-1.3zM52 1.0h1.3v26.0h-1.3zM54 2.8h1.3v22.4h-1.3zM56 4.2h1.3v19.5h-1.3zM58 1.1h1.3v25.7h-1.3zM60 2.7h1.3v22.6h-1.3zM62 1.0h1.3v26.0h-1.3zM64 1.1h1.3v25.7h-1.3zM66 5.8h1.3v16.4h-1.3zM68 1.0h1.3v26.0h-1.3zM70 1.0h1.3v26.0h-1.3zM72 5.2h1.3v17.7h-1.3zM74 1.0h1.3v26.0h-1.3zM76 3.6h1.3v20.8h-1.3zM78 1.0h1.3v26.0h-1.3zM80 2.0h1.3v23.9h-1.3zM82 1.1h1.3v25.7h-1.3zM84 9.1h1.3v9.9h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-bongo"/></svg><b>BONGO</b><small>HOUSE KIT</small></button>
+            <button type="button" class="pad-suono bocca" data-f="bacio" aria-pressed="false" aria-label="Ascolta bacio, dallo strumento MOUTH KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-bacio" d="M0 13.3h1.3v1.4h-1.3zM2 5.8h1.3v16.4h-1.3zM4 4.6h1.3v18.7h-1.3zM6 4.0h1.3v20.0h-1.3zM8 1.0h1.3v26.0h-1.3zM10 2.0h1.3v23.9h-1.3zM12 3.2h1.3v21.6h-1.3zM14 2.4h1.3v23.1h-1.3zM16 5.9h1.3v16.1h-1.3zM18 7.2h1.3v13.5h-1.3zM20 8.8h1.3v10.4h-1.3zM22 10.9h1.3v6.2h-1.3zM24 12.4h1.3v3.1h-1.3zM26 12.8h1.3v2.3h-1.3zM28 13.1h1.3v1.8h-1.3zM30 13.1h1.3v1.8h-1.3zM32 13.0h1.3v2.1h-1.3zM34 13.2h1.3v1.6h-1.3zM36 13.2h1.3v1.6h-1.3zM38 13.2h1.3v1.6h-1.3zM40 13.3h1.3v1.4h-1.3zM42 13.3h1.3v1.4h-1.3zM44 13.3h1.3v1.4h-1.3zM46 13.3h1.3v1.4h-1.3zM48 13.3h1.3v1.4h-1.3zM50 13.3h1.3v1.4h-1.3zM52 13.3h1.3v1.4h-1.3zM54 13.3h1.3v1.4h-1.3zM56 13.3h1.3v1.4h-1.3zM58 13.3h1.3v1.4h-1.3zM60 13.3h1.3v1.4h-1.3zM62 13.3h1.3v1.4h-1.3zM64 13.3h1.3v1.4h-1.3zM66 13.3h1.3v1.4h-1.3zM68 13.3h1.3v1.4h-1.3zM70 13.3h1.3v1.4h-1.3zM72 13.3h1.3v1.4h-1.3zM74 13.3h1.3v1.4h-1.3zM76 13.3h1.3v1.4h-1.3zM78 13.3h1.3v1.4h-1.3zM80 13.3h1.3v1.4h-1.3zM82 13.3h1.3v1.4h-1.3zM84 13.3h1.3v1.4h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-bacio"/></svg><b>BACIO</b><small>MOUTH KIT</small></button>
+            <button type="button" class="pad-suono bocca" data-f="toc" aria-pressed="false" aria-label="Ascolta toc, dallo strumento MOUTH KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-toc" d="M0 13.3h1.3v1.4h-1.3zM2 9.1h1.3v9.9h-1.3zM4 9.8h1.3v8.3h-1.3zM6 12.2h1.3v3.6h-1.3zM8 13.0h1.3v2.1h-1.3zM10 11.9h1.3v4.2h-1.3zM12 1.0h1.3v26.0h-1.3zM14 3.9h1.3v20.3h-1.3zM16 8.7h1.3v10.7h-1.3zM18 11.1h1.3v5.7h-1.3zM20 11.7h1.3v4.7h-1.3zM22 12.4h1.3v3.1h-1.3zM24 12.4h1.3v3.1h-1.3zM26 12.7h1.3v2.6h-1.3zM28 13.1h1.3v1.8h-1.3zM30 13.1h1.3v1.8h-1.3zM32 13.3h1.3v1.4h-1.3zM34 13.3h1.3v1.4h-1.3zM36 13.2h1.3v1.6h-1.3zM38 13.1h1.3v1.8h-1.3zM40 13.2h1.3v1.6h-1.3zM42 13.3h1.3v1.4h-1.3zM44 13.3h1.3v1.4h-1.3zM46 13.3h1.3v1.4h-1.3zM48 13.3h1.3v1.4h-1.3zM50 13.3h1.3v1.4h-1.3zM52 13.3h1.3v1.4h-1.3zM54 13.3h1.3v1.4h-1.3zM56 13.3h1.3v1.4h-1.3zM58 13.3h1.3v1.4h-1.3zM60 13.3h1.3v1.4h-1.3zM62 13.3h1.3v1.4h-1.3zM64 13.3h1.3v1.4h-1.3zM66 13.3h1.3v1.4h-1.3zM68 13.3h1.3v1.4h-1.3zM70 13.3h1.3v1.4h-1.3zM72 13.3h1.3v1.4h-1.3zM74 13.3h1.3v1.4h-1.3zM76 13.3h1.3v1.4h-1.3zM78 13.3h1.3v1.4h-1.3zM80 13.3h1.3v1.4h-1.3zM82 13.3h1.3v1.4h-1.3zM84 13.3h1.3v1.4h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-toc"/></svg><b>TOC</b><small>MOUTH KIT</small></button>
+          </div>
+        </article>
+        <article class="suoni-scheda" role="group" aria-label="FX &amp; NATURE: otto suoni da ascoltare">
+          <div class="suoni-testo">
+            <div class="kicker">FX &amp; NATURE</div>
+            <h3>Il mare, la notte, il cinema</h3>
+            <p>24 strumenti creati da noi, da zero: 14 ambienti che vanno avanti finché tieni il tasto, e dieci raccolte con un suono diverso su ogni tasto.</p>
+          </div>
+          <div class="pad-griglia">
+            <button type="button" class="pad-suono natura" data-f="mare" aria-pressed="false" aria-label="Ascolta mare, dallo strumento SEA WAVES"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-mare" d="M0 11.4h1.3v5.2h-1.3zM2 10.4h1.3v7.3h-1.3zM4 9.2h1.3v9.6h-1.3zM6 10.1h1.3v7.8h-1.3zM8 10.2h1.3v7.5h-1.3zM10 10.2h1.3v7.5h-1.3zM12 10.0h1.3v8.1h-1.3zM14 6.3h1.3v15.3h-1.3zM16 1.8h1.3v24.4h-1.3zM18 1.9h1.3v24.2h-1.3zM20 1.7h1.3v24.7h-1.3zM22 1.0h1.3v26.0h-1.3zM24 1.0h1.3v26.0h-1.3zM26 1.5h1.3v25.0h-1.3zM28 1.1h1.3v25.7h-1.3zM30 1.4h1.3v25.2h-1.3zM32 2.8h1.3v22.4h-1.3zM34 1.3h1.3v25.5h-1.3zM36 1.1h1.3v25.7h-1.3zM38 3.5h1.3v21.1h-1.3zM40 1.3h1.3v25.5h-1.3zM42 2.3h1.3v23.4h-1.3zM44 4.0h1.3v20.0h-1.3zM46 2.9h1.3v22.1h-1.3zM48 7.1h1.3v13.8h-1.3zM50 5.4h1.3v17.2h-1.3zM52 3.6h1.3v20.8h-1.3zM54 3.7h1.3v20.5h-1.3zM56 3.2h1.3v21.6h-1.3zM58 1.0h1.3v26.0h-1.3zM60 7.4h1.3v13.3h-1.3zM62 10.1h1.3v7.8h-1.3zM64 7.2h1.3v13.5h-1.3zM66 8.5h1.3v10.9h-1.3zM68 8.9h1.3v10.1h-1.3zM70 9.1h1.3v9.9h-1.3zM72 10.9h1.3v6.2h-1.3zM74 10.6h1.3v6.8h-1.3zM76 8.1h1.3v11.7h-1.3zM78 11.0h1.3v6.0h-1.3zM80 11.8h1.3v4.4h-1.3zM82 12.2h1.3v3.6h-1.3zM84 13.1h1.3v1.8h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-mare"/></svg><b>MARE</b><small>SEA WAVES</small></button>
+            <button type="button" class="pad-suono natura" data-f="temporale" aria-pressed="false" aria-label="Ascolta temporale, dallo strumento THUNDERSTORM"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-temporale" d="M0 7.6h1.3v12.7h-1.3zM2 7.5h1.3v13.0h-1.3zM4 5.5h1.3v16.9h-1.3zM6 4.8h1.3v18.5h-1.3zM8 4.1h1.3v19.8h-1.3zM10 2.3h1.3v23.4h-1.3zM12 5.0h1.3v17.9h-1.3zM14 4.5h1.3v19.0h-1.3zM16 2.4h1.3v23.1h-1.3zM18 6.3h1.3v15.3h-1.3zM20 2.0h1.3v23.9h-1.3zM22 4.0h1.3v20.0h-1.3zM24 2.0h1.3v23.9h-1.3zM26 3.6h1.3v20.8h-1.3zM28 1.5h1.3v25.0h-1.3zM30 1.5h1.3v25.0h-1.3zM32 2.8h1.3v22.4h-1.3zM34 3.5h1.3v21.1h-1.3zM36 4.0h1.3v20.0h-1.3zM38 1.9h1.3v24.2h-1.3zM40 4.5h1.3v19.0h-1.3zM42 6.8h1.3v14.3h-1.3zM44 2.9h1.3v22.1h-1.3zM46 2.7h1.3v22.6h-1.3zM48 5.9h1.3v16.1h-1.3zM50 5.4h1.3v17.2h-1.3zM52 4.8h1.3v18.5h-1.3zM54 2.7h1.3v22.6h-1.3zM56 5.3h1.3v17.4h-1.3zM58 4.6h1.3v18.7h-1.3zM60 1.0h1.3v26.0h-1.3zM62 6.5h1.3v15.1h-1.3zM64 1.8h1.3v24.4h-1.3zM66 3.7h1.3v20.5h-1.3zM68 2.0h1.3v23.9h-1.3zM70 3.5h1.3v21.1h-1.3zM72 2.7h1.3v22.6h-1.3zM74 5.0h1.3v17.9h-1.3zM76 3.6h1.3v20.8h-1.3zM78 4.8h1.3v18.5h-1.3zM80 3.6h1.3v20.8h-1.3zM82 6.6h1.3v14.8h-1.3zM84 9.2h1.3v9.6h-1.3zM86 12.3h1.3v3.4h-1.3z"/><use class="corre" href="#o-temporale"/></svg><b>TEMPORALE</b><small>THUNDERSTORM</small></button>
+            <button type="button" class="pad-suono natura" data-f="camino" aria-pressed="false" aria-label="Ascolta camino, dallo strumento FIREPLACE"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-camino" d="M0 12.7h1.3v2.6h-1.3zM2 6.8h1.3v14.3h-1.3zM4 6.2h1.3v15.6h-1.3zM6 5.5h1.3v16.9h-1.3zM8 12.2h1.3v3.6h-1.3zM10 11.8h1.3v4.4h-1.3zM12 12.1h1.3v3.9h-1.3zM14 11.7h1.3v4.7h-1.3zM16 12.3h1.3v3.4h-1.3zM18 12.1h1.3v3.9h-1.3zM20 2.9h1.3v22.1h-1.3zM22 1.0h1.3v26.0h-1.3zM24 1.0h1.3v26.0h-1.3zM26 4.4h1.3v19.2h-1.3zM28 2.2h1.3v23.7h-1.3zM30 7.1h1.3v13.8h-1.3zM32 12.4h1.3v3.1h-1.3zM34 1.7h1.3v24.7h-1.3zM36 1.3h1.3v25.5h-1.3zM38 2.2h1.3v23.7h-1.3zM40 6.6h1.3v14.8h-1.3zM42 2.6h1.3v22.9h-1.3zM44 3.7h1.3v20.5h-1.3zM46 2.3h1.3v23.4h-1.3zM48 11.4h1.3v5.2h-1.3zM50 1.8h1.3v24.4h-1.3zM52 4.2h1.3v19.5h-1.3zM54 5.7h1.3v16.6h-1.3zM56 4.0h1.3v20.0h-1.3zM58 2.2h1.3v23.7h-1.3zM60 5.2h1.3v17.7h-1.3zM62 4.9h1.3v18.2h-1.3zM64 4.0h1.3v20.0h-1.3zM66 11.4h1.3v5.2h-1.3zM68 12.1h1.3v3.9h-1.3zM70 7.9h1.3v12.2h-1.3zM72 7.5h1.3v13.0h-1.3zM74 12.4h1.3v3.1h-1.3zM76 6.2h1.3v15.6h-1.3zM78 7.0h1.3v14.0h-1.3zM80 12.3h1.3v3.4h-1.3zM82 9.2h1.3v9.6h-1.3zM84 10.0h1.3v8.1h-1.3zM86 13.2h1.3v1.6h-1.3z"/><use class="corre" href="#o-camino"/></svg><b>CAMINO</b><small>FIREPLACE</small></button>
+            <button type="button" class="pad-suono natura" data-f="notte" aria-pressed="false" aria-label="Ascolta notte, dallo strumento NIGHT CAMP"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-notte" d="M0 7.8h1.3v12.5h-1.3zM2 4.8h1.3v18.5h-1.3zM4 3.3h1.3v21.3h-1.3zM6 3.6h1.3v20.8h-1.3zM8 3.1h1.3v21.8h-1.3zM10 2.9h1.3v22.1h-1.3zM12 3.6h1.3v20.8h-1.3zM14 3.3h1.3v21.3h-1.3zM16 4.6h1.3v18.7h-1.3zM18 5.4h1.3v17.2h-1.3zM20 3.5h1.3v21.1h-1.3zM22 4.6h1.3v18.7h-1.3zM24 5.3h1.3v17.4h-1.3zM26 2.0h1.3v23.9h-1.3zM28 3.1h1.3v21.8h-1.3zM30 2.4h1.3v23.1h-1.3zM32 2.9h1.3v22.1h-1.3zM34 4.1h1.3v19.8h-1.3zM36 1.7h1.3v24.7h-1.3zM38 1.1h1.3v25.7h-1.3zM40 1.3h1.3v25.5h-1.3zM42 1.7h1.3v24.7h-1.3zM44 3.2h1.3v21.6h-1.3zM46 2.0h1.3v23.9h-1.3zM48 8.0h1.3v12.0h-1.3zM50 2.7h1.3v22.6h-1.3zM52 2.3h1.3v23.4h-1.3zM54 5.7h1.3v16.6h-1.3zM56 2.9h1.3v22.1h-1.3zM58 2.8h1.3v22.4h-1.3zM60 5.8h1.3v16.4h-1.3zM62 3.7h1.3v20.5h-1.3zM64 1.1h1.3v25.7h-1.3zM66 3.5h1.3v21.1h-1.3zM68 1.0h1.3v26.0h-1.3zM70 1.3h1.3v25.5h-1.3zM72 2.7h1.3v22.6h-1.3zM74 1.4h1.3v25.2h-1.3zM76 1.1h1.3v25.7h-1.3zM78 3.3h1.3v21.3h-1.3zM80 3.3h1.3v21.3h-1.3zM82 6.5h1.3v15.1h-1.3zM84 9.7h1.3v8.6h-1.3zM86 12.6h1.3v2.9h-1.3z"/><use class="corre" href="#o-notte"/></svg><b>NOTTE</b><small>NIGHT CAMP</small></button>
+            <button type="button" class="pad-suono natura" data-f="usignolo" aria-pressed="false" aria-label="Ascolta usignolo, dallo strumento BIRDS KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-usignolo" d="M0 9.3h1.3v9.4h-1.3zM2 8.7h1.3v10.7h-1.3zM4 9.3h1.3v9.4h-1.3zM6 11.0h1.3v6.0h-1.3zM8 7.4h1.3v13.3h-1.3zM10 5.4h1.3v17.2h-1.3zM12 8.0h1.3v12.0h-1.3zM14 9.7h1.3v8.6h-1.3zM16 5.8h1.3v16.4h-1.3zM18 5.3h1.3v17.4h-1.3zM20 6.2h1.3v15.6h-1.3zM22 9.4h1.3v9.1h-1.3zM24 3.9h1.3v20.3h-1.3zM26 3.7h1.3v20.5h-1.3zM28 5.7h1.3v16.6h-1.3zM30 8.8h1.3v10.4h-1.3zM32 3.1h1.3v21.8h-1.3zM34 1.3h1.3v25.5h-1.3zM36 3.7h1.3v20.5h-1.3zM38 2.7h1.3v22.6h-1.3zM40 1.3h1.3v25.5h-1.3zM42 1.0h1.3v26.0h-1.3zM44 1.1h1.3v25.7h-1.3zM46 1.1h1.3v25.7h-1.3zM48 1.7h1.3v24.7h-1.3zM50 1.5h1.3v25.0h-1.3zM52 1.5h1.3v25.0h-1.3zM54 1.4h1.3v25.2h-1.3zM56 1.1h1.3v25.7h-1.3zM58 1.0h1.3v26.0h-1.3zM60 2.3h1.3v23.4h-1.3zM62 7.9h1.3v12.2h-1.3zM64 2.4h1.3v23.1h-1.3zM66 2.0h1.3v23.9h-1.3zM68 7.0h1.3v14.0h-1.3zM70 8.1h1.3v11.7h-1.3zM72 9.7h1.3v8.6h-1.3zM74 11.0h1.3v6.0h-1.3zM76 12.2h1.3v3.6h-1.3zM78 12.7h1.3v2.6h-1.3zM80 13.0h1.3v2.1h-1.3zM82 13.3h1.3v1.4h-1.3zM84 13.3h1.3v1.4h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-usignolo"/></svg><b>USIGNOLO</b><small>BIRDS KIT</small></button>
+            <button type="button" class="pad-suono cinema" data-f="campane" aria-pressed="false" aria-label="Ascolta campane, dallo strumento BELLS KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-campane" d="M0 3.2h1.3v21.6h-1.3zM2 5.0h1.3v17.9h-1.3zM4 4.1h1.3v19.8h-1.3zM6 4.9h1.3v18.2h-1.3zM8 3.5h1.3v21.1h-1.3zM10 4.4h1.3v19.2h-1.3zM12 4.0h1.3v20.0h-1.3zM14 4.8h1.3v18.5h-1.3zM16 4.5h1.3v19.0h-1.3zM18 2.4h1.3v23.1h-1.3zM20 2.4h1.3v23.1h-1.3zM22 1.7h1.3v24.7h-1.3zM24 2.4h1.3v23.1h-1.3zM26 3.5h1.3v21.1h-1.3zM28 4.4h1.3v19.2h-1.3zM30 3.7h1.3v20.5h-1.3zM32 3.2h1.3v21.6h-1.3zM34 1.4h1.3v25.2h-1.3zM36 1.0h1.3v26.0h-1.3zM38 2.8h1.3v22.4h-1.3zM40 2.7h1.3v22.6h-1.3zM42 3.3h1.3v21.3h-1.3zM44 2.8h1.3v22.4h-1.3zM46 4.1h1.3v19.8h-1.3zM48 4.4h1.3v19.2h-1.3zM50 4.6h1.3v18.7h-1.3zM52 5.5h1.3v16.9h-1.3zM54 6.3h1.3v15.3h-1.3zM56 6.8h1.3v14.3h-1.3zM58 7.0h1.3v14.0h-1.3zM60 7.9h1.3v12.2h-1.3zM62 7.4h1.3v13.3h-1.3zM64 8.5h1.3v10.9h-1.3zM66 8.7h1.3v10.7h-1.3zM68 9.3h1.3v9.4h-1.3zM70 9.7h1.3v8.6h-1.3zM72 10.0h1.3v8.1h-1.3zM74 9.8h1.3v8.3h-1.3zM76 10.2h1.3v7.5h-1.3zM78 10.5h1.3v7.0h-1.3zM80 10.6h1.3v6.8h-1.3zM82 10.9h1.3v6.2h-1.3zM84 11.0h1.3v6.0h-1.3zM86 11.5h1.3v4.9h-1.3z"/><use class="corre" href="#o-campane"/></svg><b>CAMPANE</b><small>BELLS KIT</small></button>
+            <button type="button" class="pad-suono cinema" data-f="trailer" aria-pressed="false" aria-label="Ascolta brivido, dallo strumento CINEMA HITS KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-trailer" d="M0 1.0h1.3v26.0h-1.3zM2 1.3h1.3v25.5h-1.3zM4 1.7h1.3v24.7h-1.3zM6 2.9h1.3v22.1h-1.3zM8 2.0h1.3v23.9h-1.3zM10 2.9h1.3v22.1h-1.3zM12 2.9h1.3v22.1h-1.3zM14 4.8h1.3v18.5h-1.3zM16 3.3h1.3v21.3h-1.3zM18 4.9h1.3v18.2h-1.3zM20 5.5h1.3v16.9h-1.3zM22 5.8h1.3v16.4h-1.3zM24 7.2h1.3v13.5h-1.3zM26 7.2h1.3v13.5h-1.3zM28 8.1h1.3v11.7h-1.3zM30 9.1h1.3v9.9h-1.3zM32 9.2h1.3v9.6h-1.3zM34 9.3h1.3v9.4h-1.3zM36 9.7h1.3v8.6h-1.3zM38 10.4h1.3v7.3h-1.3zM40 10.2h1.3v7.5h-1.3zM42 10.6h1.3v6.8h-1.3zM44 10.9h1.3v6.2h-1.3zM46 10.9h1.3v6.2h-1.3zM48 11.1h1.3v5.7h-1.3zM50 11.4h1.3v5.2h-1.3zM52 11.4h1.3v5.2h-1.3zM54 11.5h1.3v4.9h-1.3zM56 11.9h1.3v4.2h-1.3zM58 11.9h1.3v4.2h-1.3zM60 11.9h1.3v4.2h-1.3zM62 12.3h1.3v3.4h-1.3zM64 12.3h1.3v3.4h-1.3zM66 12.6h1.3v2.9h-1.3zM68 12.7h1.3v2.6h-1.3zM70 12.7h1.3v2.6h-1.3zM72 12.8h1.3v2.3h-1.3zM74 13.0h1.3v2.1h-1.3zM76 13.1h1.3v1.8h-1.3zM78 13.2h1.3v1.6h-1.3zM80 13.3h1.3v1.4h-1.3zM82 13.3h1.3v1.4h-1.3zM84 13.3h1.3v1.4h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-trailer"/></svg><b>BRIVIDO</b><small>CINEMA HITS KIT</small></button>
+            <button type="button" class="pad-suono cinema" data-f="portale" aria-pressed="false" aria-label="Ascolta portale, dallo strumento SPACE KIT"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-portale" d="M0 10.0h1.3v8.1h-1.3zM2 8.8h1.3v10.4h-1.3zM4 8.8h1.3v10.4h-1.3zM6 8.4h1.3v11.2h-1.3zM8 7.4h1.3v13.3h-1.3zM10 5.7h1.3v16.6h-1.3zM12 5.5h1.3v16.9h-1.3zM14 5.8h1.3v16.4h-1.3zM16 5.2h1.3v17.7h-1.3zM18 4.9h1.3v18.2h-1.3zM20 3.3h1.3v21.3h-1.3zM22 3.9h1.3v20.3h-1.3zM24 3.7h1.3v20.5h-1.3zM26 3.2h1.3v21.6h-1.3zM28 2.9h1.3v22.1h-1.3zM30 2.6h1.3v22.9h-1.3zM32 1.9h1.3v24.2h-1.3zM34 1.5h1.3v25.0h-1.3zM36 1.0h1.3v26.0h-1.3zM38 1.9h1.3v24.2h-1.3zM40 2.6h1.3v22.9h-1.3zM42 1.9h1.3v24.2h-1.3zM44 1.3h1.3v25.5h-1.3zM46 1.7h1.3v24.7h-1.3zM48 2.8h1.3v22.4h-1.3zM50 2.3h1.3v23.4h-1.3zM52 2.6h1.3v22.9h-1.3zM54 2.9h1.3v22.1h-1.3zM56 3.2h1.3v21.6h-1.3zM58 2.4h1.3v23.1h-1.3zM60 2.4h1.3v23.1h-1.3zM62 2.9h1.3v22.1h-1.3zM64 2.7h1.3v22.6h-1.3zM66 2.7h1.3v22.6h-1.3zM68 3.1h1.3v21.8h-1.3zM70 3.9h1.3v20.3h-1.3zM72 4.1h1.3v19.8h-1.3zM74 3.5h1.3v21.1h-1.3zM76 3.9h1.3v20.3h-1.3zM78 4.4h1.3v19.2h-1.3zM80 8.8h1.3v10.4h-1.3zM82 10.4h1.3v7.3h-1.3zM84 10.6h1.3v6.8h-1.3zM86 11.9h1.3v4.2h-1.3z"/><use class="corre" href="#o-portale"/></svg><b>PORTALE</b><small>SPACE KIT</small></button>
+          </div>
+        </article>
+        <p class="testo-muto suoni-nota">Ogni suono è registrato dall'app, così com'è. In piccolo, lo strumento dove lo trovi. Un altro tocco lo ferma.</p>
+        <article class="suoni-scheda sissy">
+          <div class="suoni-testo">
+            <div class="kicker">SISSY BELOU</div>
+            <h3>Una voce vera, dentro la tua musica</h3>
+            <p>Cori, sussurri, parole, versi delle sue poesie, una canzone: venti strumenti fatti con la sua voce, con quella di Urbano e con tutte e due insieme. Premi un tasto, e canta nella tua musica.</p>
+            <p class="testo-muto">Voce: Sissy Belou · Suoni di casa e percussioni: Urbano Blotta</p>
+          </div>
+          <img src="../img/it/database.jpg" width="1400" height="759" alt="Il DATABASE degli strumenti: a sinistra le 14 categorie della libreria, con SISSY BELOU aperta; al centro i suoi venti strumenti, da DUO CHOIR AAH in poi; a destra la scheda di SISSY MMM" loading="lazy" decoding="async">
+        </article>
+        <article class="suoni-scheda passo-nome">
+          <img src="../img/it/seq_suoni.jpg" width="1600" height="927" alt="La pagina 64-SEQ con i suoni di casa: su ogni step acceso c'è scritto il nome del suo suono, da PILLOW KICK a CASTANETS ROLL" loading="lazy" decoding="async">
+          <div class="suoni-testo">
+            <div class="kicker">64-SEQ · corsia SOUND</div>
+            <h3>Leggi il suono sul passo</h3>
+            <p>Quando uno strumento ha un suono diverso su ogni tasto, il sequencer te lo scrive: ogni passo porta il suo nome, e lo cambi trascinando il dito. Gli stessi nomi li leggi sui tasti.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="oscillatori" class="suoni oscillatori">
+    <div class="wrap">
+      <div class="kicker">DIGITAL OSCILLATORS · il cuore di UrbanSynth X</div>
+      <h2>Sotto il cofano, <span class="luce">quattro oscillatori.</span></h2>
+      <p class="intro">È qui che nasce il suono. Due oscillatori per INST 1, due per INST 2. Nessuna registrazione: ogni onda è calcolata nota per nota, mentre suoni. Da soli hanno la forza di un synth analogico. Sotto a uno strumento, alzati piano, lo fanno diventare enorme.</p>
+      <div class="osc-motori">
+        <figure class="ciano"><img src="../img/it/osc_l1.jpg" width="1200" height="448" alt="Il pannello DIGITAL OSCILLATORS con L1 acceso, in ciano: WAVE 1 su SUPERSAW, WAVE 2 su SINE un'ottava sotto, e i loro volumi" loading="lazy" decoding="async"><figcaption><b>OSC 1</b> I due di INST 1, in ciano</figcaption></figure>
+        <figure class="magenta"><img src="../img/it/osc_l2.jpg" width="1200" height="448" alt="Il pannello DIGITAL OSCILLATORS con L2 acceso, in magenta: WAVE 1 su SAW, WAVE 2 su PULSE un'ottava sotto con FINE a 6" loading="lazy" decoding="async"><figcaption><b>OSC 2</b> I due di INST 2, in magenta</figcaption></figure>
+      </div>
+      <div class="osc-numeri">
+        <div><b>5</b><span>onde insieme in ogni SUPERSAW</span></div>
+        <div><b>40</b><span>onde in un accordo di quattro note, con due SUPERSAW</span></div>
+        <div><b>320</b><span>onde nello stesso momento su iPhone e iPad, 480 sul Mac</span></div>
+        <div><b>0,01</b><span>centesimi di semitono: l'errore di intonazione, misurato su sei ottave</span></div>
+      </div>
+      <div class="suoni-griglia">
+        <article class="suoni-scheda" role="group" aria-label="Le quattro onde, da ascoltare">
+          <div class="suoni-testo">
+            <div class="kicker">Quattro onde</div>
+            <h3>Ognuna ha il suo carattere</h3>
+            <p>SUPERSAW è larga e piena: sono cinque onde insieme. SAW è brillante, la voce dei bassi e degli ottoni. PULSE è cava, e con SHAPE la stringi o la apri. SINE è pura: peso, e nient'altro.</p>
+          </div>
+          <div class="pad-griglia">
+            <button type="button" class="pad-suono ciano" data-f="osc_supersaw" aria-pressed="false" aria-label="Ascolta l'onda SUPERSAW"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-osc_supersaw" d="M0 12.6h1.4v2.1h-1.4zM2 10.8h1.4v4.0h-1.4zM4 9.0h1.4v5.7h-1.4zM6 8.1h1.4v6.6h-1.4zM8 13.3h1.4v1.4h-1.4zM10 12.1h1.4v2.6h-1.4zM12 13.3h1.4v9.9h-1.4zM14 13.3h1.4v11.3h-1.4zM16 13.3h1.4v9.2h-1.4zM18 13.3h1.4v7.1h-1.4zM20 13.3h1.4v5.0h-1.4zM22 13.3h1.4v3.0h-1.4zM24 13.3h1.4v1.4h-1.4zM26 12.4h1.4v2.3h-1.4zM28 10.5h1.4v4.2h-1.4zM30 8.6h1.4v6.1h-1.4zM32 7.5h1.4v7.2h-1.4zM34 13.3h1.4v1.4h-1.4zM36 11.6h1.4v3.1h-1.4zM38 9.9h1.4v4.8h-1.4zM40 12.0h1.4v2.7h-1.4zM42 13.3h1.4v1.4h-1.4zM44 12.6h1.4v2.1h-1.4zM46 10.8h1.4v4.0h-1.4zM48 9.0h1.4v5.7h-1.4zM50 7.6h1.4v7.1h-1.4zM52 13.3h1.4v1.4h-1.4zM54 12.1h1.4v2.6h-1.4zM56 13.3h1.4v13.2h-1.4zM58 13.3h1.4v11.2h-1.4zM60 13.3h1.4v9.1h-1.4zM62 13.3h1.4v7.1h-1.4zM64 13.3h1.4v5.0h-1.4zM66 13.3h1.4v3.0h-1.4zM68 13.3h1.4v1.4h-1.4zM70 12.4h1.4v2.3h-1.4zM72 10.4h1.4v4.3h-1.4zM74 8.6h1.4v6.1h-1.4zM76 7.0h1.4v7.7h-1.4zM78 13.3h1.4v1.4h-1.4zM80 11.6h1.4v3.1h-1.4zM82 9.9h1.4v4.8h-1.4zM84 13.3h1.4v1.4h-1.4zM86 13.3h1.4v1.4h-1.4z"/><use class="corre" href="#o-osc_supersaw"/></svg><b>SUPERSAW</b><small>CINQUE IN UNA</small></button>
+            <button type="button" class="pad-suono ciano" data-f="osc_saw" aria-pressed="false" aria-label="Ascolta l'onda SAW"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-osc_saw" d="M0 8.4h1.4v6.3h-1.4zM2 13.3h1.4v13.2h-1.4zM4 13.3h1.4v11.9h-1.4zM6 13.3h1.4v10.6h-1.4zM8 13.3h1.4v9.3h-1.4zM10 13.3h1.4v8.0h-1.4zM12 13.3h1.4v6.6h-1.4zM14 13.3h1.4v5.2h-1.4zM16 13.3h1.4v4.0h-1.4zM18 13.3h1.4v2.7h-1.4zM20 13.3h1.4v1.4h-1.4zM22 13.3h1.4v1.4h-1.4zM24 12.2h1.4v2.5h-1.4zM26 11.1h1.4v3.6h-1.4zM28 10.0h1.4v4.7h-1.4zM30 9.0h1.4v5.7h-1.4zM32 8.0h1.4v6.7h-1.4zM34 7.0h1.4v7.7h-1.4zM36 6.1h1.4v8.6h-1.4zM38 5.2h1.4v9.4h-1.4zM40 4.5h1.4v10.2h-1.4zM42 3.8h1.4v10.9h-1.4zM44 8.4h1.4v6.3h-1.4zM46 13.3h1.4v13.2h-1.4zM48 13.3h1.4v11.9h-1.4zM50 13.3h1.4v10.6h-1.4zM52 13.3h1.4v9.3h-1.4zM54 13.3h1.4v8.0h-1.4zM56 13.3h1.4v6.6h-1.4zM58 13.3h1.4v5.2h-1.4zM60 13.3h1.4v4.0h-1.4zM62 13.3h1.4v2.7h-1.4zM64 13.3h1.4v1.4h-1.4zM66 13.3h1.4v1.4h-1.4zM68 12.2h1.4v2.5h-1.4zM70 11.1h1.4v3.6h-1.4zM72 10.0h1.4v4.7h-1.4zM74 9.0h1.4v5.7h-1.4zM76 8.0h1.4v6.7h-1.4zM78 7.0h1.4v7.7h-1.4zM80 6.1h1.4v8.6h-1.4zM82 5.2h1.4v9.4h-1.4zM84 4.5h1.4v10.2h-1.4zM86 3.8h1.4v10.9h-1.4z"/><use class="corre" href="#o-osc_saw"/></svg><b>SAW</b><small>BRILLANTE</small></button>
+            <button type="button" class="pad-suono ciano" data-f="osc_pulse" aria-pressed="false" aria-label="Ascolta l'onda PULSE"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-osc_pulse" d="M0 1.5h1.4v13.2h-1.4zM2 1.9h1.4v12.8h-1.4zM4 2.2h1.4v12.4h-1.4zM6 2.6h1.4v12.1h-1.4zM8 3.0h1.4v11.7h-1.4zM10 3.4h1.4v11.3h-1.4zM12 3.6h1.4v11.1h-1.4zM14 4.0h1.4v10.7h-1.4zM16 4.4h1.4v10.3h-1.4zM18 4.6h1.4v10.1h-1.4zM20 6.2h1.4v8.4h-1.4zM22 13.3h1.4v13.1h-1.4zM24 13.3h1.4v12.7h-1.4zM26 13.3h1.4v12.3h-1.4zM28 13.3h1.4v11.9h-1.4zM30 13.3h1.4v11.7h-1.4zM32 13.3h1.4v11.3h-1.4zM34 13.3h1.4v11.1h-1.4zM36 13.3h1.4v10.7h-1.4zM38 13.3h1.4v10.4h-1.4zM40 13.3h1.4v10.1h-1.4zM42 13.3h1.4v8.3h-1.4zM44 1.5h1.4v13.2h-1.4zM46 2.0h1.4v12.7h-1.4zM48 2.4h1.4v12.3h-1.4zM50 2.6h1.4v12.1h-1.4zM52 3.0h1.4v11.7h-1.4zM54 3.4h1.4v11.3h-1.4zM56 3.6h1.4v11.1h-1.4zM58 4.0h1.4v10.7h-1.4zM60 4.4h1.4v10.3h-1.4zM62 4.6h1.4v10.1h-1.4zM64 6.4h1.4v8.3h-1.4zM66 13.3h1.4v13.1h-1.4zM68 13.3h1.4v12.8h-1.4zM70 13.3h1.4v12.3h-1.4zM72 13.3h1.4v11.9h-1.4zM74 13.3h1.4v11.7h-1.4zM76 13.3h1.4v11.3h-1.4zM78 13.3h1.4v11.1h-1.4zM80 13.3h1.4v10.7h-1.4zM82 13.3h1.4v10.4h-1.4zM84 13.3h1.4v10.1h-1.4zM86 13.3h1.4v8.3h-1.4z"/><use class="corre" href="#o-osc_pulse"/></svg><b>PULSE</b><small>CAVA</small></button>
+            <button type="button" class="pad-suono ciano" data-f="osc_sine" aria-pressed="false" aria-label="Ascolta l'onda SINE"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-osc_sine" d="M0 11.6h1.4v3.1h-1.4zM2 8.1h1.4v6.6h-1.4zM4 5.1h1.4v9.6h-1.4zM6 3.0h1.4v11.7h-1.4zM8 1.8h1.4v12.9h-1.4zM10 1.5h1.4v13.2h-1.4zM12 2.1h1.4v12.6h-1.4zM14 3.6h1.4v11.1h-1.4zM16 6.0h1.4v8.7h-1.4zM18 9.0h1.4v5.7h-1.4zM20 12.6h1.4v2.1h-1.4zM22 13.3h1.4v3.1h-1.4zM24 13.3h1.4v6.6h-1.4zM26 13.3h1.4v9.6h-1.4zM28 13.3h1.4v11.7h-1.4zM30 13.3h1.4v12.8h-1.4zM32 13.3h1.4v13.1h-1.4zM34 13.3h1.4v12.6h-1.4zM36 13.3h1.4v11.1h-1.4zM38 13.3h1.4v8.8h-1.4zM40 13.3h1.4v5.7h-1.4zM42 13.3h1.4v2.2h-1.4zM44 11.6h1.4v3.1h-1.4zM46 8.1h1.4v6.6h-1.4zM48 5.1h1.4v9.6h-1.4zM50 3.0h1.4v11.7h-1.4zM52 1.8h1.4v12.9h-1.4zM54 1.5h1.4v13.2h-1.4zM56 2.1h1.4v12.6h-1.4zM58 3.6h1.4v11.1h-1.4zM60 6.0h1.4v8.7h-1.4zM62 9.0h1.4v5.7h-1.4zM64 12.6h1.4v2.1h-1.4zM66 13.3h1.4v3.1h-1.4zM68 13.3h1.4v6.6h-1.4zM70 13.3h1.4v9.6h-1.4zM72 13.3h1.4v11.7h-1.4zM74 13.3h1.4v12.8h-1.4zM76 13.3h1.4v13.2h-1.4zM78 13.3h1.4v12.6h-1.4zM80 13.3h1.4v11.1h-1.4zM82 13.3h1.4v8.8h-1.4zM84 13.3h1.4v5.7h-1.4zM86 13.3h1.4v2.2h-1.4z"/><use class="corre" href="#o-osc_sine"/></svg><b>SINE</b><small>PURA</small></button>
+          </div>
+        </article>
+        <article class="suoni-scheda" role="group" aria-label="Due oscillatori insieme, da ascoltare">
+          <div class="suoni-testo">
+            <div class="kicker">Due alla volta</div>
+            <h3>Insieme fanno tutto il resto</h3>
+            <p>Mescoli le due onde, ne porti una un'ottava sotto, le scordi di un soffio con FINE. Con SYNC 2&gt;1 la seconda si aggancia alla prima, e nasce il lead dei grandi classici. Con la MOD MATRIX un'onda diventa l'altra mentre la nota suona.</p>
+          </div>
+          <div class="pad-griglia">
+            <button type="button" class="pad-suono magenta" data-f="osc_basso" aria-pressed="false" aria-label="Ascolta un basso: SAW e, un'ottava sotto, SINE"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-osc_basso" d="M0 4.1h1.3v19.8h-1.3zM2 4.5h1.3v19.0h-1.3zM4 4.2h1.3v19.5h-1.3zM6 4.5h1.3v19.0h-1.3zM8 5.5h1.3v16.9h-1.3zM10 3.5h1.3v21.1h-1.3zM12 4.2h1.3v19.5h-1.3zM14 5.2h1.3v17.7h-1.3zM16 1.9h1.3v24.2h-1.3zM18 5.2h1.3v17.7h-1.3zM20 2.6h1.3v22.9h-1.3zM22 2.8h1.3v22.4h-1.3zM24 3.6h1.3v20.8h-1.3zM26 4.2h1.3v19.5h-1.3zM28 5.9h1.3v16.1h-1.3zM30 6.3h1.3v15.3h-1.3zM32 3.7h1.3v20.5h-1.3zM34 4.1h1.3v19.8h-1.3zM36 4.6h1.3v18.7h-1.3zM38 1.0h1.3v26.0h-1.3zM40 3.3h1.3v21.3h-1.3zM42 4.0h1.3v20.0h-1.3zM44 2.4h1.3v23.1h-1.3zM46 3.6h1.3v20.8h-1.3zM48 4.0h1.3v20.0h-1.3zM50 4.4h1.3v19.2h-1.3zM52 4.5h1.3v19.0h-1.3zM54 4.6h1.3v18.7h-1.3zM56 4.6h1.3v18.7h-1.3zM58 4.6h1.3v18.7h-1.3zM60 4.8h1.3v18.5h-1.3zM62 4.8h1.3v18.5h-1.3zM64 4.8h1.3v18.5h-1.3zM66 4.8h1.3v18.5h-1.3zM68 4.8h1.3v18.5h-1.3zM70 4.8h1.3v18.5h-1.3zM72 5.7h1.3v16.6h-1.3zM74 8.0h1.3v12.0h-1.3zM76 10.0h1.3v8.1h-1.3zM78 11.0h1.3v6.0h-1.3zM80 11.9h1.3v4.2h-1.3zM82 12.6h1.3v2.9h-1.3zM84 13.0h1.3v2.1h-1.3zM86 13.3h1.3v1.4h-1.3z"/><use class="corre" href="#o-osc_basso"/></svg><b>BASSO</b><small>SAW + SINE</small></button>
+            <button type="button" class="pad-suono magenta" data-f="osc_lead" aria-pressed="false" aria-label="Ascolta un lead con SYNC 2&gt;1"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-osc_lead" d="M0 4.4h1.3v19.2h-1.3zM2 2.6h1.3v22.9h-1.3zM4 2.8h1.3v22.4h-1.3zM6 2.7h1.3v22.6h-1.3zM8 2.9h1.3v22.1h-1.3zM10 2.6h1.3v22.9h-1.3zM12 2.0h1.3v23.9h-1.3zM14 1.3h1.3v25.5h-1.3zM16 2.7h1.3v22.6h-1.3zM18 2.8h1.3v22.4h-1.3zM20 2.4h1.3v23.1h-1.3zM22 1.7h1.3v24.7h-1.3zM24 2.4h1.3v23.1h-1.3zM26 1.0h1.3v26.0h-1.3zM28 1.0h1.3v26.0h-1.3zM30 1.1h1.3v25.7h-1.3zM32 2.0h1.3v23.9h-1.3zM34 2.3h1.3v23.4h-1.3zM36 1.3h1.3v25.5h-1.3zM38 1.3h1.3v25.5h-1.3zM40 1.8h1.3v24.4h-1.3zM42 2.7h1.3v22.6h-1.3zM44 3.1h1.3v21.8h-1.3zM46 2.7h1.3v22.6h-1.3zM48 2.7h1.3v22.6h-1.3zM50 3.2h1.3v21.6h-1.3zM52 2.8h1.3v22.4h-1.3zM54 3.2h1.3v21.6h-1.3zM56 3.6h1.3v20.8h-1.3zM58 4.1h1.3v19.8h-1.3zM60 4.4h1.3v19.2h-1.3zM62 4.2h1.3v19.5h-1.3zM64 4.1h1.3v19.8h-1.3zM66 5.9h1.3v16.1h-1.3zM68 6.8h1.3v14.3h-1.3zM70 7.0h1.3v14.0h-1.3zM72 6.7h1.3v14.6h-1.3zM74 8.5h1.3v10.9h-1.3zM76 8.5h1.3v10.9h-1.3zM78 8.9h1.3v10.1h-1.3zM80 9.3h1.3v9.4h-1.3zM82 10.6h1.3v6.8h-1.3zM84 10.9h1.3v6.2h-1.3zM86 11.1h1.3v5.7h-1.3z"/><use class="corre" href="#o-osc_lead"/></svg><b>LEAD</b><small>SYNC 2&gt;1</small></button>
+            <button type="button" class="pad-suono magenta" data-f="osc_tappeto" aria-pressed="false" aria-label="Ascolta un pad fatto con due SUPERSAW"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-osc_tappeto" d="M0 8.3h1.3v11.4h-1.3zM2 5.0h1.3v17.9h-1.3zM4 4.0h1.3v20.0h-1.3zM6 3.3h1.3v21.3h-1.3zM8 3.1h1.3v21.8h-1.3zM10 4.4h1.3v19.2h-1.3zM12 3.5h1.3v21.1h-1.3zM14 3.6h1.3v20.8h-1.3zM16 1.0h1.3v26.0h-1.3zM18 2.7h1.3v22.6h-1.3zM20 2.2h1.3v23.7h-1.3zM22 3.5h1.3v21.1h-1.3zM24 3.7h1.3v20.5h-1.3zM26 3.5h1.3v21.1h-1.3zM28 2.0h1.3v23.9h-1.3zM30 3.2h1.3v21.6h-1.3zM32 3.3h1.3v21.3h-1.3zM34 2.7h1.3v22.6h-1.3zM36 1.7h1.3v24.7h-1.3zM38 4.0h1.3v20.0h-1.3zM40 4.4h1.3v19.2h-1.3zM42 4.1h1.3v19.8h-1.3zM44 3.6h1.3v20.8h-1.3zM46 2.7h1.3v22.6h-1.3zM48 3.7h1.3v20.5h-1.3zM50 1.8h1.3v24.4h-1.3zM52 2.4h1.3v23.1h-1.3zM54 2.8h1.3v22.4h-1.3zM56 3.7h1.3v20.5h-1.3zM58 4.9h1.3v18.2h-1.3zM60 3.9h1.3v20.3h-1.3zM62 4.9h1.3v18.2h-1.3zM64 5.8h1.3v16.4h-1.3zM66 5.7h1.3v16.6h-1.3zM68 5.3h1.3v17.4h-1.3zM70 5.4h1.3v17.2h-1.3zM72 6.6h1.3v14.8h-1.3zM74 6.7h1.3v14.6h-1.3zM76 7.2h1.3v13.5h-1.3zM78 6.8h1.3v14.3h-1.3zM80 7.0h1.3v14.0h-1.3zM82 8.1h1.3v11.7h-1.3zM84 8.4h1.3v11.2h-1.3zM86 8.4h1.3v11.2h-1.3z"/><use class="corre" href="#o-osc_tappeto"/></svg><b>PAD</b><small>DUE SUPERSAW</small></button>
+            <button type="button" class="pad-suono magenta" data-f="osc_morph" aria-pressed="false" aria-label="Ascolta un'onda che da SUPERSAW diventa SINE mentre la nota suona"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-osc_morph" d="M0 7.2h1.3v13.5h-1.3zM2 7.6h1.3v12.7h-1.3zM4 7.2h1.3v13.5h-1.3zM6 8.1h1.3v11.7h-1.3zM8 6.7h1.3v14.6h-1.3zM10 7.2h1.3v13.5h-1.3zM12 7.5h1.3v13.0h-1.3zM14 7.0h1.3v14.0h-1.3zM16 6.5h1.3v15.1h-1.3zM18 7.0h1.3v14.0h-1.3zM20 6.5h1.3v15.1h-1.3zM22 5.3h1.3v17.4h-1.3zM24 5.2h1.3v17.7h-1.3zM26 5.8h1.3v16.4h-1.3zM28 5.2h1.3v17.7h-1.3zM30 6.1h1.3v15.9h-1.3zM32 4.6h1.3v18.7h-1.3zM34 3.2h1.3v21.6h-1.3zM36 1.9h1.3v24.2h-1.3zM38 1.0h1.3v26.0h-1.3zM40 1.3h1.3v25.5h-1.3zM42 1.3h1.3v25.5h-1.3zM44 1.8h1.3v24.4h-1.3zM46 2.7h1.3v22.6h-1.3zM48 3.5h1.3v21.1h-1.3zM50 4.8h1.3v18.5h-1.3zM52 4.0h1.3v20.0h-1.3zM54 3.7h1.3v20.5h-1.3zM56 3.7h1.3v20.5h-1.3zM58 4.5h1.3v19.0h-1.3zM60 3.2h1.3v21.6h-1.3zM62 2.6h1.3v22.9h-1.3zM64 2.3h1.3v23.4h-1.3zM66 3.2h1.3v21.6h-1.3zM68 4.6h1.3v18.7h-1.3zM70 3.6h1.3v20.8h-1.3zM72 3.2h1.3v21.6h-1.3zM74 3.2h1.3v21.6h-1.3zM76 3.6h1.3v20.8h-1.3zM78 5.3h1.3v17.4h-1.3zM80 5.2h1.3v17.7h-1.3zM82 5.0h1.3v17.9h-1.3zM84 6.5h1.3v15.1h-1.3zM86 6.6h1.3v14.8h-1.3z"/><use class="corre" href="#o-osc_morph"/></svg><b>MORPH</b><small>DA SUPERSAW A SINE</small></button>
+          </div>
+        </article>
+        <article class="suoni-scheda riga" role="group" aria-label="Lo stesso strumento, da solo e coi suoi oscillatori">
+          <div class="suoni-testo">
+            <div class="kicker">Sotto a uno strumento</div>
+            <h3>È sempre lui. Ma riempie la stanza.</h3>
+            <p>Prendi i violini e alza piano i loro due oscillatori: una SUPERSAW larga, una SINE un'ottava sotto. Lo strumento resta vero, il suono diventa grande.</p>
+          </div>
+          <div class="pad-griglia due">
+            <button type="button" class="pad-suono oro" data-f="osc_violini" aria-pressed="false" aria-label="Ascolta i violini da soli"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-osc_violini" d="M0 7.8h1.3v12.5h-1.3zM2 6.3h1.3v15.3h-1.3zM4 4.6h1.3v18.7h-1.3zM6 2.8h1.3v22.4h-1.3zM8 4.6h1.3v18.7h-1.3zM10 4.9h1.3v18.2h-1.3zM12 3.5h1.3v21.1h-1.3zM14 2.3h1.3v23.4h-1.3zM16 3.2h1.3v21.6h-1.3zM18 3.7h1.3v20.5h-1.3zM20 1.8h1.3v24.4h-1.3zM22 2.6h1.3v22.9h-1.3zM24 1.8h1.3v24.4h-1.3zM26 1.8h1.3v24.4h-1.3zM28 2.4h1.3v23.1h-1.3zM30 3.5h1.3v21.1h-1.3zM32 3.2h1.3v21.6h-1.3zM34 3.3h1.3v21.3h-1.3zM36 3.5h1.3v21.1h-1.3zM38 2.9h1.3v22.1h-1.3zM40 1.9h1.3v24.2h-1.3zM42 2.2h1.3v23.7h-1.3zM44 1.0h1.3v26.0h-1.3zM46 2.8h1.3v22.4h-1.3zM48 1.8h1.3v24.4h-1.3zM50 2.7h1.3v22.6h-1.3zM52 1.8h1.3v24.4h-1.3zM54 2.0h1.3v23.9h-1.3zM56 2.2h1.3v23.7h-1.3zM58 3.2h1.3v21.6h-1.3zM60 3.7h1.3v20.5h-1.3zM62 4.8h1.3v18.5h-1.3zM64 6.6h1.3v14.8h-1.3zM66 5.9h1.3v16.1h-1.3zM68 8.8h1.3v10.4h-1.3zM70 9.3h1.3v9.4h-1.3zM72 10.2h1.3v7.5h-1.3zM74 10.2h1.3v7.5h-1.3zM76 10.8h1.3v6.5h-1.3zM78 11.5h1.3v4.9h-1.3zM80 11.5h1.3v4.9h-1.3zM82 12.1h1.3v3.9h-1.3zM84 12.3h1.3v3.4h-1.3zM86 12.7h1.3v2.6h-1.3z"/><use class="corre" href="#o-osc_violini"/></svg><b>VIOLINI</b><small>DA SOLI</small></button>
+            <button type="button" class="pad-suono oro" data-f="osc_violini_due" aria-pressed="false" aria-label="Ascolta gli stessi violini coi loro due oscillatori sotto"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-osc_violini_due" d="M0 3.6h1.3v20.8h-1.3zM2 3.1h1.3v21.8h-1.3zM4 3.9h1.3v20.3h-1.3zM6 2.8h1.3v22.4h-1.3zM8 2.9h1.3v22.1h-1.3zM10 3.7h1.3v20.5h-1.3zM12 2.2h1.3v23.7h-1.3zM14 2.2h1.3v23.7h-1.3zM16 2.6h1.3v22.9h-1.3zM18 2.2h1.3v23.7h-1.3zM20 1.0h1.3v26.0h-1.3zM22 2.7h1.3v22.6h-1.3zM24 2.9h1.3v22.1h-1.3zM26 2.9h1.3v22.1h-1.3zM28 2.7h1.3v22.6h-1.3zM30 2.8h1.3v22.4h-1.3zM32 2.8h1.3v22.4h-1.3zM34 1.9h1.3v24.2h-1.3zM36 1.9h1.3v24.2h-1.3zM38 2.7h1.3v22.6h-1.3zM40 1.9h1.3v24.2h-1.3zM42 1.1h1.3v25.7h-1.3zM44 1.5h1.3v25.0h-1.3zM46 2.8h1.3v22.4h-1.3zM48 2.3h1.3v23.4h-1.3zM50 2.9h1.3v22.1h-1.3zM52 2.6h1.3v22.9h-1.3zM54 2.6h1.3v22.9h-1.3zM56 2.3h1.3v23.4h-1.3zM58 2.9h1.3v22.1h-1.3zM60 3.6h1.3v20.8h-1.3zM62 5.2h1.3v17.7h-1.3zM64 7.0h1.3v14.0h-1.3zM66 7.6h1.3v12.7h-1.3zM68 9.2h1.3v9.6h-1.3zM70 9.2h1.3v9.6h-1.3zM72 10.2h1.3v7.5h-1.3zM74 10.8h1.3v6.5h-1.3zM76 11.3h1.3v5.5h-1.3zM78 11.7h1.3v4.7h-1.3zM80 11.8h1.3v4.4h-1.3zM82 12.1h1.3v3.9h-1.3zM84 12.4h1.3v3.1h-1.3zM86 12.8h1.3v2.3h-1.3z"/><use class="corre" href="#o-osc_violini_due"/></svg><b>VIOLINI + OSC</b><small>COI LORO DUE</small></button>
+          </div>
+        </article>
+        <p class="testo-muto suoni-nota">Suoni registrati dall'app. Un altro tocco li ferma.</p>
+      </div>
+      <div class="seq-punti">
+        <article class="punto"><h3>L1, L2, HYB</h3><p>L1 regola i due di INST 1, L2 i due di INST 2, HYB tutti e quattro insieme. Il colore ti dice sempre su chi hai le mani.</p></article>
+        <article class="punto"><h3>PITCH e FINE</h3><p>Ogni oscillatore sale o scende di due ottave, a semitoni. FINE sposta il secondo di pochi centesimi, e il suono diventa spesso e vivo.</p></article>
+        <article class="punto"><h3>SYNC 2&gt;1</h3><p>Il secondo oscillatore riparte insieme al primo, a ogni giro dell'onda. Giri il suo PITCH e il timbro si apre e taglia, mentre la nota resta al suo posto.</p></article>
+        <article class="punto"><h3>Dentro il filtro, o liberi</h3><p>Passano nel filtro a 4 poli del loro strumento, con DRIVE, inviluppi, LFO e GLIDE. Con OSC FREE tengono il loro timbro, mentre il filtro si muove su tutto il resto.</p></article>
+        <article class="punto"><h3>Ognuno per la sua strada</h3><p>OSC 1 e OSC 2 hanno ciascuno il suo equalizzatore, il suo MOVE, la sua ORBIT, il suo URBAN AMP 12, e un canale nel MIXER con MUTE e SOLO.</p></article>
+        <article class="punto"><h3>Si muovono da soli</h3><p>Onda, larghezza, altezza, volume: con la MOD MATRIX ogni manopola segue un LFO, un inviluppo o la forza delle tue dita.</p></article>
+      </div>
     </div>
   </section>
 
@@ -203,7 +334,7 @@
           <img data-foto="drum" src="../img/it/seq_faccia_drum.jpg" width="1600" height="927" alt="La faccia DRUM del 64-SEQ: sopra gli step gli 8 strumenti, da KICK a CLAP, ognuno del suo colore; qui è scelto il KICK, con i suoi 64 step e i colpi in rosso" loading="lazy" decoding="async">
         </div>
         <div class="facce-testo" aria-live="polite">
-          <p data-testo="inst1"><b class="t-ciano">INSTRUMENT 1</b>, in ciano: la sequenza della prima voce del preset. 64 step, ognuno con le sue corsie: GATE, VEL, PITCH, OCT, CUTOFF e RES. ROOT e SCALE scelgono tonalità e scala, LOAD MIDI carica un file e il MIDI FEDELE lo suona esattamente com'è.</p>
+          <p data-testo="inst1"><b class="t-ciano">INSTRUMENT 1</b>, in ciano: la sequenza della prima voce del preset. 64 step, ognuno con dodici corsie: GATE, VEL, PITCH, OCT, CUTOFF, RES, gli inviluppi, DRIVE e KEYTRK. ROOT e SCALE scelgono tonalità e scala, LOAD MIDI carica un file e il MIDI FEDELE lo suona esattamente com'è.</p>
           <p data-testo="inst2" hidden><b class="t-magenta">INSTRUMENT 2</b>, in magenta: la seconda voce, con una sequenza tutta sua. Un basso sotto un arpeggio, una risposta, un contrappunto: le due voci si intrecciano a tempo.</p>
           <p data-testo="drum" hidden><b class="t-arancio">DRUM</b>, in arancio: la batteria. In alto gli 8 strumenti, KICK, DRUM 1, DRUM 2, MULTI, SNARE, HI-HAT 1, HI-HAT 2 e CLAP, ognuno con i suoi 64 step: 512 step in ogni banco. In basso DRUM LAB e le quattro macchine.</p>
         </div>
@@ -243,6 +374,55 @@
       </figure>
 
       <p class="seq-live"><b>Per chi suona dal vivo.</b> Sulla schermata principale M1, M2 e M3 spengono e riaccendono una traccia a tempo, e con MIDI MAP i tasti del 64-SEQ si comandano da un controller. Sul Mac, DRAG MIDI e DRAG WAV portano la sequenza dritta nel tuo programma musicale; su iPhone e iPad gli stessi tasti si chiamano SHARE.</p>
+    </div>
+  </section>
+
+  <section id="gate-keys" class="suoni gatekeys">
+    <div class="wrap">
+      <div class="kicker">GATE KEYS · tocca e ascolta</div>
+      <h2>Tieni un accordo. <span class="luce">Diventa ritmo.</span></h2>
+      <p class="intro">Accendi GATE KEYS, e quello che suoni tu si taglia a tempo da solo, preciso sulla musica. Tu tieni i tasti, lui fa il ritmo. Vale per i tasti sullo schermo, per la tua tastiera MIDI e per l'arpeggiatore.</p>
+      <div class="suoni-griglia">
+        <article class="suoni-scheda riga" role="group" aria-label="Lo stesso accordo, senza e con GATE KEYS">
+          <div class="suoni-testo">
+            <div class="kicker">Lo stesso accordo</div>
+            <h3>Quattro volte. Le dita non si muovono.</h3>
+            <p>RATE, nella pagina 64-SEQ, dice quanti tagli; GATE quanto sono corti. Aggiungi MOTION, e il filtro si apre e si richiude insieme.</p>
+          </div>
+          <div class="pad-griglia">
+            <button type="button" class="pad-suono ciano" data-f="gate_tenuto" aria-pressed="false" aria-label="Ascolta l'accordo tenuto, senza GATE KEYS"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-gate_tenuto" d="M0.0 8.4L0.5 7.5L1.0 7.0L1.5 5.4L2.0 3.9L2.5 3.2L3.0 2.9L3.5 3.7L4.0 4.4L4.5 3.2L5.0 2.3L5.5 1.5L6.0 1.5L6.5 2.2L7.0 2.9L7.5 3.1L8.0 3.7L8.5 4.1L9.1 3.9L9.6 2.4L10.1 1.3L10.6 2.0L11.1 1.9L11.6 1.9L12.1 1.4L12.6 1.7L13.1 2.6L13.6 3.5L14.1 3.5L14.6 3.9L15.1 4.8L15.6 4.8L16.1 4.4L16.6 3.3L17.1 3.7L17.6 2.8L18.1 2.7L18.6 3.5L19.1 4.0L19.6 4.0L20.1 3.6L20.6 3.3L21.1 2.9L21.6 2.9L22.1 3.2L22.6 3.2L23.1 3.6L23.6 3.9L24.1 3.1L24.6 2.9L25.1 2.6L25.6 1.8L26.1 1.9L26.7 2.8L27.2 3.5L27.7 4.4L28.2 4.8L28.7 3.9L29.2 3.1L29.7 3.1L30.2 2.7L30.7 2.7L31.2 2.6L31.7 1.4L32.2 1.0L32.7 2.6L33.2 3.5L33.7 2.9L34.2 2.8L34.7 3.7L35.2 3.9L35.7 3.6L36.2 2.6L36.7 2.7L37.2 2.3L37.7 2.7L38.2 3.1L38.7 2.8L39.2 2.2L39.7 2.3L40.2 3.3L40.7 3.9L41.2 4.5L41.7 4.9L42.2 3.5L42.7 1.8L43.2 2.0L43.7 2.4L44.3 2.8L44.8 2.7L45.3 2.8L45.8 3.3L46.3 3.2L46.8 3.3L47.3 3.6L47.8 4.2L48.3 4.5L48.8 3.7L49.3 4.0L49.8 3.3L50.3 2.9L50.8 2.8L51.3 2.8L51.8 2.7L52.3 2.3L52.8 2.2L53.3 1.4L53.8 2.3L54.3 2.7L54.8 3.1L55.3 3.1L55.8 3.1L56.3 3.5L56.8 3.1L57.3 4.0L57.8 4.4L58.3 4.4L58.8 4.5L59.3 4.4L59.8 4.0L60.3 4.1L60.8 4.4L61.3 4.1L61.9 3.7L62.4 3.6L62.9 3.2L63.4 2.6L63.9 2.3L64.4 2.3L64.9 2.4L65.4 1.9L65.9 2.4L66.4 3.1L66.9 2.9L67.4 3.3L67.9 3.3L68.4 2.6L68.9 2.6L69.4 2.6L69.9 3.3L70.4 3.9L70.9 4.4L71.4 3.3L71.9 3.6L72.4 4.1L72.9 4.4L73.4 4.4L73.9 4.2L74.4 4.1L74.9 3.7L75.4 4.1L75.9 4.4L76.4 4.4L76.9 4.9L77.4 4.9L77.9 5.0L78.4 5.9L78.9 6.5L79.5 6.8L80.0 6.7L80.5 6.6L81.0 6.8L81.5 7.0L82.0 7.0L82.5 6.7L83.0 5.8L83.5 5.9L84.0 6.3L84.5 7.8L85.0 8.1L85.5 8.1L86.0 8.1L86.5 8.5L87.0 9.8L87.5 11.5L88.0 13.3L88.0 14.7L87.5 16.5L87.0 18.2L86.5 19.5L86.0 19.9L85.5 19.9L85.0 19.9L84.5 20.2L84.0 21.7L83.5 22.1L83.0 22.2L82.5 21.3L82.0 21.0L81.5 21.0L81.0 21.1L80.5 21.4L80.0 21.3L79.5 21.1L78.9 21.5L78.4 22.1L77.9 23.0L77.4 23.1L76.9 23.1L76.4 23.6L75.9 23.6L75.4 23.9L74.9 24.3L74.4 23.9L73.9 23.8L73.4 23.6L72.9 23.6L72.4 23.9L71.9 24.4L71.4 24.7L70.9 23.6L70.4 24.1L69.9 24.7L69.4 25.4L68.9 25.4L68.4 25.4L67.9 24.7L67.4 24.7L66.9 25.1L66.4 24.9L65.9 25.6L65.4 26.1L64.9 25.6L64.4 25.7L63.9 25.7L63.4 25.4L62.9 24.8L62.4 24.4L61.9 24.3L61.3 23.9L60.8 23.6L60.3 23.9L59.8 24.0L59.3 23.6L58.8 23.5L58.3 23.6L57.8 23.6L57.3 24.0L56.8 24.9L56.3 24.5L55.8 24.9L55.3 24.9L54.8 24.9L54.3 25.3L53.8 25.7L53.3 26.6L52.8 25.8L52.3 25.7L51.8 25.3L51.3 25.2L50.8 25.2L50.3 25.1L49.8 24.7L49.3 24.0L48.8 24.3L48.3 23.5L47.8 23.8L47.3 24.4L46.8 24.7L46.3 24.8L45.8 24.7L45.3 25.2L44.8 25.3L44.3 25.2L43.7 25.6L43.2 26.0L42.7 26.2L42.2 24.5L41.7 23.1L41.2 23.5L40.7 24.1L40.2 24.7L39.7 25.7L39.2 25.8L38.7 25.2L38.2 24.9L37.7 25.3L37.2 25.7L36.7 25.3L36.2 25.4L35.7 24.4L35.2 24.1L34.7 24.3L34.2 25.2L33.7 25.1L33.2 24.5L32.7 25.4L32.2 27.0L31.7 26.6L31.2 25.4L30.7 25.3L30.2 25.3L29.7 24.9L29.2 24.9L28.7 24.1L28.2 23.2L27.7 23.6L27.2 24.5L26.7 25.2L26.1 26.1L25.6 26.2L25.1 25.4L24.6 25.1L24.1 24.9L23.6 24.1L23.1 24.4L22.6 24.8L22.1 24.8L21.6 25.1L21.1 25.1L20.6 24.7L20.1 24.4L19.6 24.0L19.1 24.0L18.6 24.5L18.1 25.3L17.6 25.2L17.1 24.3L16.6 24.7L16.1 23.6L15.6 23.2L15.1 23.2L14.6 24.1L14.1 24.5L13.6 24.5L13.1 25.4L12.6 26.4L12.1 26.6L11.6 26.1L11.1 26.1L10.6 26.0L10.1 26.7L9.6 25.6L9.1 24.1L8.5 23.9L8.0 24.3L7.5 24.9L7.0 25.1L6.5 25.8L6.0 26.5L5.5 26.5L5.0 25.7L4.5 24.8L4.0 23.6L3.5 24.3L3.0 25.1L2.5 24.8L2.0 24.1L1.5 22.6L1.0 21.0L0.5 20.5L0.0 19.6z"/><use class="corre" href="#o-gate_tenuto"/></svg><b>TENUTO</b><small>GATE KEYS SPENTO</small></button>
+            <button type="button" class="pad-suono arancio" data-f="gate_ottavi" aria-pressed="false" aria-label="Ascolta lo stesso accordo con GATE KEYS a ottavi"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-gate_ottavi" d="M0.0 8.1L0.5 7.2L1.0 6.6L1.5 5.0L2.0 3.7L2.5 7.5L3.0 9.2L3.5 9.4L4.0 10.0L4.5 6.2L5.0 2.0L5.5 1.4L6.0 1.5L6.5 1.9L7.0 6.6L7.5 9.1L8.0 9.6L8.5 10.0L9.1 6.7L9.6 2.2L10.1 1.0L10.6 1.7L11.1 1.5L11.6 5.2L12.1 8.4L12.6 9.1L13.1 9.2L13.6 8.0L14.1 3.3L14.6 3.3L15.1 4.1L15.6 4.4L16.1 6.5L16.6 8.9L17.1 9.6L17.6 9.7L18.1 8.4L18.6 3.3L19.1 3.5L19.6 3.6L20.1 3.3L20.6 4.6L21.1 8.1L21.6 8.9L22.1 9.6L22.6 9.4L23.1 4.0L23.6 3.7L24.1 3.1L24.6 2.7L25.1 3.5L25.6 8.1L26.1 9.3L26.7 9.2L27.2 9.2L27.7 5.2L28.2 4.4L28.7 3.6L29.2 2.7L29.7 3.2L30.2 7.6L30.7 9.2L31.2 9.4L31.7 9.8L32.2 4.4L32.7 2.9L33.2 3.3L33.7 2.4L34.2 2.9L34.7 7.9L35.2 8.9L35.7 9.3L36.2 9.6L36.7 5.7L37.2 2.0L37.7 2.2L38.2 2.6L38.7 2.4L39.2 5.9L39.7 9.1L40.2 9.7L40.7 9.4L41.2 7.6L41.7 4.5L42.2 3.2L42.7 1.5L43.2 1.5L43.7 5.3L44.3 8.1L44.8 9.2L45.3 9.3L45.8 7.9L46.3 2.9L46.8 3.6L47.3 3.9L47.8 3.9L48.3 6.2L48.8 9.3L49.3 9.2L49.8 9.4L50.3 9.1L50.8 2.7L51.3 2.0L51.8 1.9L52.3 1.8L52.8 3.3L53.3 8.1L53.8 8.8L54.3 9.6L54.8 9.8L55.3 3.1L55.8 2.8L56.3 3.5L56.8 2.9L57.3 4.2L57.8 8.7L58.3 9.2L58.8 9.4L59.3 9.8L59.8 5.3L60.3 4.1L60.8 4.1L61.3 3.6L61.9 3.7L62.4 7.8L62.9 9.6L63.4 9.7L63.9 10.0L64.4 5.7L64.9 2.6L65.4 1.5L65.9 1.9L66.4 2.7L66.9 7.2L67.4 9.1L67.9 9.6L68.4 9.8L68.9 6.5L69.4 2.9L69.9 3.7L70.4 3.7L70.9 4.0L71.4 6.7L71.9 9.1L72.4 9.6L72.9 9.6L73.4 8.1L73.9 4.0L74.4 3.6L74.9 3.3L75.4 3.7L75.9 6.5L76.4 9.1L76.9 9.3L77.4 9.6L77.9 8.9L78.4 5.8L78.9 6.3L79.5 6.3L80.0 6.2L80.5 7.5L81.0 9.8L81.5 10.1L82.0 9.8L82.5 10.0L83.0 5.9L83.5 6.1L84.0 6.3L84.5 7.5L85.0 8.5L85.5 9.8L86.0 10.4L86.5 10.8L87.0 11.8L87.5 11.9L88.0 13.3L88.0 14.7L87.5 16.1L87.0 16.2L86.5 17.2L86.0 17.6L85.5 18.2L85.0 19.5L84.5 20.5L84.0 21.7L83.5 21.9L83.0 22.1L82.5 18.0L82.0 18.2L81.5 17.9L81.0 18.2L80.5 20.5L80.0 21.8L79.5 21.7L78.9 21.7L78.4 22.2L77.9 19.1L77.4 18.4L76.9 18.7L76.4 18.9L75.9 21.5L75.4 24.3L74.9 24.7L74.4 24.4L73.9 24.0L73.4 19.9L72.9 18.4L72.4 18.4L71.9 18.9L71.4 21.3L70.9 24.0L70.4 24.3L69.9 24.3L69.4 25.1L68.9 21.5L68.4 18.2L67.9 18.4L67.4 18.9L66.9 20.8L66.4 25.3L65.9 26.1L65.4 26.5L64.9 25.4L64.4 22.3L63.9 18.0L63.4 18.3L62.9 18.4L62.4 20.2L61.9 24.3L61.3 24.4L60.8 23.9L60.3 23.9L59.8 22.7L59.3 18.2L58.8 18.6L58.3 18.8L57.8 19.3L57.3 23.8L56.8 25.1L56.3 24.5L55.8 25.2L55.3 24.9L54.8 18.2L54.3 18.4L53.8 19.2L53.3 19.9L52.8 24.7L52.3 26.2L51.8 26.1L51.3 26.0L50.8 25.3L50.3 18.9L49.8 18.6L49.3 18.8L48.8 18.7L48.3 21.8L47.8 24.1L47.3 24.1L46.8 24.4L46.3 25.1L45.8 20.1L45.3 18.7L44.8 18.8L44.3 19.9L43.7 22.7L43.2 26.5L42.7 26.5L42.2 24.8L41.7 23.5L41.2 20.4L40.7 18.6L40.2 18.3L39.7 18.9L39.2 22.1L38.7 25.6L38.2 25.4L37.7 25.8L37.2 26.0L36.7 22.3L36.2 18.4L35.7 18.7L35.2 19.1L34.7 20.1L34.2 25.1L33.7 25.6L33.2 24.7L32.7 25.1L32.2 23.6L31.7 18.2L31.2 18.6L30.7 18.8L30.2 20.4L29.7 24.8L29.2 25.3L28.7 24.4L28.2 23.6L27.7 22.8L27.2 18.8L26.7 18.8L26.1 18.7L25.6 19.9L25.1 24.5L24.6 25.3L24.1 24.9L23.6 24.3L23.1 24.0L22.6 18.6L22.1 18.4L21.6 19.1L21.1 19.9L20.6 23.4L20.1 24.7L19.6 24.4L19.1 24.5L18.6 24.7L18.1 19.6L17.6 18.3L17.1 18.4L16.6 19.1L16.1 21.5L15.6 23.6L15.1 23.9L14.6 24.7L14.1 24.7L13.6 20.0L13.1 18.8L12.6 18.9L12.1 19.6L11.6 22.8L11.1 26.5L10.6 26.4L10.1 27.0L9.6 25.8L9.1 21.3L8.5 18.0L8.0 18.4L7.5 18.9L7.0 21.4L6.5 26.1L6.0 26.5L5.5 26.6L5.0 26.0L4.5 21.8L4.0 18.0L3.5 18.6L3.0 18.8L2.5 20.5L2.0 24.3L1.5 23.0L1.0 21.4L0.5 20.8L0.0 19.9z"/><use class="corre" href="#o-gate_ottavi"/></svg><b>GATE KEYS</b><small>RATE 1/8</small></button>
+            <button type="button" class="pad-suono arancio" data-f="gate_sedicesimi" aria-pressed="false" aria-label="Ascolta lo stesso accordo con GATE KEYS a sedicesimi"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-gate_sedicesimi" d="M0.0 8.5L0.5 7.4L1.0 7.6L1.5 10.1L2.0 9.6L2.5 3.2L3.0 3.2L3.5 6.8L4.0 9.6L4.5 6.2L5.0 2.3L5.5 2.2L6.0 7.6L6.5 8.5L7.0 3.1L7.5 2.9L8.0 5.8L8.5 9.3L9.1 6.6L9.6 2.2L10.1 1.4L10.6 7.2L11.1 8.8L11.6 2.9L12.1 1.3L12.6 3.6L13.1 8.5L13.6 7.5L14.1 3.1L14.6 3.6L15.1 7.9L15.6 8.7L16.1 5.8L16.6 3.1L17.1 4.5L17.6 8.1L18.1 7.8L18.6 3.5L19.1 3.6L19.6 6.8L20.1 9.2L20.6 5.9L21.1 2.8L21.6 3.5L22.1 8.0L22.6 8.7L23.1 4.0L23.6 4.0L24.1 5.2L24.6 9.1L25.1 7.0L25.6 1.4L26.1 1.5L26.7 7.4L27.2 9.2L27.7 5.4L28.2 4.1L28.7 5.4L29.2 8.8L29.7 7.6L30.2 2.6L30.7 2.4L31.2 6.1L31.7 9.1L32.2 3.7L32.7 2.9L33.2 4.5L33.7 8.0L34.2 8.7L34.7 3.7L35.2 3.3L35.7 6.6L36.2 8.9L36.7 5.7L37.2 2.3L37.7 2.8L38.2 8.5L38.7 9.2L39.2 2.7L39.7 1.9L40.2 5.2L40.7 9.6L41.2 7.9L41.7 4.6L42.2 3.2L42.7 7.2L43.2 9.1L43.7 3.6L44.3 2.4L44.8 4.2L45.3 8.1L45.8 7.6L46.3 3.3L46.8 3.2L47.3 7.1L47.8 8.9L48.3 6.1L48.8 3.3L49.3 4.6L49.8 8.7L50.3 8.5L50.8 2.7L51.3 2.3L51.8 5.7L52.3 9.2L52.8 5.5L53.3 1.0L53.8 2.4L54.3 7.9L54.8 9.4L55.3 3.5L55.8 2.6L56.3 5.3L56.8 9.1L57.3 8.0L57.8 3.9L58.3 4.4L58.8 8.1L59.3 9.6L59.8 5.2L60.3 3.9L60.8 5.0L61.3 8.8L61.9 8.3L62.4 3.3L62.9 2.9L63.4 6.3L63.9 8.9L64.4 5.3L64.9 2.3L65.4 2.6L65.9 7.8L66.4 8.8L66.9 3.1L67.4 2.9L67.9 5.8L68.4 8.3L68.9 5.9L69.4 2.8L69.9 3.6L70.4 8.3L70.9 9.4L71.4 4.0L71.9 3.5L72.4 5.8L72.9 9.1L73.4 7.8L73.9 4.0L74.4 4.0L74.9 7.9L75.4 9.3L75.9 5.8L76.4 4.2L76.9 5.8L77.4 8.9L77.9 9.1L78.4 5.8L78.9 6.3L79.5 8.5L80.0 9.4L80.5 8.4L81.0 6.7L81.5 6.8L82.0 9.8L82.5 10.0L83.0 6.2L83.5 5.9L84.0 8.0L84.5 10.5L85.0 9.6L85.5 8.1L86.0 8.1L86.5 10.4L87.0 11.4L87.5 11.8L88.0 13.3L88.0 14.7L87.5 16.2L87.0 16.6L86.5 17.6L86.0 19.9L85.5 19.9L85.0 18.4L84.5 17.5L84.0 20.0L83.5 22.1L83.0 21.8L82.5 18.0L82.0 18.2L81.5 21.1L81.0 21.3L80.5 19.6L80.0 18.6L79.5 19.5L78.9 21.7L78.4 22.2L77.9 18.9L77.4 19.1L76.9 22.2L76.4 23.8L75.9 22.2L75.4 18.7L74.9 20.1L74.4 24.0L73.9 24.0L73.4 20.2L72.9 18.9L72.4 22.2L71.9 24.5L71.4 24.0L70.9 18.6L70.4 19.7L69.9 24.4L69.4 25.2L68.9 22.1L68.4 19.7L67.9 22.2L67.4 25.1L66.9 24.9L66.4 19.2L65.9 20.2L65.4 25.4L64.9 25.7L64.4 22.7L63.9 19.1L63.4 21.7L62.9 25.1L62.4 24.7L61.9 19.7L61.3 19.2L60.8 23.0L60.3 24.1L59.8 22.8L59.3 18.4L58.8 19.9L58.3 23.6L57.8 24.1L57.3 20.0L56.8 18.9L56.3 22.7L55.8 25.4L55.3 24.5L54.8 18.6L54.3 20.1L53.8 25.6L53.3 27.0L52.8 22.5L52.3 18.8L51.8 22.3L51.3 25.7L50.8 25.3L50.3 19.5L49.8 19.3L49.3 23.4L48.8 24.7L48.3 21.9L47.8 19.1L47.3 20.9L46.8 24.8L46.3 24.7L45.8 20.4L45.3 19.9L44.8 23.8L44.3 25.6L43.7 24.4L43.2 18.9L42.7 20.8L42.2 24.8L41.7 23.4L41.2 20.1L40.7 18.4L40.2 22.8L39.7 26.1L39.2 25.3L38.7 18.8L38.2 19.5L37.7 25.2L37.2 25.7L36.7 22.3L36.2 19.1L35.7 21.4L35.2 24.7L34.7 24.3L34.2 19.3L33.7 20.0L33.2 23.5L32.7 25.1L32.2 24.3L31.7 18.9L31.2 21.9L30.7 25.6L30.2 25.4L29.7 20.4L29.2 19.2L28.7 22.6L28.2 23.9L27.7 22.6L27.2 18.8L26.7 20.6L26.1 26.5L25.6 26.6L25.1 21.0L24.6 18.9L24.1 22.8L23.6 24.0L23.1 24.0L22.6 19.3L22.1 20.0L21.6 24.5L21.1 25.2L20.6 22.1L20.1 18.8L19.6 21.1L19.1 24.4L18.6 24.5L18.1 20.2L17.6 19.9L17.1 23.5L16.6 24.9L16.1 22.2L15.6 19.3L15.1 20.1L14.6 24.4L14.1 24.9L13.6 20.5L13.1 19.5L12.6 24.4L12.1 26.7L11.6 25.1L11.1 19.2L10.6 20.8L10.1 26.6L9.6 25.8L9.1 21.4L8.5 18.7L8.0 22.2L7.5 25.1L7.0 24.9L6.5 19.5L6.0 20.4L5.5 25.8L5.0 25.7L4.5 21.8L4.0 18.4L3.5 21.1L3.0 24.8L2.5 24.8L2.0 18.4L1.5 17.9L1.0 20.4L0.5 20.6L0.0 19.5z"/><use class="corre" href="#o-gate_sedicesimi"/></svg><b>GATE KEYS</b><small>RATE 1/16</small></button>
+            <button type="button" class="pad-suono arancio" data-f="gate_motion" aria-pressed="false" aria-label="Ascolta lo stesso accordo con GATE KEYS e MOTION"><svg viewBox="0 0 88 28" preserveAspectRatio="none" aria-hidden="true"><path id="o-gate_motion" d="M0.0 8.5L0.5 7.4L1.0 6.8L1.5 8.8L2.0 9.3L2.5 3.3L3.0 3.2L3.5 4.8L4.0 8.9L4.5 6.2L5.0 2.3L5.5 1.1L6.0 5.0L6.5 8.3L7.0 3.3L7.5 3.1L8.0 4.1L8.5 8.5L9.1 6.7L9.6 2.3L10.1 1.0L10.6 4.2L11.1 8.3L11.6 3.6L12.1 2.0L12.6 2.6L13.1 7.6L13.6 7.8L14.1 3.5L14.6 4.5L15.1 6.7L15.6 8.7L16.1 6.8L16.6 4.1L17.1 4.5L17.6 6.8L18.1 7.8L18.6 3.7L19.1 3.7L19.6 4.9L20.1 9.2L20.6 6.2L21.1 3.2L21.6 3.3L22.1 6.5L22.6 8.8L23.1 4.2L23.6 4.0L24.1 3.2L24.6 8.0L25.1 7.0L25.6 1.4L26.1 1.8L26.7 4.9L27.2 8.8L27.7 5.7L28.2 4.6L28.7 4.0L29.2 7.8L29.7 7.8L30.2 2.9L30.7 3.2L31.2 4.0L31.7 8.3L32.2 4.4L32.7 3.5L33.2 5.8L33.7 8.5L34.2 9.6L34.7 5.0L35.2 4.1L35.7 4.8L36.2 8.8L36.7 6.1L37.2 2.4L37.7 2.7L38.2 5.9L38.7 9.1L39.2 3.2L39.7 2.6L40.2 3.5L40.7 8.5L41.2 7.6L41.7 4.5L42.2 3.1L42.7 4.4L43.2 8.4L43.7 3.9L44.3 2.8L44.8 3.1L45.3 6.8L45.8 7.5L46.3 3.3L46.8 3.7L47.3 5.2L47.8 8.8L48.3 6.3L48.8 4.5L49.3 4.4L49.8 6.7L50.3 8.9L50.8 3.2L51.3 3.1L51.8 3.1L52.3 8.4L52.8 6.6L53.3 1.5L53.8 2.3L54.3 5.3L54.8 9.2L55.3 3.3L55.8 3.3L56.3 4.2L56.8 8.4L57.3 7.5L57.8 3.2L58.3 4.1L58.8 6.5L59.3 8.9L59.8 5.2L60.3 4.1L60.8 4.1L61.3 7.6L61.9 8.5L62.4 3.3L62.9 3.2L63.4 4.0L63.9 8.1L64.4 5.5L64.9 2.3L65.4 1.8L65.9 5.5L66.4 8.7L66.9 3.6L67.4 3.6L67.9 4.1L68.4 7.5L68.9 5.7L69.4 3.5L69.9 4.2L70.4 7.0L70.9 9.7L71.4 5.4L71.9 4.4L72.4 4.5L72.9 8.9L73.4 7.9L73.9 4.4L74.4 4.5L74.9 5.8L75.4 8.9L75.9 5.7L76.4 4.6L76.9 4.9L77.4 8.0L77.9 9.1L78.4 6.1L78.9 6.2L79.5 7.2L80.0 9.3L80.5 8.1L81.0 6.7L81.5 6.2L82.0 8.8L82.5 10.1L83.0 6.5L83.5 5.9L84.0 6.7L84.5 10.1L85.0 9.8L85.5 8.9L86.0 8.4L86.5 9.4L87.0 11.5L87.5 11.8L88.0 13.3L88.0 14.7L87.5 16.2L87.0 16.5L86.5 18.6L86.0 19.6L85.5 19.1L85.0 18.2L84.5 17.9L84.0 21.3L83.5 22.1L83.0 21.5L82.5 17.9L82.0 19.2L81.5 21.8L81.0 21.3L80.5 19.9L80.0 18.7L79.5 20.8L78.9 21.8L78.4 21.9L77.9 18.9L77.4 20.0L76.9 23.1L76.4 23.4L75.9 22.3L75.4 19.1L74.9 22.2L74.4 23.5L73.9 23.6L73.4 20.1L72.9 19.1L72.4 23.5L71.9 23.6L71.4 22.6L70.9 18.3L70.4 21.0L69.9 23.8L69.4 24.5L68.9 22.3L68.4 20.5L67.9 23.9L67.4 24.4L66.9 24.4L66.4 19.3L65.9 22.5L65.4 26.2L64.9 25.7L64.4 22.5L63.9 19.9L63.4 24.0L62.9 24.8L62.4 24.7L61.9 19.5L61.3 20.4L60.8 23.9L60.3 23.9L59.8 22.8L59.3 19.1L58.8 21.5L58.3 23.9L57.8 24.8L57.3 20.5L56.8 19.6L56.3 23.8L55.8 24.7L55.3 24.7L54.8 18.8L54.3 22.7L53.8 25.7L53.3 26.5L52.8 21.4L52.3 19.6L51.8 24.9L51.3 24.9L50.8 24.8L50.3 19.1L49.8 21.3L49.3 23.6L48.8 23.5L48.3 21.7L47.8 19.2L47.3 22.8L46.8 24.3L46.3 24.7L45.8 20.5L45.3 21.1L44.8 24.9L44.3 25.2L43.7 24.1L43.2 19.6L42.7 23.6L42.2 24.9L41.7 23.5L41.2 20.4L40.7 19.5L40.2 24.5L39.7 25.4L39.2 24.8L38.7 18.9L38.2 22.1L37.7 25.3L37.2 25.6L36.7 21.9L36.2 19.2L35.7 23.2L35.2 23.9L34.7 23.0L34.2 18.4L33.7 19.5L33.2 22.2L32.7 24.5L32.2 23.6L31.7 19.7L31.2 24.0L30.7 24.8L30.2 25.1L29.7 20.2L29.2 20.2L28.7 24.0L28.2 23.4L27.7 22.3L27.2 19.2L26.7 23.1L26.1 26.2L25.6 26.6L25.1 21.0L24.6 20.0L24.1 24.8L23.6 24.0L23.1 23.8L22.6 19.2L22.1 21.5L21.6 24.7L21.1 24.8L20.6 21.8L20.1 18.8L19.6 23.1L19.1 24.3L18.6 24.3L18.1 20.2L17.6 21.1L17.1 23.5L16.6 23.9L16.1 21.1L15.6 19.3L15.1 21.3L14.6 23.5L14.1 24.5L13.6 20.2L13.1 20.4L12.6 25.4L12.1 26.0L11.6 24.4L11.1 19.7L10.6 23.8L10.1 27.0L9.6 25.7L9.1 21.3L8.5 19.5L8.0 23.9L7.5 24.9L7.0 24.7L6.5 19.7L6.0 23.0L5.5 26.9L5.0 25.7L4.5 21.8L4.0 19.1L3.5 23.2L3.0 24.8L2.5 24.7L2.0 18.7L1.5 19.2L1.0 21.1L0.5 20.6L0.0 19.5z"/><use class="corre" href="#o-gate_motion"/></svg><b>GATE + MOTION</b><small>FILTRO A 1/2</small></button>
+          </div>
+        </article>
+        <article class="suoni-scheda passo-nome">
+          <img src="../img/it/gatekeys.jpg" width="1200" height="796" alt="Il pannello ENVELOPES e quello dell'arpeggiatore: GATE KEYS è acceso in basso, e in alto a destra la manopola GATE si chiama GATE KEYS, al 50%" loading="lazy" decoding="async">
+          <div class="suoni-testo">
+            <div class="kicker">Due tagli, uno per uno</div>
+            <h3>Il tuo è solo tuo</h3>
+            <p>Con GATE KEYS acceso la manopola GATE cambia nome: si chiama GATE KEYS, e muove soltanto quello che suoni tu. La sequenza tiene il suo taglio. I due restano salvati nel preset.</p>
+            <p>Va anche a musica ferma: il ritmo parte dal primo tasto che premi. Lo accendi qui, sotto l'arpeggiatore, o nella pagina 64-SEQ.</p>
+          </div>
+        </article>
+      </div>
+      <div class="scoperte-griglia">
+        <article class="scoperta">
+          <div class="scoperta-img contenuta"><img src="../img/it/keys_tasti.jpg" width="404" height="212" alt="Dal pannello di INST 1: le frecce, REV, SMTH e il tasto KEYS acceso" loading="lazy" decoding="async"></div>
+          <h3>KEYS: scegli chi suona</h3>
+          <p>Un tasto KEYS per strumento: la tastiera suona INST 1, INST 2 o tutti e due. Il sequencer intanto suona i suoi strumenti, e tu ci suoni sopra. Lo trovi nel pannello di ogni strumento, su Mac, iPad e iPhone.</p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img contenuta"><img src="../img/it/keysvol.jpg" width="454" height="78" alt="Dal pannello dell'arpeggiatore: in basso GATE KEYS acceso e, accanto, la barra KEYS VOL a +6 dB" loading="lazy" decoding="async"></div>
+          <h3>KEYS VOL: ti senti sempre</h3>
+          <p>Una barra accanto a GATE KEYS, solo per quello che suoni tu. La alzi, fino a +12 dB, e la musica resta dov'è: la tua nota sta davanti, anche quando sotto suona tutto.</p>
+        </article>
+        <article class="scoperta">
+          <div class="scoperta-img contenuta"><img src="../img/it/motion_gate.jpg" width="440" height="194" alt="Dal pannello ENVELOPES: le manopole MOTION, a 1/4, e GATE, al 50%" loading="lazy" decoding="async"></div>
+          <h3>MOTION e GATE: due manopole, e si muove</h3>
+          <p>MOTION apre e chiude il filtro a tempo, da 1/16 a una battuta. GATE taglia il suono in passi. Una coppia per ogni strumento, e anche per le note e la voce che registri.</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -289,15 +469,25 @@
       <div class="kicker">MOD MATRIX · Equalizzatore in movimento</div>
       <h2>Colore, vita, movimento.<br><span class="luce">In pochi istanti.</span></h2>
       <p class="intro">Una traccia può essere giusta e restare ferma. Qui le dai respiro: un filtro che si apre e si chiude, un volume che sale piano piano, un'equalizzazione che si muove con la musica. Tutto dentro l'app, con un dito.</p>
+      <article class="pre-ascolto vivo-scheda mossa-scheda" id="move">
+        <video class="vista-vera solo-grande" src="../img/it/move.mp4" poster="../img/it/move.jpg" width="1600" height="298" muted loop playsinline preload="none" aria-label="L'URBAN EQUALIZER nell'app: si accende MOVE, il dito trascina il pallino della banda 3 in un giro a forma di otto, lo lascia, e la banda ripete il giro da sola; poi SPEED la fa andare più veloce e più lenta"></video>
+        <video class="vista-vera solo-piccolo" src="../img/it/move_tel.mp4" poster="../img/it/move_tel.jpg" width="720" height="374" muted loop playsinline preload="none" aria-label="MOVE nell'app, visto da vicino: SPEED, i tasti e il grafico, con il dito che disegna un otto e la banda 3 che lo ripete da sola"></video>
+        <div class="vivo-testo">
+          <div class="kicker">MOVE · nuovo</div>
+          <h3>Disegna il movimento. Lui lo ripete.</h3>
+          <p>Accendi MOVE, prendi il pallino di una banda e muovilo come ti viene: su, giù, un giro. Quando lo lasci, l'equalizzatore ripete il tuo gesto da solo, dall'inizio alla fine, a tempo con la musica.</p>
+          <p class="testo-muto">Con SPEED lo rallenti o lo acceleri. In SYNC un giro dura da 64 battiti a un quarto di battito; in FREE va da 0,06 a 16 volte la velocità della tua mano. Ogni banda ha il suo movimento, su tutti e nove gli equalizzatori, e resta salvato nel preset.</p>
+        </div>
+      </article>
       <figure class="eq-vivo">
         <canvas id="eqVivo" role="img" aria-label="Illustrazione: due bande dell'equalizzatore che girano in direzioni opposte e cambiano la curva"></canvas>
         <figcaption>Illustrazione di ORBIT MOTION sull'equalizzatore, con il percorso SPIRAL: la banda 3 gira da sola, con la frequenza in orizzontale e il guadagno in verticale. Con DUAL la banda 5 fa lo stesso giro al contrario: una sale mentre l'altra scende.</figcaption>
       </figure>
       <div class="movimento-griglia">
         <article class="mov-card">
-          <div class="mov-img"><img src="../img/it/modmatrix.jpg" width="1164" height="870" alt="La finestra MOD della MOD MATRIX sopra il rack, con CUTOFF scelto e l'elenco delle sorgenti" loading="lazy"></div>
+          <div class="mov-img"><img src="../img/it/modmatrix.jpg" width="1164" height="870" alt="La finestra MOD della MOD MATRIX sopra il rack, con CUTOFF scelto, l'elenco delle sorgenti e la scheda di Forza tasto: in AMOUNT i due pallini vanno da -20% a +45%" loading="lazy"></div>
           <h3>MOD MATRIX: tutto si può muovere</h3>
-          <p>Apri MOD, tocca il comando che vuoi far muovere e scegli chi lo muove. Dieci sorgenti: LFO 1, Random, gli inviluppi del filtro e del volume, la forza con cui suoni, l'altezza della nota, le rotelle e i cursori. Come destinazione, quasi tutto quello che vedi: filtro, effetti, batteria, PAULI, mixer, perfino i tagli del 64-SEQ.</p>
+          <p>Apri MOD, tocca il comando che vuoi far muovere e scegli chi lo muove. Dieci sorgenti: LFO 1, Random, gli inviluppi del filtro e del volume, la forza con cui suoni, l'altezza della nota, le rotelle e i cursori. Come destinazione, quasi tutto quello che vedi: filtro, MOTION, GATE, effetti, batteria, PAULI, mixer, perfino la velocità di MOVE e i tagli del 64-SEQ.</p>
           <ol class="passi" aria-label="Tre tocchi">
             <li>Apri MOD</li>
             <li>Tocca un comando</li>
@@ -311,12 +501,21 @@
           <p>E nella MOD MATRIX frequenza e guadagno di ogni banda possono seguire gli inviluppi: l'equalizzazione cambia a ogni nota che suoni.</p>
         </article>
       </div>
+      <article class="colonna con-foto due-pallini" id="due-pallini">
+        <video class="vista-vera" src="../img/it/pallini.mp4" poster="../img/it/pallini.jpg" width="1080" height="640" muted loop playsinline preload="none" aria-label="La scheda di LFO 1 su CUTOFF: il dito trascina il pallino bianco, poi quello azzurro, poi tutta la barra rossa, e accanto la manopola CUTOFF mostra la stessa strada"></video>
+        <div>
+          <div class="kicker">MOD MATRIX · nuovo</div>
+          <h3>Due pallini: da dove parte, dove arriva</h3>
+          <p>Il pallino azzurro dice da dove parte la manopola, quello bianco dove arriva. Li trascini uno per volta, oppure prendi la barra rossa e li porti insieme dove vuoi.</p>
+          <p>Sulla manopola vedi la stessa strada, mentre si muove. Con due dita stringi o allarghi; con un doppio tocco torna al centro.</p>
+        </div>
+      </article>
       <div class="consigli-mod">
         <h3>MOD MATRIX in cinque consigli</h3>
         <ol>
           <li><b>La destinazione è l'ultimo comando che tocchi.</b> Il suo nome si illumina in alto per 2 secondi e resta anche se chiudi e riapri MOD.</li>
-          <li><b>Con MOD aperta</b> anche PITCH WHEEL e MOD WHEEL diventano destinazioni: le tocchi e scegli chi le muove.</li>
-          <li><b>Tocca una sorgente</b> e si apre la sua scheda: AMOUNT dice quanto muove (appena lo alzi la sorgente si accende, a 0 si spegne), BI-POLAR la porta sopra e sotto il valore, VELOCITÀ regola LFO 1 e Random, da 12 giri al secondo a uno ogni 200 secondi; con SYNC va a tempo, da 8 battute a 1/32, anche puntati e terzine.</li>
+          <li><b>Con MOD aperta un tocco sceglie, un trascinamento muove.</b> Vale per le manopole, i fader e le bande dell'equalizzatore. Anche PITCH WHEEL e MOD WHEEL diventano destinazioni: le tocchi e scegli chi le muove.</li>
+          <li><b>Tocca una sorgente</b> e si apre la sua scheda: AMOUNT dice da dove a dove si muove il comando (appena lo apri la sorgente si accende, a 0 si spegne), BI-POLAR lo porta sopra e sotto il valore, VELOCITÀ regola LFO 1 e Random, da 12 giri al secondo a uno ogni 200 secondi; con SYNC va a tempo, da 8 battute a 1/32, anche puntati e terzine.</li>
           <li><b>AMOUNT GUIDATO DA</b>: la rotella, la forza del tasto o i cursori SL1 e SL2 dosano la modulazione mentre suoni, con la loro QUANTITÀ DELLA GUIDA.</li>
           <li><b>SUMMARY</b> mostra tutte le modulazioni accese, con il nome di ogni comando: tocchi una riga e ci vai. CLEAR ALL MODS le spegne tutte. La finestra si sposta trascinandola e resta sopra MIXER, 64-SEQ, DRUM LAB, XY e PAULI.</li>
         </ol>
@@ -326,12 +525,12 @@
 
   <section id="bus" class="bus">
     <div class="wrap">
-      <div class="kicker">URBAN EQUALIZER · 8 BUS</div>
+      <div class="kicker">URBAN EQUALIZER · 9 BUS</div>
       <h2>Ogni strumento ha il suo equalizzatore.</h2>
-      <p class="intro">INST 1, INST 2, gli oscillatori, la batteria, il PAULI, tutto il mix, e anche le NOTE e la VOCE che registri: otto equalizzatori, uno per bus. Ognuno con le sue bande, da 6 fino a 12, dieci forme di banda, lo stadio TUBE e lo spettro dal vivo. E ognuno con la sua ORBIT, che lo fa muovere a modo suo.</p>
+      <p class="intro">INST 1, INST 2, gli oscillatori dell'uno e dell'altro, la batteria, il PAULI, tutto il mix, e anche le NOTE e la VOCE che registri: nove equalizzatori, uno per bus. Ognuno con le sue bande, da 6 fino a 12, dieci forme di banda, lo stadio TUBE e lo spettro dal vivo. E ognuno con la sua ORBIT e il suo MOVE, che lo fanno muovere a modo suo.</p>
       <figure class="bus-vivo">
-        <canvas id="busVivo" role="img" aria-label="Illustrazione: otto equalizzatori, INST 1, INST 2, OSC, DRUM, ALL, PAULI, NOTE e VOCE, ognuno con una banda che si muove lungo un percorso diverso"></canvas>
-        <figcaption>Illustrazione: gli otto bus, ognuno con una banda che segue un percorso diverso di ORBIT MOTION. Nomi, colori e percorsi sono quelli dell'app.</figcaption>
+        <canvas id="busVivo" role="img" aria-label="Illustrazione: nove equalizzatori, INST 1, INST 2, OSC 1, OSC 2, DRUM, PAULI, NOTE, VOCE e ALL, ognuno con una banda che si muove lungo un percorso diverso"></canvas>
+        <figcaption>Illustrazione: i nove bus, ognuno con una banda che segue un percorso diverso di ORBIT MOTION. Nomi, colori e percorsi sono quelli dell'app.</figcaption>
       </figure>
 
       <div class="sotto-kicker">Su ogni bus: DRIFT · D-GLUE · SC</div>
@@ -358,8 +557,8 @@
       <p class="testo-muto nota-tessere">Le tre tessere sono gli schermi veri dell'app, mentre suona: nel pannello LIVE 32/64-SEQ i tasti DRIFT, D-GLUE e SC, accanto a PANIC, mostrano dal vivo il bus scelto. Qui suonano Celestial Dawn Breath PD (DRIFT su INST 1) e Club Ibiza 12 CL (D-GLUE su DRUM, SC su INST 2).</p>
 
       <figure class="pannello-app">
-        <div class="scorre"><img src="../img/eq_bus.jpg" width="2000" height="354" alt="L'equalizzatore nell'app: in alto DRUM, DRIFT, D-GLUE e SC, poi INST 1, EQ, TUBE, BELL, + BAND, - DEL e RESET; sotto il grafico con sei bande" loading="lazy" decoding="async"></div>
-        <figcaption><span class="solo-telefono">Scorri di lato per vedere tutto il pannello. </span>Nell'app: a sinistra il bus di DRIFT, D-GLUE e SC (qui DRUM), al centro il bus dell'equalizzatore (qui INST 1), poi EQ, TUBE, la forma della banda (BELL), + BAND, - DEL e RESET.</figcaption>
+        <div class="scorre"><img src="../img/eq_bus.jpg" width="2000" height="354" alt="L'equalizzatore nell'app: in alto SYNC e SPEED; sotto DRUM, DRIFT, D-GLUE e SC, poi INST 1, EQ, TUBE, MOVE, BELL, + BAND, - DEL e RESET, e il grafico con sei bande" loading="lazy" decoding="async"></div>
+        <figcaption><span class="solo-telefono">Scorri di lato per vedere tutto il pannello. </span>Nell'app: a sinistra il bus di DRIFT, D-GLUE e SC (qui DRUM), al centro il bus dell'equalizzatore (qui INST 1), poi EQ, TUBE, MOVE, la forma della banda (BELL), + BAND, - DEL e RESET. In alto a destra SYNC e SPEED, la velocità di MOVE.</figcaption>
       </figure>
     </div>
   </section>
@@ -375,8 +574,8 @@
       </figure>
       <div class="analyzer-griglia">
         <figure class="cornice-app">
-          <img src="../img/it/inviluppi.jpg" width="1210" height="456" alt="Il pannello ENVELOPES ADSR: in alto F ATK, F DEC, F SUS e F REL, sotto A ATK, A DEC, A SUS e A REL, con i tasti NOTE, VOCE, L1, L2 e HYB" loading="lazy" decoding="async">
-          <figcaption>ENVELOPES ADSR: sopra l'inviluppo del filtro, sotto quello del volume. Con L1, L2 e HYB scegli il layer, con NOTE e VOCE una registrazione.</figcaption>
+          <img src="../img/it/inviluppi.jpg" width="1210" height="456" alt="Il pannello ENVELOPES ADSR: in alto F ATK, F DEC, F SUS e F REL, sotto A ATK, A DEC, A SUS e A REL, a destra MOTION e GATE, con i tasti NOTE, VOCE, L1, L2 e HYB" loading="lazy" decoding="async">
+          <figcaption>ENVELOPES ADSR: sopra l'inviluppo del filtro, sotto quello del volume; a destra MOTION e GATE. Con L1, L2 e HYB scegli il layer, con NOTE e VOCE una registrazione.</figcaption>
         </figure>
         <div>
           <h3 class="titolo-zone">Sullo schermo, con il dito</h3>
@@ -398,7 +597,7 @@
       <p class="intro">Dodici caratteri da studio, dal corpo di una chitarra acustica alla spinta del club. Scegli il modello, dosi DRIVE, TONE e MIX, e lo metti dove vuoi: su uno strumento o su tutto il mix.</p>
       <figure class="pannello-app">
         <div class="scorre"><img src="../img/amp12.jpg" width="2000" height="249" alt="URBAN AMP 12 nell'app: AMP, ALL, il modello scelto, DRIVE, TONE e MIX, e i dodici modelli da 01 ACOUSTIC BODY a 12 CLUB PUNCH" loading="lazy" decoding="async"></div>
-        <figcaption><span class="solo-telefono">Scorri di lato per vedere tutti i modelli. </span>URBAN AMP 12: il tasto ALL sceglie dove lavora (INST 1, INST 2, OSC, DRUM, PAULI o tutto il mix), poi il modello, DRIVE, TONE e MIX.</figcaption>
+        <figcaption><span class="solo-telefono">Scorri di lato per vedere tutti i modelli. </span>URBAN AMP 12: il tasto ALL sceglie dove lavora (INST 1, INST 2, OSC 1, OSC 2, DRUM, PAULI, NOTE, VOCE o tutto il mix), poi il modello, DRIVE, TONE e MIX.</figcaption>
       </figure>
       <div class="rifinire-griglia">
         <figure class="cornice-app">
@@ -459,7 +658,7 @@
         </figure>
         <div>
           <h3>XY PAD: un dito, due comandi</h3>
-          <p>Scegli cosa mettere su X e su Y tra 69 comandi: filtro, LFO, effetti, inviluppi, campioni, oscillatori e KICK LAB. Poi muovi il dito: i due comandi cambiano insieme, e il suono prende vita sotto la mano.</p>
+          <p>Scegli cosa mettere su X e su Y tra 80 comandi: filtro, LFO, MOTION, effetti, inviluppi, campioni, oscillatori e KICK LAB. Poi muovi il dito: i due comandi cambiano insieme, e il suono prende vita sotto la mano.</p>
           <p class="testo-muto">SWAP X/Y scambia gli assi; CUT/RES riporta il filtro e la risonanza.</p>
         </div>
       </div>
@@ -498,18 +697,19 @@
         </article>
         <article class="punto">
           <h3>Il giro diventa uno strumento</h3>
-          <p>Con TAKE ritrovi tutte le tue registrazioni. INST 1 e INST 2 le caricano come strumento; sul Mac le trascini con DRAG nel tuo programma musicale, già lunghe giuste; su iPhone e iPad le mandi con SHARE.</p>
+          <p>Con TAKE ritrovi tutte le tue registrazioni, ognuna con i suoi effetti. INST 1 e INST 2 le caricano come strumento; sul Mac le trascini con DRAG nel tuo programma musicale, già lunghe giuste; su iPhone e iPad le mandi con SHARE.</p>
         </article>
       </div>
-      <h3 class="voce-titolo">Un tasto, sei effetti sul giro</h3>
-      <p class="testo-muto">Sta dentro la corsia delle note: lo tocchi e cambi effetto, lo trascini e senti. Si usano anche tutti insieme, e la registrazione resta sempre com'era.</p>
+      <h3 class="voce-titolo">Un tasto, sette effetti sul giro</h3>
+      <p class="testo-muto">Sta dentro la corsia delle note: lo tocchi e cambi effetto, lo trascini e senti. Si usano anche tutti insieme, e la registrazione resta sempre com'era. Gli effetti rimangono con lei: con SVUOTA liberi la corsia, e quando riprendi il giro da TAKE li ritrovi.</p>
       <div class="voce-effetti giro-effetti">
         <article><img src="../img/it/giro_e1.jpg" width="680" height="239" alt="Il tasto degli effetti sul FILTRO, a -45: la barra arancione va dal centro verso sinistra" loading="lazy" decoding="async"><h3>FILTRO</h3><p>In mezzo non c'è. A sinistra chiude gli acuti, a destra toglie i bassi.</p></article>
         <article><img src="../img/it/giro_e2.jpg" width="680" height="239" alt="Il tasto degli effetti sul MOVIMENTO, a 1/4" loading="lazy" decoding="async"><h3>MOVIMENTO</h3><p>Il filtro si apre e si richiude a tempo, da 1/16 a una battuta.</p></article>
         <article><img src="../img/it/giro_e3.jpg" width="680" height="239" alt="Il tasto degli effetti sull'ECO, a 1/4" loading="lazy" decoding="async"><h3>ECO</h3><p>Sempre a tempo con la musica, da 1/16 a una battuta.</p></article>
         <article><img src="../img/it/giro_e4.jpg" width="680" height="239" alt="Il tasto degli effetti sul RIVERBERO, al 35%" loading="lazy" decoding="async"><h3>RIVERBERO</h3><p>Una sala grande e liscia attorno al giro.</p></article>
         <article><img src="../img/it/giro_e5.jpg" width="680" height="239" alt="Il tasto degli effetti su DOPPIA, al 60%" loading="lazy" decoding="async"><h3>DOPPIA</h3><p>Quattro copie appena spostate: il giro si allarga.</p></article>
-        <article><img src="../img/it/giro_e6.jpg" width="680" height="239" alt="Il tasto degli effetti su SYNTH, al 100%" loading="lazy" decoding="async"><h3>SYNTH</h3><p>Il giro entra nel synth, con le sue manopole: filtro a 4 poli, inviluppo, FX 1 e FX 2.</p></article>
+        <article><img src="../img/it/giro_e6.jpg" width="680" height="239" alt="Il tasto degli effetti sul GATE, al 50%" loading="lazy" decoding="async"><h3>GATE</h3><p>Taglia le note a tempo: un accordo lungo diventa ritmo.</p></article>
+        <article><img src="../img/it/giro_e7.jpg" width="680" height="239" alt="Il tasto degli effetti su SYNTH, al 100%" loading="lazy" decoding="async"><h3>SYNTH</h3><p>Il giro entra nel synth, con le sue manopole: filtro a 4 poli, inviluppo, FX 1 e FX 2.</p></article>
       </div>
       <article class="pre-ascolto vivo-scheda" id="vivo">
         <img src="../img/it/giro_vivo.jpg" width="1200" height="190" alt="Il tasto VIVO acceso, che dice TI SEGUE, accanto al tasto degli effetti sul FILTRO e alle note del giro" loading="lazy" decoding="async">
@@ -545,14 +745,17 @@
           <p>Mentre suona tocchi IN, poi OUT: gira solo quel pezzo, sempre lungo giusto. ESCI torna al giro intero, senza perdere il tempo. TIENI ne fa una registrazione nuova. Vale per la voce e per le note.</p>
         </article>
       </div>
-      <h3 class="voce-titolo">Una manopola, cinque effetti</h3>
+      <h3 class="voce-titolo">Una manopola, otto effetti</h3>
       <p class="testo-muto">La tocchi e cambi effetto, la giri e senti. Si usano anche tutti insieme, e la registrazione resta sempre com'era.</p>
       <div class="voce-effetti">
         <article><img src="../img/it/voce_e1.jpg" width="456" height="324" alt="La manopola sul RIVERBERO, a 35" loading="lazy" decoding="async"><h3>RIVERBERO</h3><p>Una sala grande e liscia attorno alla voce.</p></article>
         <article><img src="../img/it/voce_e2.jpg" width="456" height="324" alt="La manopola sull'ECO, a 1/4" loading="lazy" decoding="async"><h3>ECO</h3><p>Sempre a tempo: 1/16, 1/8, 1/4, 1/2 o una battuta.</p></article>
         <article><img src="../img/it/voce_e3.jpg" width="456" height="324" alt="La manopola su DOPPIA, a 60" loading="lazy" decoding="async"><h3>DOPPIA</h3><p>Quattro voci appena spostate intorno alla tua.</p></article>
         <article><img src="../img/it/voce_e4.jpg" width="456" height="324" alt="La manopola sulla PULIZIA, a 100" loading="lazy" decoding="async"><h3>PULIZIA</h3><p>Ascolta la stanza vuota, poi toglie proprio quel rumore.</p></article>
-        <article><img src="../img/it/voce_e5.jpg" width="456" height="324" alt="La manopola su SYNTH, a 100" loading="lazy" decoding="async"><h3>SYNTH</h3><p>La voce entra nel filtro e negli effetti del synth.</p></article>
+        <article><img src="../img/it/voce_e5.jpg" width="456" height="324" alt="La manopola sul FILTRO, a -45" loading="lazy" decoding="async"><h3>FILTRO</h3><p>In mezzo non c'è. A sinistra chiude gli acuti, a destra toglie i bassi.</p></article>
+        <article><img src="../img/it/voce_e6.jpg" width="456" height="324" alt="La manopola sul MOVIMENTO, a 1/4" loading="lazy" decoding="async"><h3>MOVIMENTO</h3><p>Il filtro si apre e si richiude a tempo, da 1/16 a una battuta.</p></article>
+        <article><img src="../img/it/voce_e7.jpg" width="456" height="324" alt="La manopola sul GATE, al 50%" loading="lazy" decoding="async"><h3>GATE</h3><p>Taglia la voce a tempo: una nota tenuta diventa ritmo.</p></article>
+        <article><img src="../img/it/voce_e8.jpg" width="456" height="324" alt="La manopola su SYNTH, a 100" loading="lazy" decoding="async"><h3>SYNTH</h3><p>La voce entra nel filtro e negli effetti del synth.</p></article>
       </div>
       <article class="pre-ascolto vivo-scheda synth-scheda" id="synth-registrazioni">
         <img src="../img/it/voce_synth.jpg" width="1200" height="148" alt="Il tasto degli effetti su SYNTH, al 100%, accanto all'onda della voce registrata" loading="lazy" decoding="async">
@@ -563,6 +766,16 @@
           <p class="testo-muto">Voce e note hanno anche il loro equalizzatore, URBAN AMP 12, DRIFT, D-GLUE e SC. E con la MOD MATRIX tutto questo si muove a tempo.</p>
         </div>
         <img class="synth-manopole" src="../img/it/voce_manopole.jpg" width="1200" height="452" alt="Il filtro a 4 poli con il tasto VOCE acceso: le manopole sono rosa e muovono solo la voce" loading="lazy" decoding="async">
+      </article>
+      <article class="pre-ascolto vivo-scheda ottava-scheda" id="ottava">
+        <img src="../img/it/voce_ottava.jpg" width="1200" height="150" alt="La corsia VOCE: sotto il nome della registrazione si legge OTT +1" loading="lazy" decoding="async">
+        <div class="vivo-testo">
+          <div class="kicker">OCTAVE · nuovo</div>
+          <h3>Un'ottava più su. E resta la tua voce.</h3>
+          <p>Scegli VOCE, giri OCTAVE, e quello che hai cantato sale o scende di una o due ottave: le stesse parole, lo stesso respiro, sempre a tempo. Scegli NOTE, e il giro si risuona davvero, con il suo strumento.</p>
+          <p class="testo-muto">E con L1, L2 e OSC sposti una parte sola: il basso scende, tutto il resto rimane dov'è.</p>
+        </div>
+        <img class="synth-manopole" src="../img/it/ottave.jpg" width="1200" height="334" alt="Il pannello dell'arpeggiatore con il tasto VOCE acceso: la manopola OCTAVE è rosa e segna 1" loading="lazy" decoding="async">
       </article>
       <article class="pre-ascolto" id="preascolto-cuffia">
         <img src="../img/it/voce_cuffia.jpg" width="1600" height="364" alt="Le due corsie: su VOCE il tasto delle cuffie è acceso e dice SOLO TU; su NOTE dice CUFFIA" loading="lazy" decoding="async">
@@ -696,19 +909,9 @@
           <p>Due slot con 12 effetti: due delay a tempo con i BPM, il Rotary Speaker, quattro riverberi e altri ancora. E un equalizzatore fino a 12 bande con stadio valvolare.</p>
         </article>
         <article class="scoperta">
-          <div class="scoperta-img"><img src="../img/it/mixer.jpg" width="1400" height="685" alt="URBAN MIXER"></div>
+          <div class="scoperta-img striscia"><img src="../img/it/mixer.jpg" width="1400" height="685" alt="URBAN MIXER"></div>
           <h3>URBAN MIXER</h3>
-          <p>Un fader, MUTE e SOLO per ogni strumento e per chi suona: tastiera, SEQ 1, SEQ 2, REC e VOCE. Così il sequencer può stare più basso di quello che suoni tu.</p>
-        </article>
-        <article class="scoperta larga">
-          <div class="scoperta-img contenuta"><img src="../img/it/keys.jpg" width="1192" height="432" alt="Il pannello di INST 1 con il tasto KEYS acceso" loading="lazy"></div>
-          <h3>KEYS: scegli chi suona</h3>
-          <p>Un tasto KEYS per strumento: la tastiera suona INST 1, INST 2 o tutti e due. Il sequencer intanto suona i suoi strumenti, e tu ci suoni sopra. Lo trovi nel pannello di ogni strumento, su Mac, iPad e iPhone.</p>
-        </article>
-        <article class="scoperta larga">
-          <div class="scoperta-img contenuta"><img src="../img/gate_keys.jpg" width="1258" height="396" alt="La pagina 64-SEQ con GATE al 50% e GATE KEYS acceso" loading="lazy"></div>
-          <h3>GATE KEYS: il ritmo sotto le dita</h3>
-          <p>Accendi GATE KEYS nella pagina 64-SEQ: mentre il sequencer suona, il suo GATE taglia a tempo anche le note che suoni tu, e l'arpeggiatore va a tempo con lui. Tieni un accordo e diventa ritmo.</p>
+          <p>Un fader, MUTE e SOLO per ogni strumento, per i suoi oscillatori e per chi suona: tastiera, SEQ 1, SEQ 2, REC e VOCE. Così il sequencer può stare più basso di quello che suoni tu.</p>
         </article>
         <article class="scoperta larga">
           <div class="scoperta-img contenuta"><img src="../img/it/init.jpg" width="1200" height="400" alt="L'app dopo INIT: il nome del preset è INIT, i livelli dei due strumenti sono a zero e i 32 pad sono spenti" loading="lazy"></div>
@@ -756,6 +959,15 @@
         <li>MOD MATRIX</li>
         <li>MIDI MAP</li>
         <li>SHARE con AirDrop</li>
+        <li>4 oscillatori digitali</li>
+        <li>MOVE</li>
+        <li>GATE KEYS</li>
+        <li>MOTION e GATE</li>
+        <li>KEYS VOL</li>
+        <li>189 strumenti</li>
+        <li>URBANO KITS</li>
+        <li>FX &amp; NATURE</li>
+        <li>Sissy Belou</li>
         <li>App e AUv3</li>
       </ul>
       <p class="sfida">Mettilo alla prova.</p>
@@ -809,7 +1021,8 @@
 </footer>
 
 <script src="../js/movimento.js?v=4" defer></script>
-<script src="../js/vivi.js?v=7" defer></script>
-<script src="../js/preascolto.js?v=9" defer></script>
+<script src="../js/vivi.js?v=8" defer></script>
+<script src="../js/preascolto.js?v=11" defer></script>
+<script src="../js/suoni.js?v=1" defer></script>
 </body>
 </html>

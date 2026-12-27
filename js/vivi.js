@@ -1,7 +1,7 @@
-/* Urban Audio Music - illustrazioni in movimento del sito (versione 4).
+/* Urban Audio Music - illustrazioni in movimento del sito (versione 5).
    Ogni disegno rifa' quello che fa l'app, con le sue formule e i suoi colori:
-   - busVivo: gli otto bus dell'equalizzatore (INST 1, INST 2, OSC, DRUM, ALL, PAULI, NOTE, VOCE), ognuno con la sua ORBIT;
-     i percorsi sono quelli di ORBIT MOTION nell'app (ORBIT, SPIRAL, VOCAL, INF, LFO SIN, PULSE);
+   - busVivo: i nove bus dell'equalizzatore (INST 1, INST 2, OSC 1, OSC 2, DRUM, PAULI, NOTE, VOCE, ALL), ognuno con la sua ORBIT;
+     i percorsi sono quelli di ORBIT MOTION nell'app (ORBIT, SPIRAL, VOCAL, INF, LFO SIN, SAW, PULSE);
    - analyzerVivo: il 3D ANALYZER (oscilloscopio, filtro a 4 poli, inviluppi del filtro e del volume)
      con le formule di disegno dell'app e un dito che trascina;
    - xyVivo: la pagina XY PAD (CUTOFF e RESONANCE del layer 1, scala del CUTOFF come nell'app).
@@ -80,7 +80,7 @@
   });
 
   // ------------------------------------------------------------------ ORBIT MOTION (formule dell'app)
-  // sh: 0 ORBIT, 1 SPIRAL, 2 VOCAL, 3 INF, 5 LFO SIN, 7 PULSE
+  // sh: 0 ORBIT, 1 SPIRAL, 2 VOCAL, 3 INF, 5 LFO SIN, 6 SAW, 7 PULSE
   function orbita(sh, ph, br, cx, cy, dx, dy) {
     var a = ph * TAU, ox = 0, oy = 0, f = ph - Math.floor(ph);
     if (sh === 0) { ox = Math.cos(a) * dx; oy = Math.sin(a) * dy; }
@@ -88,6 +88,7 @@
     else if (sh === 2) { ox = Math.sin(a) * dx; oy = (Math.sin(a * 0.5) * Math.cos(a * 0.5) * 1.4 + 0.35 * Math.cos(a)) * dy; }
     else if (sh === 3) { ox = Math.sin(a) * dx; oy = Math.sin(2 * a) * dy * 0.85; }
     else if (sh === 5) { ox = (f * 2 - 1) * dx; oy = Math.sin(a) * dy; }
+    else if (sh === 6) { ox = (1 - 2 * f) * dx; oy = (1 - 2 * f) * dy; }
     else if (sh === 7) { ox = Math.sin(a) * dx * 0.65; oy = (f < 0.5 ? 1 : -1) * dy; }
     return { x: clamp(cx + ox, 0.02, 0.98), y: clamp(cy + oy, 0.02, 0.98) };
   }
@@ -102,7 +103,7 @@
     return 10 * Math.log10((nr * nr + ni * ni) / (dr * dr + di * di));
   }
 
-  // ------------------------------------------------------------------ 1. gli otto bus dell'equalizzatore
+  // ------------------------------------------------------------------ 1. i nove bus dell'equalizzatore
   // colori dei bus come nell'app (gli stessi di EQ, AMP e RIBBON)
   var INGLESE = document.documentElement.lang === "en";
   var BUS = [
@@ -110,8 +111,10 @@
       fisse: [[70, 1.5, 0.9], [220, -1.2, 1.1], [700, 0, 1.4], [2200, 1.5, 1.0], [6000, 0.8, 1.0], [12000, 2.5, 0.8]] },
     { nome: "INST 2", col: "#e040fb", perc: "ORBIT",   sh: 0, giri: 0.20, banda: 1, cx: 0.30, cy: 0.52, dx: 0.16, dy: 0.36,
       fisse: [[55, 3.5, 0.9], [160, 0, 1.4], [500, -2.0, 1.2], [1500, 1.0, 1.0], [5000, -1.0, 1.0], [11000, -2.5, 0.8]] },
-    { nome: "OSC",    col: "#38bdf8", perc: "INF",     sh: 3, giri: 0.16, banda: 3, cx: 0.62, cy: 0.50, dx: 0.20, dy: 0.40,
+    { nome: "OSC 1",  col: "#38bdf8", perc: "INF",     sh: 3, giri: 0.16, banda: 3, cx: 0.62, cy: 0.50, dx: 0.20, dy: 0.40,
       fisse: [[90, -1.5, 0.9], [300, 1.0, 1.0], [900, -1.0, 1.1], [2600, 0, 1.4], [7000, 2.0, 1.0], [13000, 1.0, 0.8]] },
+    { nome: "OSC 2",  col: "#e879f9", perc: "SAW",     sh: 6, giri: 0.15, banda: 2, cx: 0.46, cy: 0.50, dx: 0.24, dy: 0.34,
+      fisse: [[80, 1.0, 0.9], [260, -1.5, 1.0], [800, 0, 1.4], [2400, 1.0, 1.0], [6500, -1.0, 1.0], [12000, 2.0, 0.8]] },
     { nome: "DRUM",   col: "#ff9f1c", perc: "PULSE",   sh: 7, giri: 0.50, banda: 1, cx: 0.28, cy: 0.50, dx: 0.12, dy: 0.30,
       fisse: [[60, 4.0, 0.9], [180, 0, 1.4], [450, -3.0, 1.1], [1800, 0.5, 1.0], [5500, 2.0, 1.0], [12500, 3.0, 0.8]] },
     { nome: "ALL",    col: "#e2e8f0", perc: "LFO SIN", sh: 5, giri: 0.12, banda: 4, cx: 0.55, cy: 0.50, dx: 0.30, dy: 0.32,
@@ -124,21 +127,23 @@
       fisse: [[90, -5.0, 0.9], [220, -1.5, 1.0], [700, 0, 1.4], [2000, 2.0, 1.0], [5000, 1.5, 1.0], [11000, 3.0, 0.8]] }
   ];
   var GMAX = 12;
+  // tre file da tre; sul telefono due colonne, e ALL (tutto il mix) sotto, largo
+  var FILA3 = [0, 1, 4, 2, 3, 6, 7, 8, 5], FILA2 = [0, 1, 2, 3, 4, 6, 7, 8, 5];
   function busAltezza(W) {
-    var col = W >= 900 ? 4 : 2, righe = 8 / col, gap = W >= 520 ? 14 : 10;
+    var col = W >= 760 ? 3 : 2, righe = Math.ceil(9 / col), gap = W >= 520 ? 14 : 10;
     var cw = (W - gap * (col - 1)) / col;
-    var ch = clamp(cw * 0.56, 118, 190);
+    var ch = clamp(cw * 0.56, 118, 176);
     return righe * ch + gap * (righe - 1);
   }
   function disegnaBus(d, t) {
     var ctx = d.ctx, W = d.W, H = d.H;
-    var col = W >= 900 ? 4 : 2, righe = 8 / col, gap = W >= 520 ? 14 : 10;
-    var cw = (W - gap * (col - 1)) / col, ch = (H - gap * (righe - 1)) / righe;
-    var piccolo = cw < 230;
+    var col = W >= 760 ? 3 : 2, righe = Math.ceil(9 / col), gap = W >= 520 ? 14 : 10;
+    var cw1 = (W - gap * (col - 1)) / col, ch = (H - gap * (righe - 1)) / righe;
+    var piccolo = cw1 < 230, fila = col === 3 ? FILA3 : FILA2;
     ctx.clearRect(0, 0, W, H);
-    if (!d.s.scie) d.s.scie = [[], [], [], [], [], [], [], []];
-    for (var i = 0; i < 8; i++) {
-      var b = BUS[i], cxp = (i % col) * (cw + gap), cyp = Math.floor(i / col) * (ch + gap);
+    if (!d.s.scie) d.s.scie = [[], [], [], [], [], [], [], [], []];
+    for (var i = 0; i < 9; i++) {
+      var b = BUS[fila[i]], cw = col === 2 && i === 8 ? W : cw1, cxp = (i % col) * (cw1 + gap), cyp = Math.floor(i / col) * (ch + gap);
       // la cella
       var g = ctx.createLinearGradient(0, cyp, 0, cyp + ch);
       g.addColorStop(0, "#10182b"); g.addColorStop(1, "#0a0f1c");

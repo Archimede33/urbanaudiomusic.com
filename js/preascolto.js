@@ -31,33 +31,33 @@
     ['06 KEYS', 'Ionian Grand', 0.6, 0.6, 29],
     ['04 PADS', 'Cosmic Intro Pad 21', 4, 4, 2],
     ['02 BASS', 'Orange Style Blt', 2.283, 2.283, 3],
-    ['05 ORCHESTRA', 'Cello Noir Lament', 1.1, 1.1, 4],
+    ['05 ORCHESTRA', 'Cello Noir Lament', 0.9, 0.9, 4],
     ['08 SYNTH / POLY', 'Urban Big Poly', 0.021, 0, 5],
     ['12 GUITARS', 'Amber Melodic Techno', 2, 2, 6],
     ['14 BOWED STRINGS', 'Concerto Violin Jasmine', 2.2, 2.2, 7],
-    ['13 BELLS & MALLETS', 'Crystal Kalimba Stars', 0.4, 0, 8],
+    ['13 BELLS & MALLETS', 'Crystal Kalimba Stars', 0.4, 0.85, 8],
     ['28 RISERS / TRANSITIONS', 'Brass Swell Horizon', 0.26, 0, 9],
     ['03 SEQUENCE / ARP', 'War World', 4, 4, 10],
     ['16 VOICES & CHOIRS', 'Choir Opal Aura', 1.4, 1.4, 11],
-    ['17 WORLD / ETHNIC', 'Harp Qanun Steps', 0.32, 0, 12],
+    ['17 WORLD / ETHNIC', 'Harp Qanun Steps', 0.32, 0.6, 12],
     ['29 TAPE & OPTICAL', 'Hyperion Tape Lead', 0.7, 0.7, 13],
     ['25 TEXTURES', 'Phasewarp Whisper Grains', 0.45, 0.45, 14],
     ['26 SOUNDSCAPES', 'Ebony Clarinet Mirage', 0.6, 0.6, 15],
     ['09 PLUCK', 'Bongo Wood Signal', 0.52, 0.52, 16],
-    ['24 SYNTH LONG', 'Supersaw Long Wanderer', 0.6, 0.6, 17],
+    ['24 SYNTH LONG', 'Supersaw Long Wanderer', 0.6, 0, 17],
     ['18 ORGANIC PERC', 'Vibes Rumba Smoke', 0.6, 0.6, 18],
     ['15 ORGANS', 'Hollow Pulse Organ', 0.2, 0, 19],
     ['22 RETRO / VINTAGE', 'Model Lead Sunset', 0.5, 0.5, 20],
     ['21 ELECTRO CHAOS', 'Vocoder Talking Choir', 1.4, 1.4, 21],
-    ['23 STRING MACHINES', 'Viola Pizz Wanderer', 1.4, 1.4, 22],
-    ['06 KEYS', 'Tonewheel Velvet Hour', 0.26, 0, 23],
+    ['23 STRING MACHINES', 'Viola Pizz Wanderer', 1.12, 1.12, 22],
+    ['06 KEYS', 'Tonewheel Velvet Hour', 0.26, 0.26, 23],
     ['11 PERC ARP / GLITCH', 'Bongo Talk Arp', 0.3, 0.3, 24],
     ['07 LEAD', 'Hyperion Glide Arc', 0.45, 0, 25],
     ['20 DISTORTED', 'Phasewarp Talking Loop', 0.22, 0, 26],
     ['19 HITS & STABS', 'Arp Pluck Sax Cascade', 0.5, 0, 27],
     ['27 NOISE TEXTURES', 'Wind Voices Drift', 1.6, 0, 28]
   ];
-  var VERSIONE = 8;   // [22DIC2026: il pianoforte] cambia quando cambiano i file del suono (cosi' il browser non tiene quelli vecchi)  [20DIC2026: 5 preset ricostruiti; Cosmic C5 senza il secondo colpo; 18:30 Cosmic con la zona C6 (fixed58)]  [21DIC2026: nuovo ordine, 28 preset: i numeri dei file sono cambiati]
+  var VERSIONE = 9;   // [26DIC2026: rifatti 11 preset, con gli effetti di oggi: 4, 6, 7, 8, 11, 12, 17, 22, 23, 25, 27] [22DIC2026: il pianoforte] cambia quando cambiano i file del suono (cosi' il browser non tiene quelli vecchi)  [20DIC2026: 5 preset ricostruiti; Cosmic C5 senza il secondo colpo; 18:30 Cosmic con la zona C6 (fixed58)]  [21DIC2026: nuovo ordine, 28 preset: i numeri dei file sono cambiati]
   var PRIMA = 36, ULTIMA = 96, PASSO = 3, NOMI = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   var NERI = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 };
   var MAX_VOCI = 24, PRESET_IN_MEMORIA = 2, FRASI_IN_MEMORIA = 3;
@@ -109,7 +109,8 @@
     return ctx;
   }
   var avviato = false;   // il suono si scarica solo quando la sezione si avvicina (o al primo tocco)
-  function sveglia() { if (!avviato) { avviato = true; } var c = contesto(); if (c && c.state !== 'running') c.resume(); }
+  function sveglia() { if (!avviato) { avviato = true; } var c = contesto(); if (c && c.state !== 'running') c.resume(); try { document.dispatchEvent(new Event('suona-tastiera')); } catch (e) {} }   // [27DIC2026] i suoni da toccare (suoni.js) si fermano quando suoni la tastiera
+  document.addEventListener('suona-pad', function () { fermaFrase(); });   // e la frase si ferma quando ne tocchi uno
   function scarica(url) {
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(function (ab) { return new Promise(function (ok, ko) { contesto().decodeAudioData(ab, ok, ko); }); });
