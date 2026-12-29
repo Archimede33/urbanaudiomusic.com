@@ -553,6 +553,7 @@ footer .wrap.piede { align-items: center; gap: 24px 32px; }
 }
 .vetrina-synth figcaption { margin-top: 20px; text-align: center; color: var(--text); font-size: 24px; font-weight: 800; letter-spacing: 0.08em; }
 .vetrina-synth figcaption b { color: #faaf36; }
+.vetrina-synth figcaption small { display: block; margin-top: 8px; color: var(--muted, #94a3b8); font-size: 15px; font-weight: 500; letter-spacing: 0; }
 @media (max-width: 760px) { .vetrina { padding: 34px 0 30px; } .vetrina-synth figcaption { font-size: 19px; margin-top: 14px; } }
 
 /* [19/12/2026] ASCOLTA: i 29 preset su una tastiera a 61 tasti, radica e targa come nell'app (tema RED MOON, tastiera DARK) */
@@ -925,3 +926,75 @@ figure.targa { position: static; padding: 0; background: none; border: 0; box-sh
 .drag .drag-nota { margin: 16px 0 0; }
 @media (max-width: 900px) { .drag-tre { grid-template-columns: 1fr; } .drag-tre .suoni-scheda { max-width: 560px; width: 100%; margin: 0 auto; } }
 @media (max-width: 600px) { .drag-clip { padding: 0 16px; } .drag-midi { min-height: 96px; } .drag-midi b { font-size: 14px; } .drag-midi small { font-size: 11.5px; } .drag-nome { margin: 10px 16px 18px; } }
+
+/* [29/12/2026] i collegamenti in fondo: cinque, e sul telefono la seconda riga parte dritta */
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+footer nav a { margin-left: 0; }
+/* [29/12/2026] il primo tutorial: la miniatura porta su YouTube, senza niente di loro dentro la pagina */
+.tutorial { padding: 54px 0 58px; border-bottom: 1px solid var(--border); }
+.tutorial-scheda { display: grid; grid-template-columns: 1.3fr 1fr; gap: 34px; align-items: center; padding: 22px; border-radius: 20px; border: 1px solid var(--border); background: linear-gradient(180deg, var(--panel-2), var(--panel)); color: var(--text); }
+.tutorial-scheda:hover { text-decoration: none; border-color: var(--wood-edge); }
+.tutorial-foto { position: relative; }
+.tutorial-foto img { width: 100%; border-radius: 13px; }
+.tutorial-foto svg { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; transform: translate(-50%, -50%); filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6)); }
+.tutorial-foto circle { fill: rgba(5, 7, 13, 0.72); stroke: #fff; stroke-width: 3; }
+.tutorial-foto path { fill: #fff; }
+.tutorial-scheda:hover circle { fill: rgba(255, 42, 157, 0.85); }
+.tutorial-testo h2 { font-size: 36px; margin: 6px 0 10px; }
+.tutorial-testo p { color: var(--muted); }
+.tutorial-testo .tutorial-voce { margin: 10px 0 20px; font-size: 15px; }
+@media (max-width: 760px) { .tutorial { padding: 32px 0 34px; } .tutorial-scheda { grid-template-columns: 1fr; gap: 18px; padding: 14px 14px 20px; } .tutorial-testo h2 { font-size: 28px; } .tutorial-foto svg { width: 66px; height: 66px; } }
+
+/* [29/12/2026] la pagina delle specifiche: i conti si leggono anche a colpo d'occhio, la barra sotto ogni numero dice quanto pesa sugli altri */
+.numeri-tutti { text-align: center; margin-top: 18px; font-size: 16px; font-weight: 600; }
+.pagina.specifiche .wrap { max-width: 1000px; }
+.specifiche h1 { font-size: 46px; }
+.specifiche section { padding: 32px 0 0; margin-top: 38px; border: 0; border-top: 1px solid var(--border); scroll-margin-top: 70px; }
+.specifiche h2 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+.specifiche h2 b { color: var(--gold); font-size: 46px; font-weight: 800; letter-spacing: -0.02em; margin-right: 4px; }
+.spec-salti { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.spec-salti a { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 15px; font-weight: 600; }
+.spec-salti a:hover { text-decoration: none; border-color: var(--wood-edge); }
+.spec-gruppi { display: grid; gap: 26px; margin-top: 22px; }
+.spec-gruppo h3 { font-size: 17px; margin-bottom: 10px; }
+.spec-gruppo h3 small { color: var(--muted); font-size: 15px; font-weight: 600; margin-left: 6px; }
+.pagina ul.spec-conti { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pagina ul.spec-conti.larghi { margin-top: 20px; }
+.pagina ul.spec-conti li { position: relative; display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 10px 14px 14px; border-radius: 10px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); overflow: hidden; }
+.spec-conti b { font-size: 24px; line-height: 1.2; font-weight: 800; min-width: 1.6em; font-variant-numeric: tabular-nums; }
+.spec-conti span { font-size: 16px; line-height: 1.35; color: #dbe6fa; }
+.spec-conti li::after { content: ''; position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--n) * 100%); background: var(--cyan); border-radius: 0 2px 0 0; }
+.spec-conti.magenta li::after { background: var(--magenta); }
+.spec-conti.oro li::after { background: var(--gold); }
+.spec-tabella { margin: 14px 0 16px; }
+.spec-tabella > div { display: grid; grid-template-columns: 210px 1fr; gap: 6px 24px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.spec-tabella dt { font-weight: 700; }
+.spec-tabella dd { color: #dbe6fa; }
+.spec-dati { columns: 2; column-gap: 14px; margin-top: 18px; }
+.spec-scheda { break-inside: avoid; margin-bottom: 14px; padding: 20px 22px 10px; border-radius: 12px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+.spec-scheda h3 { font-size: 20px; margin: 0 0 8px; color: var(--gold); }
+.spec-scheda dl { margin: 0; }
+.spec-scheda dl > div { padding: 10px 0; border-top: 1px solid var(--border); }
+.spec-scheda dt { font-weight: 700; font-size: 16px; }
+.spec-scheda dd { margin: 0; color: #dbe6fa; }
+.pagina ol.spec-passi { list-style: none; counter-reset: passo; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.spec-passi li { counter-increment: passo; margin: 0; padding: 18px 20px; border-radius: 12px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+.spec-passi h3 { font-size: 18px; margin-bottom: 6px; }
+.spec-passi h3::before { content: counter(passo); display: inline-block; min-width: 1.5em; color: var(--gold); font-weight: 800; }
+.spec-passi p { margin: 0; color: var(--muted); }
+.spec-nota { margin-top: 34px; font-size: 15px; }
+/* [29/12/2026] i canali, con le icone: un tocco e si aprono */
+.social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background: linear-gradient(180deg, var(--panel-2), var(--panel)); color: var(--text); transition: border-color .15s, box-shadow .15s, transform .15s; }
+.social a:hover { border-color: var(--cyan); box-shadow: 0 0 16px rgba(0, 229, 255, 0.35); transform: translateY(-2px); }
+.social a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.social svg { width: 22px; height: 22px; fill: currentColor; }
+footer .wrap.piede .social { order: 2; } footer .wrap.piede nav { order: 3; }
+@media (min-width: 761px) { footer .wrap.piede { display: grid; grid-template-columns: 1fr auto; } .piede-app { justify-self: end; } footer .wrap.piede nav { justify-self: end; } }
+@media (prefers-reduced-motion: reduce) { .social a, .social a:hover { transition: none; transform: none; } }
+@media (max-width: 480px) { .nav { gap: 2px; } .nav a { font-size: 14.5px; padding: 7px 6px; } .nav a[href$="index.html"] { display: none; } }   /* sul telefono il menu resta su una riga: alla pagina iniziale porta il logo qui sopra */
+@media (max-width: 760px) {
+  .specifiche h1 { font-size: 36px; } .specifiche h2 { font-size: 24px; } .specifiche h2 b { font-size: 38px; }
+  .pagina ul.spec-conti { grid-template-columns: 1fr 1fr; gap: 8px; } .pagina ul.spec-conti li { flex-direction: column; gap: 2px; padding: 9px 12px 13px; } .spec-conti span { font-size: 15px; }
+  .spec-tabella > div { grid-template-columns: 1fr; gap: 2px; } .pagina ol.spec-passi { grid-template-columns: 1fr; } .spec-dati { columns: 1; } .spec-scheda { padding: 16px 16px 6px; }
+}
