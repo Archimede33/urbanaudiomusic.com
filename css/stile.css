@@ -998,3 +998,13 @@ footer .wrap.piede .social { order: 2; } footer .wrap.piede nav { order: 3; }
   .pagina ul.spec-conti { grid-template-columns: 1fr 1fr; gap: 8px; } .pagina ul.spec-conti li { flex-direction: column; gap: 2px; padding: 9px 12px 13px; } .spec-conti span { font-size: 15px; }
   .spec-tabella > div { grid-template-columns: 1fr; gap: 2px; } .pagina ol.spec-passi { grid-template-columns: 1fr; } .spec-dati { columns: 1; } .spec-scheda { padding: 16px 16px 6px; }
 }
+
+/* [30/12/2026] LA PAGINA NOTE: verde come il suo tasto */
+.note-sezione { padding-top: 30px; }
+.note-sezione .kicker { color: #34d399; }
+.note-sezione .rec-due h3 { color: #34d399; }
+.note-sezione .rec-due article:nth-child(2) h3 { color: var(--gold); }
+.note-sezione .punto:nth-child(1) h3 { color: var(--cyan); }
+.note-sezione .punto:nth-child(2) h3 { color: #f472b6; }
+.note-sezione .punto:nth-child(3) h3 { color: #38bdf8; }
+@media (max-width: 760px) { .rec-sezione.note-sezione .pannello-app .scorre img { height: 300px; } }
