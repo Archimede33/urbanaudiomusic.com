@@ -19,6 +19,7 @@
 
   // [banco, nome, rilascio dell'app in secondi (il piu' lungo tra INST 1 e INST 2, dal file del preset)]
   // [20DIC2026] si parte sempre dal primo della lista: Urban Modulation Start
+  // [31DIC2026] Urbano: "Cosmic pad e' troppo sentito, voglio sostituirlo con questa cosa che e' molto piu' originale"
   // [20DIC2026 sera] quarto numero = RILASCIO CONTINUO (in secondi): misurato contro l'app vera (fixed58) su tutte le 21 note,
   // e' meglio del lettore di prima in 19 preset su 29; negli altri 10 resta il lettore di prima. (Dal 21/12: 18 su 28, senza Soft Londra.)
   // [21DIC2026] NUOVO ORDINE: i primi 7 scelti da Urbano (Urban Modulation Start, Cosmic Intro Pad 21, Orange Style Blt, Cello Noir Lament,
@@ -30,7 +31,7 @@
     ['01 CLUB / STARTER', 'Intro Urban Audio Music', 0, 0, 0],   // [27DIC2026] l'Intro: musica di Urbano, voce di Sissy Belou. Un file solo (intro.mp3), lo fanno partire tutti i tasti e il tasto INTRO. 0 = niente note
     ['01 CLUB / STARTER', 'Urban Modulation Start', 2.12, 2.12, 1],
     ['06 KEYS', 'Ionian Grand', 0.6, 0.6, 29],
-    ['04 PADS', 'Cosmic Intro Pad 21', 4, 4, 2],
+    ['16 VOICES & CHOIRS', 'Experimental', 0, 0, 30, 1],   // [31DIC2026] al posto di Cosmic Intro Pad 21. La voce di Sissy Belou: una frase di 12,8 secondi in un file solo (f30.mp3). Il sesto numero dice che e' una frase: un tocco e va fino in fondo, e ogni tasto la porta piu' su o piu' giu', come fa l'app
     ['02 BASS', 'Orange Style Blt', 2.283, 2.283, 3],
     ['05 ORCHESTRA', 'Cello Noir Lament', 0.9, 0.9, 4],
     ['08 SYNTH / POLY', 'Urban Big Poly', 0.021, 0, 5],
@@ -58,7 +59,7 @@
     ['19 HITS & STABS', 'Arp Pluck Sax Cascade', 0.5, 0, 27],
     ['27 NOISE TEXTURES', 'Wind Voices Drift', 1.6, 0, 28]
   ];
-  var VERSIONE = 9;   // [26DIC2026: rifatti 11 preset, con gli effetti di oggi: 4, 6, 7, 8, 11, 12, 17, 22, 23, 25, 27] [22DIC2026: il pianoforte] cambia quando cambiano i file del suono (cosi' il browser non tiene quelli vecchi)  [20DIC2026: 5 preset ricostruiti; Cosmic C5 senza il secondo colpo; 18:30 Cosmic con la zona C6 (fixed58)]  [21DIC2026: nuovo ordine, 28 preset: i numeri dei file sono cambiati]
+  var VERSIONE = 10;   // [31DIC2026: Experimental al posto di Cosmic Intro Pad 21] [26DIC2026: rifatti 11 preset, con gli effetti di oggi: 4, 6, 7, 8, 11, 12, 17, 22, 23, 25, 27] [22DIC2026: il pianoforte] cambia quando cambiano i file del suono (cosi' il browser non tiene quelli vecchi)  [20DIC2026: 5 preset ricostruiti; Cosmic C5 senza il secondo colpo; 18:30 Cosmic con la zona C6 (fixed58)]  [21DIC2026: nuovo ordine, 28 preset: i numeri dei file sono cambiati]
   var PRIMA = 36, ULTIMA = 96, PASSO = 3, NOMI = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   var NERI = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 };
   var MAX_VOCI = 24, PRESET_IN_MEMORIA = 2, FRASI_IN_MEMORIA = 3;
@@ -124,6 +125,7 @@
   function nn(i) { return (i < 10 ? '0' : '') + i; }
   function file(i) { return PRESET[i][4]; }   // il numero del file del preset i
   function eIntro(i) { return PRESET[i][4] === 0; }
+  function eFrase(i) { return PRESET[i][5] === 1; }   // [31DIC2026] una frase intera su ogni tasto
   // volume medio (due canali) intorno a un punto del file, su 0,1 s
   function livello(buf, t) {
     var sr = buf.sampleRate, a = buf.getChannelData(0), b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a;
@@ -136,6 +138,11 @@
     if (caricando[i]) return caricando[i];
     if (eIntro(i)) {   // l'Intro resta in memoria: e' uno solo e pesa poco
       caricando[i] = scarica(BASE + 'audio/preascolto/intro.mp3?v=' + VERSIONE).then(function (b) { fraseBuf[i] = b; dati[i] = { intro: true }; delete caricando[i]; return dati[i]; });
+      caricando[i].catch(function () { delete caricando[i]; });
+      return caricando[i];
+    }
+    if (eFrase(i)) {   // la frase intera serve ai tasti e al tasto FRASE: un file solo, resta in memoria
+      caricando[i] = scarica(BASE + 'audio/preascolto/f' + nn(file(i)) + '.mp3?v=' + VERSIONE).then(function (b) { fraseBuf[i] = b; dati[i] = { sola: true }; delete caricando[i]; return dati[i]; });
       caricando[i].catch(function () { delete caricando[i]; });
       return caricando[i];
     }
@@ -171,6 +178,7 @@
   function suona(nota) {
     if (eIntro(attuale)) { if (! btnFrase.classList.contains('suona')) partiFrase(); return null; }   // un tasto qualunque fa partire l'Intro; mentre suona, gli altri tasti non lo fanno ricominciare
     var c = contesto(), pr = dati[attuale]; if (!c || !pr) return null;
+    if (pr.sola) return suonaIntera(nota);
     nota = Math.max(PRIMA, Math.min(ULTIMA, nota));
     var k = Math.round((nota - PRIMA) / PASSO), base = PRIMA + k * PASSO, x = pr.note[k];
     var src = c.createBufferSource(); src.buffer = pr.buf;
@@ -184,6 +192,13 @@
     voci.push(v);
     while (voci.length > MAX_VOCI) taglia(voci[0]);
     return v;
+  }
+  // [31DIC2026] una frase su ogni tasto, come nell'app: parte da capo, va fino in fondo anche se lasci il tasto, e un altro tasto prende il suo posto
+  function suonaIntera(nota) {
+    fermaFrase(); voci.slice().forEach(taglia);
+    var src = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime; src.buffer = fraseBuf[attuale]; src.playbackRate.value = Math.pow(2, (nota - 60) / 12);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.004); src.connect(g); g.connect(uscita); src.start(t);
+    var v = { nota: nota, preset: attuale, src: src, g: g, t0: t, coda: null, rilasciata: true }; src.onended = function () { togli(v); }; voci.push(v); return v;
   }
   // il tasto si lascia: si passa alla coda vera della nota, registrata dall'app
   // (subito = scivolando da un tasto all'altro: niente tempo minimo, come su una tastiera vera)
@@ -278,7 +293,7 @@
   }
   btnFrase.addEventListener('click', function () { sveglia(); if (frase || btnFrase.classList.contains('suona')) { fermaFrase(); return; } partiFrase(); });
   function partiFrase() {
-    var i = attuale, mio = ++giro; btnFrase.classList.add('suona'); btnFrase.querySelector('span').textContent = '\u25A0'; btnFrase.setAttribute('aria-label', T.ferma);
+    var i = attuale, mio = ++giro; if (eFrase(i)) voci.slice().forEach(taglia); btnFrase.classList.add('suona'); btnFrase.querySelector('span').textContent = '\u25A0'; btnFrase.setAttribute('aria-label', T.ferma);
     if (eIntro(i) && ! fraseBuf[i]) dStato.textContent = T.carico;
     var p = fraseBuf[i] ? Promise.resolve(fraseBuf[i]) : eIntro(i) ? carica(i).then(function () { return fraseBuf[i]; }) : scarica(BASE + 'audio/preascolto/f' + nn(file(i)) + '.mp3?v=' + VERSIONE).then(function (b) {
       fraseBuf[i] = b; fraseOrdine.push(i);
